@@ -1,41 +1,30 @@
-import axios from "axios";
-import Head from "next/head";
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import CommandPallete from "../components/CommandPallete";
+import HeroSection from "../components/HeroSection";
+import HomeNavigation from "../components/HomeNavigtion";
 import Layout from "../components/Layout";
-import styles from "../styles/Home.module.css";
 
 export default function Home() {
-  const [links, setLinks] = useState([]);
-
-  useEffect(() => {
-    const getLinks = async () => {
-      const res = await axios("http://localhost:3001/links");
-      setLinks(res.data);
-    };
-
-    getLinks();
-  }, []);
-
   return (
     <>
-      <Layout links={links}>
-        <div className="flex flex-col mt-8  items-center">
-          <h1 className="text-3xl font-bold text-gray-600">Hello AI Links</h1>
-          <p>Here are the links:</p>
-          {links.map((link) => {
-            return (
-              <a
-                href={link.link}
-                className="p-4 shadow-md rounded-md border-gray-500"
-              >
-                <p className="text-xl text-gray-500">{link.title}</p>
-                <p>{link.link}</p>
-              </a>
-            );
-          })}
+      <Layout>
+        <div className="mx-24 flex flex-row space-x-4 font-sans subpixel-antialiased">
+          <div className=" flex w-3/4 flex-col">
+            <HeroSection />
+            <HomeNavigation />
+          </div>
+          <div className="mt-20 flex h-64 w-1/4 flex-col space-y-2 rounded-md bg-gray-100 p-4 font-sans subpixel-antialiased">
+            <div className="rounded-md bg-white px-4 py-4">
+              <p className="font-bold text-gray-600">
+                Import twitter bookmarks
+              </p>
+              <p className="text-xs font-medium">
+                Bring all your twitter bookmarks to search them with a few
+                clicks!
+              </p>
+              <button className="mt-4 rounded-md border px-4 py-1 text-gray-700 shadow-md">
+                Import
+              </button>
+            </div>
+          </div>
         </div>
       </Layout>
     </>
