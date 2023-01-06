@@ -1,33 +1,37 @@
-import { Combobox, Dialog, Disclosure } from "@headlessui/react";
-import { useEffect, useState } from "react";
+import { Combobox, Dialog } from "@headlessui/react";
 import axios from "axios";
+import { useEffect, useState } from "react";
+import { useQuery } from "react-query";
 import {
   getMockLinks,
   getMockProjects,
   getMockSessions,
 } from "../data/mockData";
-import * as Accordion from "@radix-ui/react-accordion";
+import CommandPalleteLinkInfo from "./CommandPalleteLinkInfo";
+import CommandPalleteResults from "./CommandPalleteResults";
+import CommandPalleteSessionInfo from "./CommandPalleteSessionInfo";
 
 export default function CommandPallete() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [links, setLinks] = useState([]);
-  const [searchResults, setSearchResults] = useState([]);
   const [selectedRes, setSelectedRes] = useState();
-
   let timeout = null;
 
-  // useEffect(() => {
-  //   const getLinks = async () => {
-  //     const res = await axios("http://localhost:3001/links");
-  //     setLinks(res.data);
-  //   };
-
-  //   getLinks();
-  // }, []);
+  const { data, refetch } = useQuery(
+    "fuzzy_search",
+    async () => {
+      const res = await axios.post("http://localhost:3001/fuzzy_search", {
+        query: query,
+      });
+      return res;
+    },
+    {
+      refetchOnWindowFocus: false,
+      enabled: !!query,
+    }
+  );
 
   useEffect(() => {
-    console.log("useEffect running on mounting...");
     const onKeyDown = (event) => {
       if (event.key === "v" && (event.metaKey || event.ctrlKey)) {
         setIsOpen(true);
@@ -36,24 +40,11 @@ export default function CommandPallete() {
 
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      console.log("useEffecting running on unmounting...");
       window.removeEventListener("keydown", onKeyDown);
     };
   }, []);
 
   function executeCommandSearch(query, regexMapping) {}
-  function executeFuzzySearch(query) {
-    const getLinks = async () => {
-      const res = await axios.post("http://localhost:3001/fuzzy_search", {
-        query: query,
-      });
-
-      console.log("fuzzy search result: ", res.data);
-      setLinks(res.data);
-    };
-
-    getLinks();
-  }
 
   function getRegexMapping(query) {
     const regexMappings = [
@@ -147,13 +138,11 @@ export default function CommandPallete() {
   function handleOnKeyUp(event) {
     clearTimeout(timeout);
     timeout = setTimeout(() => {
-      const query = event.target.value;
       // const regexMapping = getRegexMapping(query);
       // if (regexMapping) {
       //   executeCommandSearch(query, regexMapping);
       // } else {
-      console.log("executing fuzzy search...");
-      executeMockSearch(event.target.value);
+      refetch();
       // executeFuzzySearch(query);
       // }
     }, 2000);
@@ -188,134 +177,18 @@ export default function CommandPallete() {
               onKeyUp={handleOnKeyUp}
             />
             <div className="flex flex-row">
-              <div className="flex w-3/5 flex-col">
-                <Combobox.Options
-                  static
-                  className="max-h-96 overflow-y-auto py-4 text-sm"
-                >
-                  {searchResults.map((res) => {
-                    return (
-                      <Combobox.Option value={res}>
-                        {({ active }) => (
-                          <div
-                            className={`px-4 py-2 ${
-                              active ? "bg-indigo-500" : "bg-white"
-                            }`}
-                          >
-                            <div
-                              className={`font-medium ${
-                                active ? "text-white" : "text-gray-900"
-                              }`}
-                            >
-                              {res.data.title}
-                            </div>
-                            <div
-                              className={
-                                active ? "text-indigo-200" : "text-gray-500"
-                              }
-                            >
-                              {res.data.url}
-                            </div>
-                          </div>
-                        )}
-                      </Combobox.Option>
-                    );
-                  })}
-                </Combobox.Options>
+              <CommandPalleteResults commandResults={data} />
+              <div>
+                {activeOption && activeOption.type === "LINK" && (
+                  <CommandPalleteLinkInfo activeOption={activeOption} />
+                )}
+                {activeOption && activeOption.type === "SESSION" && (
+                  <CommandPalleteSessionInfo activeOption={activeOption} />
+                )}
+                {activeOption && activeOption.type === "PROJECT" && (
+                  <CommandPalleteProjectInfo activeOption={activeOption} />
+                )}
               </div>
-
-              {activeOption && activeOption.type !== "LINK" && (
-                <div className="max-h-96 w-2/5 overflow-y-auto">
-                  <div>
-                    <div className="flex items-center justify-between px-4 py-2">
-                      <p className="text-md font-bold text-gray-700">
-                        Top links
-                      </p>
-                      <p className="text-xs text-slate-500">
-                        {activeOption.data.linksCount} total links
-                      </p>
-                    </div>
-                    {activeOption.data.frequentLinks.map((link) => (
-                      <div className="px-4 py-1 hover:bg-gray-200">
-                        <p className="text-sm font-semibold text-gray-900">
-                          {link.title}
-                        </p>
-                        <a
-                          href={link.url}
-                          className="text-sm font-normal text-gray-500 hover:font-semibold hover:text-blue-600"
-                        >
-                          {link.url}
-                        </a>
-                      </div>
-                    ))}
-                    <div className="flex justify-center pt-2 pb-2">
-                      <a className="text-xs underline">See all links</a>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between px-4 py-2">
-                      <p className="text-md font-bold text-gray-700">
-                        Recent Tab Groups
-                      </p>
-                      <p className="font-slate-500 text-xs">
-                        {activeOption.data.tabGroupCount} links groups
-                      </p>
-                    </div>
-                    {activeOption.data.recentTabGroups.map((tabGroup) => (
-                      <div className="flex items-center justify-between px-4 py-1">
-                        <div className="flex flex-col">
-                          <p className="text-sm font-semibold text-gray-700">
-                            {tabGroup.title}
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            {tabGroup.linksCount} links
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            Last resumed: {tabGroup.lastResumedOn} days ago
-                          </p>
-                        </div>
-                        <button className="rounded-md border px-2 py-1 text-center text-xs text-gray-600 shadow-md">
-                          Resume
-                        </button>
-                      </div>
-                    ))}
-                    <div className="flex justify-center pt-2 pb-2">
-                      <a className="text-xs underline">See all tab groups</a>
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center justify-between px-4 py-2">
-                      <p className="text-md font-bold text-gray-700">
-                        Recent Link Bundles
-                      </p>
-                      <p className="font-slate-500 text-xs">
-                        {activeOption.data.linkBundleCount} links bundles
-                      </p>
-                    </div>
-                    {activeOption.data.recentLinkBundles.map((linkBundle) => (
-                      <div className="flex items-center justify-between px-4 py-1">
-                        <div className="flex flex-col">
-                          <p className="text-sm font-semibold text-gray-700">
-                            {linkBundle.title}
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            {linkBundle.linksCount} links
-                          </p>
-                          <p className="text-xs text-gray-500">
-                            Last resumed: {linkBundle.lastResumedOn} days ago
-                          </p>
-                        </div>
-                        <button className="rounded-md border px-2 py-1 text-center text-xs text-gray-600 shadow-md">
-                          Resume
-                        </button>
-                      </div>
-                    ))}
-                    <div className="flex justify-center pt-2 pb-2">
-                      <a className="text-xs underline">See all link bundles</a>
-                    </div>
-                  </div>
-                </div>
-              )}
             </div>
           </>
         )}

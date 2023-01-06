@@ -1,4 +1,5 @@
-import { Tab } from "@headlessui/react";
+import * as Tabs from "@radix-ui/react-tabs";
+import { QueryClientProvider } from "react-query";
 import LinksPanel from "./LinksPanel";
 import NotesPanel from "./NotesPanel";
 import ProjectsPanel from "./ProjectsPanel";
@@ -13,10 +14,10 @@ export default function HomeNavigation() {
   const navs = ["Recent", "Links", "Sessions", "Projects", "Notes"];
   return (
     <div className="mt-12 flex flex-col items-start">
-      <Tab.Group>
-        <Tab.List className="flex flex-row space-x-8 rounded-md p-1">
+      <Tabs.Root defaultValue="recent">
+        <Tabs.List className="flex flex-row space-x-8 rounded-md p-1">
           {navs.map((nav) => (
-            <Tab
+            <Tabs.Trigger
               className={({ selected }) =>
                 classNames(
                   "rounded-md px-12 py-2 text-xl font-bold text-slate-600",
@@ -25,29 +26,38 @@ export default function HomeNavigation() {
                     : "text-slate-300 hover:text-slate-500"
                 )
               }
+              value={nav}
             >
               {nav}
-            </Tab>
+            </Tabs.Trigger>
           ))}
-        </Tab.List>
-        <Tab.Panels className="mt-4 w-full p-4">
-          <Tab.Panel>
+        </Tabs.List>
+        <Tabs.Content value="recent">
+          <QueryClientProvider>
             <RecentsPanel />
-          </Tab.Panel>
-          <Tab.Panel>
+          </QueryClientProvider>
+        </Tabs.Content>
+        <Tabs.Content value="links">
+          <QueryClientProvider>
             <LinksPanel />
-          </Tab.Panel>
-          <Tab.Panel>
+          </QueryClientProvider>
+        </Tabs.Content>
+        <Tabs.Content value="sessions">
+          <QueryClientProvider>
             <SessionsPanel />
-          </Tab.Panel>
-          <Tab.Panel>
+          </QueryClientProvider>
+        </Tabs.Content>
+        <Tabs.Content value="projects">
+          <QueryClientProvider>
             <ProjectsPanel />
-          </Tab.Panel>
-          <Tab.Panel>
+          </QueryClientProvider>
+        </Tabs.Content>
+        <Tabs.Content value="notes">
+          <QueryClientProvider>
             <NotesPanel />
-          </Tab.Panel>
-        </Tab.Panels>
-      </Tab.Group>
+          </QueryClientProvider>
+        </Tabs.Content>
+      </Tabs.Root>
 
       <div className="fixed inset-x-0 bottom-0 mx-auto mb-4 flex h-16 w-1/2 rounded-md border bg-white p-4 opacity-100 shadow-lg">
         <p className="font-semibold text-slate-600">2 links selected</p>
