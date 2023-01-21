@@ -1,5 +1,4 @@
 import * as Tabs from "@radix-ui/react-tabs";
-import { QueryClientProvider } from "react-query";
 import LinksPanel from "./LinksPanel";
 import NotesPanel from "./NotesPanel";
 import ProjectsPanel from "./ProjectsPanel";
@@ -18,6 +17,7 @@ export default function HomeNavigation() {
         <Tabs.List className="flex flex-row space-x-8 rounded-md p-1">
           {navs.map((nav) => (
             <Tabs.Trigger
+              key={nav}
               className={({ selected }) =>
                 classNames(
                   "rounded-md px-12 py-2 text-xl font-bold text-slate-600",
@@ -33,29 +33,19 @@ export default function HomeNavigation() {
           ))}
         </Tabs.List>
         <Tabs.Content value="recent">
-          <QueryClientProvider>
-            <RecentsPanel />
-          </QueryClientProvider>
+          <RecentsPanel />
         </Tabs.Content>
         <Tabs.Content value="links">
-          <QueryClientProvider>
-            <LinksPanel />
-          </QueryClientProvider>
+          <LinksPanel />
         </Tabs.Content>
         <Tabs.Content value="sessions">
-          <QueryClientProvider>
-            <SessionsPanel />
-          </QueryClientProvider>
+          <SessionsPanel />
         </Tabs.Content>
         <Tabs.Content value="projects">
-          <QueryClientProvider>
-            <ProjectsPanel />
-          </QueryClientProvider>
+          <ProjectsPanel />
         </Tabs.Content>
         <Tabs.Content value="notes">
-          <QueryClientProvider>
-            <NotesPanel />
-          </QueryClientProvider>
+          <NotesPanel />
         </Tabs.Content>
       </Tabs.Root>
 

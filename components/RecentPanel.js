@@ -1,38 +1,51 @@
 import axios from "axios";
 import { useQuery } from "react-query";
 import { useAuth } from "../utils/useAuth";
-import LinkInfo from "./LinkInfo";
-import NoteInfo from "./NoteInfo";
-import ProjectInfo from "./ProjectInfo";
-import SessionInfo from "./SessionInfo";
-import LoadingMessage from "./messages/LoadingMessage";
+import RecentLinksList from "./links/RecentLinksList";
 import ErrorMessage from "./messages/ErrorMessage";
+import LoadingMessage from "./messages/LoadingMessage";
+import RecentTagsList from "./RecentTagsList";
+import RecentTopicsList from "./RecentTopicsList";
+import RecentSessionsList from "./sessions/RecentSessionsList";
 
 export default function RecentsPanel() {
   const auth = useAuth;
   //todo: get the firebase idToken here and send with the request
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const { isLoading, error, data } = useQuery("recentData", async () => {
-    const response = await axios.get(`${url}/home/recents`);
-    return response.data;
-  });
+  const { isLoading, error, data, status } = useQuery(
+    "recentObjects",
+    async () => {
+      const response = await axios.get(`${url}/recent/objects`);
+      return response.data;
+    }
+  );
 
   if (isLoading) {
-    <LoadingMessage message="Summoning recent links, sessions, projects and notes" />;
+    return (
+      <LoadingMessage message="Summoning recent links, sessions, projects and notes" />
+    );
   }
 
   if (error) {
-    <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />;
+    return (
+      <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />
+    );
   }
 
   return (
     <>
-      <div className="space-y-8">
-        <LinkInfo links={data.recentLinks} heading="Recent Links" />
-        <SessionInfo sessions={data.recentSessions} heading="Recent Sessions" />
-        <ProjectInfo projects={data.recentProjects} heading="Recent Projects" />
-        <NoteInfo notes={data.recentNotes} heading="Recent Notes" />
+      <div className="grid grid-cols-2 gap-4">
+        <RecentLinksList links={data.recentLinks.data} heading="Recent Links" />
+        <RecentSessionsList
+          sessions={data.recentSessions.data}
+          heading="Recent Sessions"
+        />
+        <RecentTopicsList
+          topics={data.recentTopics.data}
+          heading="Recent Topics"
+        />
+        <RecentTagsList tags={data.recentTags.data} heading="Recent Tags" />
       </div>
     </>
   );
