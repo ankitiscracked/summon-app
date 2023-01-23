@@ -49,7 +49,7 @@ export default function HomeNavigation() {
         </Tabs.Content>
       </Tabs.Root>
 
-      <div className="fixed inset-x-0 bottom-0 mx-auto mb-4 flex h-16 w-1/2 rounded-md border bg-white p-4 opacity-100 shadow-lg">
+      {/* <div className="fixed inset-x-0 bottom-0 mx-auto mb-4 flex h-16 w-1/2 rounded-md border bg-white p-4 opacity-100 shadow-lg">
         <p className="font-semibold text-slate-600">2 links selected</p>
         <div className="ml-auto flex items-center space-x-2">
           <button className=" rounded-md border p-2 font-semibold text-slate-600">
@@ -62,7 +62,7 @@ export default function HomeNavigation() {
             Delete
           </button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

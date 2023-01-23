@@ -1,10 +1,59 @@
+import * as Accordion from "@radix-ui/react-accordion";
+import { LinkedInLogoIcon } from "@radix-ui/react-icons";
+
 export default function RecentTagsList({ tags, heading }) {
   return (
-    <div className="flex space-y-2 rounded-sm p-2 shadow">
-      <p className="text-lg font-semibold text-gray-600">{heading}</p>
-      {tags.map((tag) => {
-        <p className="font-sm py-2 text-gray-600">{tag.title}</p>;
-      })}
+    <div className="mb-24 flex flex-col space-y-2 p-2">
+      <p className="text-md font-semibold">{heading}</p>
+      <Accordion.Root
+        className="space-y-4"
+        type="single"
+        defaultValue="item-0"
+        collapsible
+      >
+        {tags.map((tag, index) => (
+          <Accordion.Item value={`item-${index}`}>
+            <Accordion.Trigger className="border bg-slate-200 p-1 text-sm font-semibold text-gray-700">
+              {`# ${tag.title}`}
+            </Accordion.Trigger>
+            <Accordion.Content>
+              {tag.links.length > 0 && (
+                <>
+                  <p className="text-md font-nomal underline">Links</p>
+                  <div className="flex flex-col divide-y">
+                    {tag.links.map((link) => (
+                      <div className="py-2">
+                        <p className="text-sm font-normal text-gray-700">
+                          {link.title}
+                        </p>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          className="font-mono text-xs text-gray-500"
+                        >
+                          {link.url}
+                        </a>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+              {tag.sessions.length > 0 && (
+                <div>
+                  <p className="text-md font-nomal underline">Sessions</p>
+                  {tag.sessions.map((session) => (
+                    <div>
+                      <p className="text-sm font-normal text-gray-700">
+                        {session.title}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Accordion.Content>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
     </div>
   );
 }
