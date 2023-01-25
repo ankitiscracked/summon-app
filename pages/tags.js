@@ -1,0 +1,39 @@
+import axios from "axios";
+import Link from "next/link";
+import { useQuery } from "react-query";
+import ErrorMessage from "../components/messages/ErrorMessage";
+import LoadingMessage from "../components/messages/LoadingMessage";
+
+export default function Tags() {
+  const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
+  const { isLoading, error, data, status } = useQuery("tags", async () => {
+    const response = await axios.get(`${url}/tags/grouped`);
+    return response.data;
+  });
+  if (isLoading) {
+    return <LoadingMessage message="Summoning all tags" />;
+  }
+
+  if (error) {
+    return (
+      <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />
+    );
+  }
+  return (
+    <div className="grid grid-cols-5 gap-4 p-8">
+      {data.data.map((tagGroup) => (
+        <div key={tagGroup.id} className="rounded border p-4">
+          <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
+          {tagGroup.tags.map((tag) => (
+            <Link
+              href={`/search?tag=${tag.title}`}
+              className="inline-block bg-slate-200 p-1 text-sm"
+            >
+              {tag.title}
+            </Link>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}

@@ -35,7 +35,7 @@ export default function RecentsPanel() {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="mt-8 grid grid-cols-2 gap-4">
         <RecentLinksList links={data.recentLinks.data} heading="Recent Links" />
         <RecentSessionsList
           sessions={data.recentSessions.data}

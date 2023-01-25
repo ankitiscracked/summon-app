@@ -10,7 +10,7 @@ function classNames(...classes) {
 }
 
 export default function HomeNavigation() {
-  const navs = ["Recent", "Links", "Sessions", "Projects", "Notes"];
+  const navs = ["Recent", "Inbox", "Links", "Sessions"];
   return (
     <div className="mt-12 flex flex-col items-start">
       <Tabs.Root defaultValue="recent">
@@ -18,14 +18,7 @@ export default function HomeNavigation() {
           {navs.map((nav) => (
             <Tabs.Trigger
               key={nav}
-              className={({ selected }) =>
-                classNames(
-                  "rounded-md px-12 py-2 text-xl font-bold text-slate-600",
-                  selected
-                    ? "bg-gray-200 text-slate-600 shadow"
-                    : "text-slate-300 hover:text-slate-500"
-                )
-              }
+              className="rounded-md py-2 pr-8 text-lg font-extrabold text-gray-700"
               value={nav}
             >
               {nav}
@@ -35,17 +28,12 @@ export default function HomeNavigation() {
         <Tabs.Content value="recent">
           <RecentsPanel />
         </Tabs.Content>
+        <Tabs.Content value="inbox">{/* <RecentsPanel /> */}</Tabs.Content>
         <Tabs.Content value="links">
           <LinksPanel />
         </Tabs.Content>
         <Tabs.Content value="sessions">
           <SessionsPanel />
-        </Tabs.Content>
-        <Tabs.Content value="projects">
-          <ProjectsPanel />
-        </Tabs.Content>
-        <Tabs.Content value="notes">
-          <NotesPanel />
         </Tabs.Content>
       </Tabs.Root>
 
