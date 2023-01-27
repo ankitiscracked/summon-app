@@ -34,17 +34,17 @@ export default function Home() {
                   Bring all your twitter bookmarks to search them with a few
                   clicks!
                 </p>
-                <button className="mt-4 rounded-md border px-4 py-1 text-gray-700 shadow-md">
+                <button className="mt-4 rounded-md border px-4 py-1 text-sm text-gray-700 shadow-md">
                   Import
                 </button>
               </div>
 
-              <button
+              {/* <button
                 onClick={handleOnLogoutClick}
                 className="mt-32 w-32 rounded-md border bg-red-300 px-4 py-1 text-gray-800 shadow-md"
               >
                 Logout
-              </button>
+              </button> */}
             </div>
           </div>
         </Layout>

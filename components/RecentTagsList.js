@@ -1,5 +1,6 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { LinkedInLogoIcon } from "@radix-ui/react-icons";
+import ListDropdownMenu from "./links/ListDropDownMenu";
 
 export default function RecentTagsList({ tags, heading }) {
   return (
@@ -12,7 +13,7 @@ export default function RecentTagsList({ tags, heading }) {
         collapsible
       >
         {tags.map((tag, index) => (
-          <Accordion.Item value={`item-${index}`}>
+          <Accordion.Item value={`item-${index}`} key={tag.id}>
             <Accordion.Trigger className="border bg-slate-200 p-1 text-sm font-semibold text-gray-700">
               {`# ${tag.title}`}
             </Accordion.Trigger>
@@ -22,17 +23,22 @@ export default function RecentTagsList({ tags, heading }) {
                   <p className="text-md font-nomal underline">Links</p>
                   <div className="flex flex-col divide-y">
                     {tag.links.map((link) => (
-                      <div className="py-2">
-                        <p className="text-sm font-normal text-gray-700">
-                          {link.title}
-                        </p>
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          className="font-mono text-xs text-gray-500"
-                        >
-                          {link.url}
-                        </a>
+                      <div className="flex justify-between">
+                        <div className="py-2">
+                          <p className="text-sm font-normal text-gray-700">
+                            {link.title}
+                          </p>
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            className="font-mono text-xs text-gray-500"
+                          >
+                            {link.url}
+                          </a>
+                        </div>
+                        <div className="flex items-center">
+                          <ListDropdownMenu></ListDropdownMenu>
+                        </div>
                       </div>
                     ))}
                   </div>

@@ -1,7 +1,27 @@
 import { ResumeIcon } from "@radix-ui/react-icons";
+import { useEffect, useState } from "react";
+import ListDropdownMenu from "../links/ListDropDownMenu";
+import LoadingSpinner from "../messages/LoadingSpinner";
 
 export default function RecentSessionsList({ sessions, heading }) {
+  const [isSessionResuming, setIsSessionResuming] = useState(false);
+
+  useEffect(() => {
+    function onResumeSessionResponse(event) {
+      if (
+        event.data.type === "SUMMON_RESPONSE" &&
+        event.data.status === "SUCCESS"
+      ) {
+        setIsSessionResuming(false);
+      }
+    }
+    window.addEventListener("message", onResumeSessionResponse);
+
+    return () => window.removeEventListener("message", onResumeSessionResponse);
+  });
+
   function resumeSession(session) {
+    setIsSessionResuming(true);
     window.postMessage(
       {
         type: "SUMMON_MESSAGE",
@@ -16,7 +36,8 @@ export default function RecentSessionsList({ sessions, heading }) {
       <p className="text-md font-semibold">{heading}</p>
       <div className="flex flex-col divide-y">
         {sessions.map((session) => (
-          <div className="flex flex-col py-4">
+          // <div className="flex items-center">
+          <div className="flex flex-col py-4" key={session.id}>
             <div className="flex flex-row items-center justify-between">
               <p className="text-sm font-semibold">{session.title}</p>
               <p className="font-mono text-xs">
@@ -55,15 +76,23 @@ export default function RecentSessionsList({ sessions, heading }) {
                 and {session.miscLinks.length} other links
               </p>
             )}
-            <div className="flex justify-center">
+            <div className="mt-4 flex justify-end space-x-8">
               <button
                 className="w-20 rounded-md border bg-blue-200 py-0.5 text-xs"
                 onClick={(e) => resumeSession(session)}
               >
                 Resume <ResumeIcon className="inline-block"></ResumeIcon>
               </button>
+              <LoadingSpinner visible={isSessionResuming} />
+              <div className="flex items-center">
+                <ListDropdownMenu side="top"></ListDropdownMenu>
+              </div>
             </div>
           </div>
+          /* <div className="flex items-center">
+              <ListDropdownMenu></ListDropdownMenu>
+            </div> */
+          // </div>
         ))}
       </div>
     </div>

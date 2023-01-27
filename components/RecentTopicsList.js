@@ -1,6 +1,17 @@
 import * as Accordion from "@radix-ui/react-accordion";
+import ListDropdownMenu from "./links/ListDropDownMenu";
+import * as Checkbox from "@radix-ui/react-checkbox";
+import { CheckIcon } from "@radix-ui/react-icons";
 
 export default function RecentTopicsList({ topics, heading }) {
+  function toggleLinkChecked(linkId) {
+    alert(linkId);
+    // if (checkedLinkIds.includes(linkId)) {
+    //   setCheckedLinkIds(checkedLinkIds.filter((id) => id != linkId));
+    // } else {
+    //   setCheckedLinkIds([...checkedLinkIds, linkId]);
+    // }
+  }
   return (
     <div className="space-y-2p-2 mb-24 flex flex-col">
       <p className="text-md font-semibold">{heading}</p>
@@ -11,23 +22,38 @@ export default function RecentTopicsList({ topics, heading }) {
         className="space-y-4"
       >
         {topics.map((topic, index) => (
-          <Accordion.Item value={`item-${index}`}>
+          <Accordion.Item value={`item-${index}`} key={topic.id}>
             <Accordion.Trigger className="border bg-slate-200 p-1 text-sm font-semibold text-gray-900">
               {topic.title}
             </Accordion.Trigger>
             <Accordion.Content className="flex flex-col space-y-2 divide-y">
               {topic.links.map((link) => (
-                <div className="py-2">
-                  <p className="text-sm font-normal text-gray-800">
-                    {link.title}
-                  </p>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    className="font-mono text-xs text-gray-600"
-                  >
-                    {link.url}
-                  </a>
+                <div className="flex items-center space-x-2">
+                  <div className="flex items-center">
+                    <Checkbox.Root
+                      onCheckedChange={() => toggleLinkChecked(link.id)}
+                      className="flex h-3.5 w-3.5 items-center justify-center rounded-sm border-2 border-gray-600"
+                    >
+                      <Checkbox.Indicator>
+                        <CheckIcon />
+                      </Checkbox.Indicator>
+                    </Checkbox.Root>
+                  </div>
+                  <div className="py-2">
+                    <p className="text-sm font-normal text-gray-800">
+                      {link.title}
+                    </p>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      className="font-mono text-xs text-gray-600"
+                    >
+                      {link.url}
+                    </a>
+                  </div>
+                  <div className="flex items-center">
+                    <ListDropdownMenu></ListDropdownMenu>
+                  </div>
                 </div>
               ))}
             </Accordion.Content>
