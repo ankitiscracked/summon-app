@@ -36,10 +36,10 @@ export default function LinkBundles() {
               className="block space-y-2 rounded-md border p-4 shadow-sm hover:bg-gray-100"
             >
               <div className="flex justify-between">
-                <p className="text-sm font-semibold">{bundle.title}</p>
+                <p className="text-lg font-semibold">{bundle.title}</p>
                 {/* <p>{bundle.totalLinksCount}</p> */}
               </div>
-              <p className="text-xs">{bundle.description}</p>
+              <p className="text-sm">{bundle.description}</p>
               {/* <div>{bundle.recentLinks.map(<p>{link.title}</p>)}</div> */}
               <div className="flex justify-end space-x-4">
                 <CopyIcon />

@@ -22,11 +22,11 @@ export default function RecentLinksList({ links, heading }) {
       <p className="text-md font-semibold">{heading}</p>
       <div className="flex flex-col divide-y">
         {links.map((link) => (
-          <div className="flex space-x-2" key={link.id}>
+          <div className="flex space-x-4" key={link.id}>
             <div className="flex items-center">
               <Checkbox.Root
                 onCheckedChange={() => toggleLinkChecked(link.id)}
-                className="flex h-3.5 w-3.5 items-center justify-center rounded-sm border-2 border-gray-600"
+                className="flex h-3 w-3 items-center justify-center rounded-sm border-2 border-gray-600"
               >
                 <Checkbox.Indicator>
                   <CheckIcon />
@@ -44,7 +44,10 @@ export default function RecentLinksList({ links, heading }) {
               </a>
             </div>
             <div className="flex items-center">
-              <ListDropdownMenu></ListDropdownMenu>
+              <ListDropdownMenu
+                itemId={link.id}
+                itemType="LINK"
+              ></ListDropdownMenu>
             </div>
           </div>
         ))}

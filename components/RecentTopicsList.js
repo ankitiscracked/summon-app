@@ -26,13 +26,13 @@ export default function RecentTopicsList({ topics, heading }) {
             <Accordion.Trigger className="border bg-slate-200 p-1 text-sm font-semibold text-gray-900">
               {topic.title}
             </Accordion.Trigger>
-            <Accordion.Content className="flex flex-col space-y-2 divide-y">
+            <Accordion.Content className="mt-2 flex flex-col space-y-2 divide-y">
               {topic.links.map((link) => (
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-4">
                   <div className="flex items-center">
                     <Checkbox.Root
                       onCheckedChange={() => toggleLinkChecked(link.id)}
-                      className="flex h-3.5 w-3.5 items-center justify-center rounded-sm border-2 border-gray-600"
+                      className="flex h-3 w-3 items-center justify-center rounded-sm border-2 border-gray-600"
                     >
                       <Checkbox.Indicator>
                         <CheckIcon />

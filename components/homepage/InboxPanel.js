@@ -1,0 +1,74 @@
+import axios from "axios";
+import { useQuery } from "react-query";
+import ErrorMessage from "../messages/ErrorMessage";
+import LoadingMessage from "../messages/LoadingMessage";
+
+export default function InboxPanel() {
+  const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
+  const { isLoading, error, data, status } = useQuery("inbox", async () => {
+    const response = await axios.get(`${url}/inbox?offset=0&count=25`);
+    return response.data.data;
+  });
+
+  if (isLoading) {
+    return <LoadingMessage message="Summoning the inbox items" />;
+  }
+
+  if (error) {
+    return <ErrorMessage message="Couldn't summon the inbox items" />;
+  }
+
+  console.log("data: ", data);
+
+  return (
+    <>
+      {data.length > 0 ? (
+        <div className="mt-8 flex flex-col divide-y">
+          {data.map((inboxItem) => (
+            <>
+              {inboxItem.type === "LINK" ? (
+                <div className="space-y-1 py-3">
+                  <p
+                    className={`text-sm text-gray-700 ${
+                      inboxItem.unread ? "font-semibold" : "font-normal"
+                    }`}
+                  >
+                    {inboxItem.item.title}
+                  </p>
+                  <a
+                    className={`${
+                      inboxItem.unread ? "font-semibold" : "font-normal"
+                    } font-mono text-xs text-blue-600`}
+                  >
+                    {inboxItem.item.url}
+                  </a>
+                </div>
+              ) : (
+                <div className="space-y-2 py-3">
+                  <p className="text-sm">{inboxItem.item.title}</p>
+                  <div className="flex space-x-4">
+                    <p className="border border-black px-1 font-mono text-xs">
+                      {inboxItem.item.tabGroups.length} tab groups
+                    </p>
+                    <p className="border border-black px-1 font-mono text-xs">
+                      {inboxItem.item.linkBundles.length} link bundles
+                    </p>
+                    <p className="border border-black px-1 font-mono text-xs">
+                      {inboxItem.item.miscLinks.length} other links{" "}
+                    </p>
+                  </div>
+                </div>
+              )}
+            </>
+          ))}
+        </div>
+      ) : (
+        <div className="flex h-96 items-center justify-center">
+          <div>
+            <p>Shoot! Inbox is empty.</p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

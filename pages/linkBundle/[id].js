@@ -26,13 +26,17 @@ export default () => {
     <>
       {linkBundle ? (
         <div className="flex items-center justify-center">
-          <div className="mt-12 flex w-1/2 flex-col space-y-2 rounded-md border p-12 shadow">
-            <p className="text-lg font-bold text-gray-700">
-              {linkBundle.title}
-            </p>
-            <p className="italic">{linkBundle.description}</p>
-            <p className="text-md font-semibold">Links</p>
-            <div className="flex flex-col space-y-2 divide-y border p-4">
+          <div className="mt-12 flex w-1/2 flex-col rounded-md border shadow">
+            <div className="space-y-2 rounded-t-md bg-gray-800 px-4 pt-2">
+              <p className="text-xl font-bold text-white">{linkBundle.title}</p>
+              <p className="h-24 p-2 italic text-white">
+                {linkBundle.description}
+              </p>
+            </div>
+            <div className="  bg-slate-50 pt-4">
+              <p className="pl-4  text-lg font-semibold">Links</p>
+            </div>
+            <div className="flex flex-col space-y-2 divide-y bg-slate-50 p-4">
               {linkBundle.links.data.map((link) => (
                 <div key={link.id}>
                   <p>{link.title}</p>

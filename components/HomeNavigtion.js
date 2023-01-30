@@ -1,4 +1,5 @@
 import * as Tabs from "@radix-ui/react-tabs";
+import InboxPanel from "./homepage/InboxPanel";
 import LinksPanel from "./LinksPanel";
 import NotesPanel from "./NotesPanel";
 import ProjectsPanel from "./ProjectsPanel";
@@ -12,8 +13,8 @@ function classNames(...classes) {
 export default function HomeNavigation() {
   const navs = ["Recent", "Inbox", "Links", "Sessions"];
   return (
-    <div className="mt-12 flex flex-col items-start">
-      <Tabs.Root defaultValue="recent">
+    <div className="mt-12">
+      <Tabs.Root defaultValue="Recent">
         <Tabs.List className="flex flex-row space-x-8 rounded-md p-1">
           {navs.map((nav) => (
             <Tabs.Trigger
@@ -25,32 +26,19 @@ export default function HomeNavigation() {
             </Tabs.Trigger>
           ))}
         </Tabs.List>
-        <Tabs.Content value="recent">
+        <Tabs.Content value="Recent">
           <RecentsPanel />
         </Tabs.Content>
-        <Tabs.Content value="inbox">{/* <RecentsPanel /> */}</Tabs.Content>
-        <Tabs.Content value="links">
+        <Tabs.Content value="Inbox">
+          <InboxPanel />
+        </Tabs.Content>
+        <Tabs.Content value="Links">
           <LinksPanel />
         </Tabs.Content>
-        <Tabs.Content value="sessions">
+        <Tabs.Content value="Sessions">
           <SessionsPanel />
         </Tabs.Content>
       </Tabs.Root>
-
-      {/* <div className="fixed inset-x-0 bottom-0 mx-auto mb-4 flex h-16 w-1/2 rounded-md border bg-white p-4 opacity-100 shadow-lg">
-        <p className="font-semibold text-slate-600">2 links selected</p>
-        <div className="ml-auto flex items-center space-x-2">
-          <button className=" rounded-md border p-2 font-semibold text-slate-600">
-            Share
-          </button>
-          <button className=" rounded-md border p-2 font-semibold text-slate-600">
-            Create link collection
-          </button>
-          <button className=" rounded-md border p-2 font-semibold text-slate-600">
-            Delete
-          </button>
-        </div>
-      </div> */}
     </div>
   );
 }
