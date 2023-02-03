@@ -1,3 +1,4 @@
+import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useQuery } from "react-query";
 import ErrorMessage from "./messages/ErrorMessage";
@@ -32,7 +33,10 @@ export default function LinksPanel() {
         <div className="mt-8 mb-32 flex flex-col space-y-8">
           <div className="flex space-x-4">
             <div className="flex-1">
-              <p className="text-md font-semibold">Pinned Links</p>
+              <div className="flex items-center space-x-3">
+                <DrawingPinFilledIcon />
+                <p className="text-md font-semibold">Pinned Links</p>
+              </div>
               <div className="flex flex-col divide-y">
                 {data.pinned.map((pin) => (
                   <div className="py-3">

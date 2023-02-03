@@ -1,34 +1,50 @@
+import { Combobox } from "@headlessui/react";
+
 export default function CommandPalleteResults({ commandResults }) {
   return (
-    <div className="flex w-3/5 flex-col">
+    <div className="flex flex-col">
       <Combobox.Options
         static
         className="max-h-96 overflow-y-auto py-4 text-sm"
       >
-        {commandResults.map((res) => {
-          return (
-            <Combobox.Option value={res}>
-              {({ active }) => (
-                <div
-                  className={`px-4 py-2 ${
-                    active ? "bg-indigo-500" : "bg-white"
-                  }`}
-                >
+        {commandResults &&
+          commandResults.links &&
+          commandResults.links.map((link) => {
+            return (
+              <Combobox.Option value={link} key={link.id}>
+                {({ active }) => (
                   <div
-                    className={`font-medium ${
-                      active ? "text-white" : "text-gray-900"
+                    className={`rounded-md px-4 py-2 ${
+                      active ? "bg-slate-200" : "bg-white"
                     }`}
                   >
-                    {res.data.title}
+                    <p className="font-sm">{link.title}</p>
+                    <a className="font-mono text-xs">{link.url}</a>
                   </div>
-                  <div className={active ? "text-indigo-200" : "text-gray-500"}>
-                    {res.data.url}
+                )}
+              </Combobox.Option>
+            );
+          })}
+        {commandResults &&
+          commandResults.links &&
+          commandResults.sessions.map((session) => {
+            return (
+              <Combobox.Option value={session} key={session.id}>
+                {({ active }) => (
+                  <div
+                    className={`rounded-md px-4 py-2 ${
+                      active ? "bg-slate-200" : "bg-white"
+                    }`}
+                  >
+                    <div className="font-normal">{session.title}</div>
+                    <div className="font-mono text-sm">
+                      {session.lastResumedOn}
+                    </div>
                   </div>
-                </div>
-              )}
-            </Combobox.Option>
-          );
-        })}
+                )}
+              </Combobox.Option>
+            );
+          })}
       </Combobox.Options>
     </div>
   );

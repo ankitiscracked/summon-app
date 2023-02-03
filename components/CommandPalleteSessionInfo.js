@@ -1,37 +1,40 @@
-function FrequentLinks({ activeOption, frequentLinks }) {
+function FrequentLinks({ frequentLinks }) {
   return (
-    <>
+    <div className="space-y-2">
       <div className="flex items-center justify-between px-4 py-2">
-        <p className="text-md font-bold text-gray-700">Top links</p>
+        <p className="text-md font-bold text-gray-700">Misc links</p>
         <p className="text-xs text-slate-500">
-          {activeOption.data.linksCount} total links
+          {frequentLinks.length} misc links
         </p>
       </div>
       {frequentLinks.map((link) => (
         <div className="px-4 py-1 hover:bg-gray-200">
-          <p className="text-sm font-semibold text-gray-900">{link.title}</p>
+          <p className="text-sm text-gray-900">{link.title}</p>
           <a
-            href={link.url}
-            className="text-sm font-normal text-gray-500 hover:font-semibold hover:text-blue-600"
+            href={link.link}
+            target="_blank"
+            className="font-mono text-xs text-blue-500"
           >
-            {link.url}
+            {link.link}
           </a>
         </div>
       ))}
-      <div className="flex justify-center pt-2 pb-2">
-        <a className="text-xs underline">See all links</a>
-      </div>
-    </>
+    </div>
   );
 }
 
-function RecentTabGroups({ activeOption, recentTabGroups }) {
+function RecentTabGroups({ recentTabGroups }) {
+  function openLinks(tabGroup) {
+    tabGroup.links.forEach((link) => {
+      window.open(link.link, "_blank");
+    });
+  }
   return (
-    <>
+    <div className="space-y-2">
       <div className="flex items-center justify-between px-4 py-2">
         <p className="text-md font-bold text-gray-700">Recent Tab Groups</p>
         <p className="font-slate-500 text-xs">
-          {activeOption.data.tabGroupCount} links groups
+          {recentTabGroups.length} tab groups
         </p>
       </div>
       {recentTabGroups.map((tabGroup) => (
@@ -45,67 +48,62 @@ function RecentTabGroups({ activeOption, recentTabGroups }) {
               Last resumed: {tabGroup.lastResumedOn} days ago
             </p>
           </div>
-          <button className="rounded-md border px-2 py-1 text-center text-xs text-gray-600 shadow-md">
-            Resume
+          <button
+            className="rounded-md border px-2 py-1 text-center text-xs text-gray-600 shadow-md"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              openLinks(tabGroup);
+              return false;
+            }}
+          >
+            Open links
           </button>
         </div>
       ))}
-      <div className="flex justify-center pt-2 pb-2">
-        <a className="text-xs underline">See all tab groups</a>
-      </div>
-    </>
+    </div>
   );
 }
 
-function RecentLinkBundles({ activeOption, recentLinkBundles }) {
+function RecentLinkBundles({ recentLinkBundles }) {
   return (
-    <>
+    <div className="space-y-2">
       <div className="flex items-center justify-between px-4 py-2">
         <p className="text-md font-bold text-gray-700">Recent Link Bundles</p>
         <p className="font-slate-500 text-xs">
-          {activeOption.data.linkBundleCount} links bundles
+          {recentLinkBundles.length} links bundles
         </p>
       </div>
       {recentLinkBundles.map((linkBundle) => (
         <div className="flex items-center justify-between px-4 py-1">
           <div className="flex flex-col">
-            <p className="text-sm font-semibold text-gray-700">
-              {linkBundle.title}
-            </p>
-            <p className="text-xs text-gray-500">
-              {linkBundle.linksCount} links
-            </p>
-            <p className="text-xs text-gray-500">
-              Last resumed: {linkBundle.lastResumedOn} days ago
+            <p className="rounded-md bg-slate-200 p-2 text-sm text-gray-800">
+              {linkBundle.hostName}
             </p>
           </div>
           <button className="rounded-md border px-2 py-1 text-center text-xs text-gray-600 shadow-md">
-            Resume
+            Open links
           </button>
         </div>
       ))}
-      <div className="flex justify-center pt-2 pb-2">
-        <a className="text-xs underline">See all link bundles</a>
-      </div>
-    </>
+    </div>
   );
 }
 
 export default function CommandPalleteSessionInfo({ activeOption }) {
   return (
-    <div className="max-h-96 w-2/5 overflow-y-auto">
-      <FrequentLinks
-        activeOption={activeOption}
-        frequentLinks={activeOption.data.frequentLinks}
-      />
-      <RecentTabGroups
-        activeOption={activeOption}
-        recentTabGroups={activeOption.data.recentTabGroups}
-      />
-      <RecentLinkBundles
-        activeOption={activeOption}
-        recentLinkBundles={activeOption.data.recentLinkBundles}
-      />
+    <div className="flex max-h-96 flex-col space-y-4 divide-y overflow-y-auto overflow-x-hidden">
+      {activeOption.recentTabGroups && (
+        <RecentTabGroups recentTabGroups={activeOption.tabGroups} />
+      )}
+
+      {activeOption.recentLinkBundles && (
+        <RecentLinkBundles recentLinkBundles={activeOption.linkBundles} />
+      )}
+
+      {activeOption.miscLinks && (
+        <FrequentLinks frequentLinks={activeOption.miscLinks} />
+      )}
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { useState } from "react";
 import HeroSection from "../components/HeroSection";
 import HomeNavigation from "../components/HomeNavigtion";
+import ActionsPanel from "../components/homepage/ActionsPanel";
 import Layout from "../components/Layout";
 import { useAuth } from "../utils/useAuth";
 
@@ -25,27 +26,7 @@ export default function Home() {
               <HeroSection />
               <HomeNavigation />
             </div>
-            <div className="mt-20 flex h-64 w-1/4 flex-col space-y-2 rounded-md bg-gray-100 p-4 font-sans subpixel-antialiased">
-              <div className="rounded-md bg-white px-4 py-4">
-                <p className="font-bold text-gray-600">
-                  Import twitter bookmarks
-                </p>
-                <p className="text-xs font-medium">
-                  Bring all your twitter bookmarks to search them with a few
-                  clicks!
-                </p>
-                <button className="mt-4 rounded-md border px-4 py-1 text-sm text-gray-700 shadow-md">
-                  Import
-                </button>
-              </div>
-
-              {/* <button
-                onClick={handleOnLogoutClick}
-                className="mt-32 w-32 rounded-md border bg-red-300 px-4 py-1 text-gray-800 shadow-md"
-              >
-                Logout
-              </button> */}
-            </div>
+            <ActionsPanel />
           </div>
         </Layout>
       ) : (

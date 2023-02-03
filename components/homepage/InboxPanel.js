@@ -1,3 +1,4 @@
+import { GlobeIcon, Link2Icon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useQuery } from "react-query";
 import ErrorMessage from "../messages/ErrorMessage";
@@ -28,13 +29,16 @@ export default function InboxPanel() {
             <>
               {inboxItem.type === "LINK" ? (
                 <div className="space-y-1 py-3">
-                  <p
-                    className={`text-sm text-gray-700 ${
-                      inboxItem.unread ? "font-semibold" : "font-normal"
-                    }`}
-                  >
-                    {inboxItem.item.title}
-                  </p>
+                  <div className="flex items-center space-x-3">
+                    <Link2Icon />
+                    <p
+                      className={`text-sm text-gray-700 ${
+                        inboxItem.unread ? "font-semibold" : "font-normal"
+                      }`}
+                    >
+                      {inboxItem.item.title}
+                    </p>
+                  </div>
                   <a
                     className={`${
                       inboxItem.unread ? "font-semibold" : "font-normal"
@@ -45,7 +49,10 @@ export default function InboxPanel() {
                 </div>
               ) : (
                 <div className="space-y-2 py-3">
-                  <p className="text-sm">{inboxItem.item.title}</p>
+                  <div className="flex items-center space-x-3">
+                    <GlobeIcon />
+                    <p className="text-sm">{inboxItem.item.title}</p>
+                  </div>
                   <div className="flex space-x-4">
                     <p className="border border-black px-1 font-mono text-xs">
                       {inboxItem.item.tabGroups.length} tab groups

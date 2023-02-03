@@ -2,6 +2,7 @@ import { async } from "@firebase/util";
 import axios from "axios";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
+import Layout from "../../components/Layout";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 
 export default () => {
@@ -23,7 +24,7 @@ export default () => {
   }, [router.isReady]);
 
   return (
-    <>
+    <Layout>
       {linkBundle ? (
         <div className="flex items-center justify-center">
           <div className="mt-12 flex w-1/2 flex-col rounded-md border shadow">
@@ -55,6 +56,6 @@ export default () => {
       ) : (
         <LoadingMessage message="Summoning the link bundle.." />
       )}
-    </>
+    </Layout>
   );
 };

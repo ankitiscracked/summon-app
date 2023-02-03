@@ -2,6 +2,7 @@ import { CopyIcon, PaperPlaneIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
 import { useQuery } from "react-query";
+import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 
@@ -26,7 +27,7 @@ export default function LinkBundles() {
   }
 
   return (
-    <>
+    <Layout>
       {data.data ? (
         <div className="m-8 grid grid-cols-4 gap-4">
           {data.data.map((bundle) => (
@@ -57,6 +58,6 @@ export default function LinkBundles() {
           <button>See guide</button>
         </div>
       )}
-    </>
+    </Layout>
   );
 }
