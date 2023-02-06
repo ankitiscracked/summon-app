@@ -1,9 +1,9 @@
 import * as Accordion from "@radix-ui/react-accordion";
-import ListDropdownMenu from "./links/ListDropDownMenu";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
+import DropdownMenu from "../common/DropdownMenu";
 
-export default function RecentTopicsList({ topics, heading }) {
+export default function RecentTopics({ topics, heading }) {
   function toggleLinkChecked(linkId) {
     alert(linkId);
     // if (checkedLinkIds.includes(linkId)) {
@@ -28,7 +28,7 @@ export default function RecentTopicsList({ topics, heading }) {
             </Accordion.Trigger>
             <Accordion.Content className="mt-2 flex flex-col space-y-2 divide-y">
               {topic.links.map((link) => (
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-4" key={link.id}>
                   <div className="flex items-center">
                     <Checkbox.Root
                       onCheckedChange={() => toggleLinkChecked(link.id)}
@@ -46,13 +46,14 @@ export default function RecentTopicsList({ topics, heading }) {
                     <a
                       href={link.url}
                       target="_blank"
+                      rel="noreferrer"
                       className="font-mono text-xs text-gray-600"
                     >
                       {link.url}
                     </a>
                   </div>
                   <div className="flex items-center">
-                    <ListDropdownMenu></ListDropdownMenu>
+                    <DropdownMenu />
                   </div>
                 </div>
               ))}

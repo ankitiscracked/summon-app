@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useQuery } from "react-query";
 
-export default function ActionsPanel() {
+export default function CAllToActions() {
   const authProvider = new TwitterAuthProvider();
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const [integrationError, setIntegrationError] = useState();

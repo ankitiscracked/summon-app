@@ -28,6 +28,7 @@ export default function Tags() {
             <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
             {tagGroup.tags.map((tag) => (
               <Link
+                key={tag.id}
                 href={`/search?tag=${tag.title}`}
                 className="inline-block bg-slate-200 p-1 text-sm"
               >

@@ -4,7 +4,7 @@ import { useQuery } from "react-query";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 
-export default function InboxPanel() {
+export default function InboxTab() {
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data, status } = useQuery("inbox", async () => {
     const response = await axios.get(`${url}/inbox?offset=0&count=25`);
@@ -18,8 +18,6 @@ export default function InboxPanel() {
   if (error) {
     return <ErrorMessage message="Couldn't summon the inbox items" />;
   }
-
-  console.log("data: ", data);
 
   return (
     <>

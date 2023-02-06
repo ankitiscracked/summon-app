@@ -1,11 +1,10 @@
-import CommandPallete from "./CommandPallete";
-import Sidebar from "./Sidebar";
+import CommandPallete from "./command/CommandPallette";
 
 export default function Layout({ children }) {
   return (
     // <div className="flex h-screen justify-start">
     //   <Sidebar />
-    <div className="bg-white">
+    <div>
       <CommandPallete />
       {children}
     </div>

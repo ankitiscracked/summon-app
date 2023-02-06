@@ -1,25 +1,29 @@
 import { Combobox } from "@headlessui/react";
+import { CheckIcon } from "@radix-ui/react-icons";
 
-export default function CommandPalleteResults({ commandResults }) {
+export default function CommandResults({ commandResults }) {
   return (
     <div className="flex flex-col">
       <Combobox.Options
         static
-        className="max-h-96 overflow-y-auto py-4 text-sm"
+        className="max-h-96 overflow-y-auto scroll-smooth py-4 text-sm"
       >
         {commandResults &&
           commandResults.links &&
           commandResults.links.map((link) => {
             return (
               <Combobox.Option value={link} key={link.id}>
-                {({ active }) => (
+                {({ active, selected }) => (
                   <div
                     className={`rounded-md px-4 py-2 ${
                       active ? "bg-slate-200" : "bg-white"
                     }`}
                   >
-                    <p className="font-sm">{link.title}</p>
-                    <a className="font-mono text-xs">{link.url}</a>
+                    <div className="justify-between">
+                      <p className="font-sm">{link.title}</p>
+                      <a className="font-mono text-xs">{link.url}</a>
+                    </div>
+                    {selected && <CheckIcon />}
                   </div>
                 )}
               </Combobox.Option>

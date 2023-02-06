@@ -2,16 +2,18 @@ import { Combobox, Dialog } from "@headlessui/react";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { useQuery } from "react-query";
-import { useDebounce } from "../utils/hooks";
-import BottomActionBar from "./command/BottomActionBar";
-import CommandPalleteLinkInfo from "./CommandPalleteLinkInfo";
-import CommandPalleteResults from "./CommandPalleteResults";
-import CommandPalleteSessionInfo from "./CommandPalleteSessionInfo";
+import { useDebounce } from "../../utils/hooks";
+import { useAuth } from "../../utils/useAuth";
+import CommandBottomAction from "./CommandBottomAction";
+import CommandResultLinkDetail from "./CommandResultLinkDetails";
+import CommandResults from "./CommandResults";
+import CommandResultSessionDetail from "./CommandResultSessionDetail";
 
 export default function CommandPallete() {
+  const auth = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [selectedRes, setSelectedRes] = useState();
+  const [selectedItems, setSelectedItems] = useState();
   const debouncedQuery = useDebounce(query, 300);
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
@@ -19,9 +21,14 @@ export default function CommandPallete() {
   const { data, refetch, remove } = useQuery(
     "command_search",
     async () => {
-      const result = await axios.post(`${url}/search/commandbar`, {
-        query: debouncedQuery,
-      });
+      const idToken = await auth.user.getIdToken(true);
+      const result = await axios.post(
+        `${url}/search/commandbar`,
+        {
+          query: debouncedQuery,
+        },
+        { headers: { idToken: idToken } }
+      );
       return result.data.data;
     },
     {
@@ -69,9 +76,10 @@ export default function CommandPallete() {
     >
       <Dialog.Overlay className="fixed inset-0 bg-gray-500/75" />
       <Combobox
-        value={selectedRes}
+        multiple
+        value={selectedItems}
         onChange={(res) => {
-          setSelectedRes(res);
+          setSelectedItems(res);
           //todo: open the link in a new tab
           // window.open(link.link, "_blank");
           if (res.type === "LINK") {
@@ -90,28 +98,20 @@ export default function CommandPallete() {
             />
             <div className="flex flex-row">
               <div className="w-3/5">
-                <CommandPalleteResults commandResults={data} />
+                <CommandResults commandResults={data} />
               </div>
 
               <div className="w-2/5">
-                {/* {activeOption && activeOption.itemType === "LINK" && (
-                  <CommandPalleteLinkInfo activeOption={activeOption} />
-                )} */}
+                {activeOption && activeOption.itemType === "LINK" && (
+                  <CommandResultLinkDetail link={activeOption} />
+                )}
 
                 {activeOption && activeOption.itemType === "SESSION" && (
-                  <CommandPalleteSessionInfo activeOption={activeOption} />
-                )}
-
-                {activeOption && activeOption.itemType === "TOPIC" && (
-                  <CommandPalleteProjectInfo activeOption={activeOption} />
-                )}
-
-                {activeOption && activeOption.itemType === "TAG" && (
-                  <CommandPalleteProjectInfo activeOption={activeOption} />
+                  <CommandResultSessionDetail session={activeOption} />
                 )}
               </div>
             </div>
-            <BottomActionBar commandResults={data} />
+            <CommandBottomAction results={data} selected={selectedItems} />
           </>
         )}
       </Combobox>

@@ -4,7 +4,7 @@ export default function LoadingSpinner({ display }) {
       <svg
         aria-hidden="true"
         role="status"
-        class="mr-2 inline h-5 w-5 animate-spin text-indigo-300"
+        className="mr-2 inline h-5 w-5 animate-spin text-indigo-300"
         viewBox="0 0 100 101"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

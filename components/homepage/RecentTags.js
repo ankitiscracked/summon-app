@@ -1,8 +1,7 @@
 import * as Accordion from "@radix-ui/react-accordion";
-import { LinkedInLogoIcon } from "@radix-ui/react-icons";
-import ListDropdownMenu from "./links/ListDropDownMenu";
+import DropdownMenu from "../common/DropdownMenu";
 
-export default function RecentTagsList({ tags, heading }) {
+export default function RecentTags({ tags, heading }) {
   return (
     <div className="mb-24 flex flex-col space-y-2 p-2">
       <p className="text-md font-semibold">{heading}</p>
@@ -23,7 +22,7 @@ export default function RecentTagsList({ tags, heading }) {
                   <p className="text-md font-nomal underline">Links</p>
                   <div className="flex flex-col divide-y">
                     {tag.links.map((link) => (
-                      <div className="flex justify-between">
+                      <div className="flex justify-between" key={link.id}>
                         <div className="py-2">
                           <p className="text-sm font-normal text-gray-700">
                             {link.title}
@@ -31,13 +30,14 @@ export default function RecentTagsList({ tags, heading }) {
                           <a
                             href={link.url}
                             target="_blank"
+                            rel="noreferrer"
                             className="font-mono text-xs text-gray-500"
                           >
                             {link.url}
                           </a>
                         </div>
                         <div className="flex items-center">
-                          <ListDropdownMenu></ListDropdownMenu>
+                          <DropdownMenu />
                         </div>
                       </div>
                     ))}
@@ -48,7 +48,7 @@ export default function RecentTagsList({ tags, heading }) {
                 <div>
                   <p className="text-md font-nomal underline">Sessions</p>
                   {tag.sessions.map((session) => (
-                    <div>
+                    <div key={session.id}>
                       <p className="text-sm font-normal text-gray-700">
                         {session.title}
                       </p>

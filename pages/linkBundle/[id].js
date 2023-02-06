@@ -44,6 +44,7 @@ export default () => {
                   <a
                     href={link.url}
                     target="_blank"
+                    rel="noreferrer"
                     className="font-mono text-blue-600 hover:text-blue-500"
                   >
                     {link.url}

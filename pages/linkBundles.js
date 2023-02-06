@@ -52,8 +52,8 @@ export default function LinkBundles() {
       ) : (
         <div className="flex flex-col items-center justify-center">
           <p>
-            Shoot! You don't have any link bundles yet. Click below to find out
-            how to make your first link bundle.
+            `Shoot! You don&apost have any link bundles yet. Click below to find
+            out how to make your first link bundle.`
           </p>
           <button>See guide</button>
         </div>

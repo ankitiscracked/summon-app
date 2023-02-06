@@ -1,5 +1,5 @@
 import LinkBundleDialog from "../links/LinkBundleDialog";
-import ListDropdownMenu from "../links/ListDropDownMenu";
+import ListDropdownMenu from "./DropdownMenu";
 
 export default function BottomActionNavigation({ linkIds }) {
   function createLinkBundle(linksIds) {}

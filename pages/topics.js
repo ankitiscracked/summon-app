@@ -1,4 +1,5 @@
 import axios from "axios";
+import Link from "next/link";
 import { useQuery } from "react-query";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
@@ -29,6 +30,7 @@ export default function Topics() {
           <p className="text-md font-semibold">{topicGroup.id}</p>
           {topicGroup.topic.map((topic) => (
             <Link
+              key={topic.id}
               href={`/search?topic=${topic.title}`}
               className="inline-block bg-slate-200 p-1 text-sm"
             >

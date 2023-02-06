@@ -1,12 +1,11 @@
-import { CheckIcon, DotsHorizontalIcon } from "@radix-ui/react-icons";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import ListDropdownMenu from "./ListDropDownMenu";
 import * as Checkbox from "@radix-ui/react-checkbox";
+import { CheckIcon } from "@radix-ui/react-icons";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import BottomActionNavigation from "../common/BottomActionNavigation";
+import ListDropdownMenu from "../common/DropdownMenu";
 
-export default function RecentLinksList({ links, heading }) {
+export default function RecentLinks({ links, heading }) {
   const [checkedLinkIds, setCheckedLinkIds] = useState([]);
 
   function toggleLinkChecked(linkId) {
@@ -18,7 +17,7 @@ export default function RecentLinksList({ links, heading }) {
   }
 
   return (
-    <div className="p-2">
+    <div className="p-4">
       <p className="text-md font-semibold">{heading}</p>
       <div className="flex flex-col divide-y">
         {links.map((link) => (
@@ -38,6 +37,7 @@ export default function RecentLinksList({ links, heading }) {
               <a
                 href={link.url}
                 target="_blank"
+                rel="noreferrer"
                 className="m-0 font-mono text-xs text-gray-600"
               >
                 {link.url}

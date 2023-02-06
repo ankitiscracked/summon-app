@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { useRouter } from "next/router";
-import { useState } from "react";
 import HeroSection from "../components/HeroSection";
-import HomeNavigation from "../components/HomeNavigtion";
-import ActionsPanel from "../components/homepage/ActionsPanel";
+import CAllToActions from "../components/homepage/CallToActions";
+import HomePageTabs from "../components/homepage/HomePageTabs";
 import Layout from "../components/Layout";
 import { useAuth } from "../utils/useAuth";
 
 export default function Home() {
-  const [apiResText, setApiResText] = useState();
-  const router = useRouter();
   const auth = useAuth();
 
+  //logout from app and extension
   function handleOnLogoutClick() {
     auth.logOut();
     // window.postMessage({ type: "FROM_SUMMON" }, "*");
@@ -21,12 +18,12 @@ export default function Home() {
     <>
       {auth.user ? (
         <Layout>
-          <div className="mx-24 flex flex-row space-x-4 font-sans subpixel-antialiased">
+          <div className="mx-24 flex flex-row space-x-4 font-sans">
             <div className=" flex w-3/4 flex-col">
               <HeroSection />
-              <HomeNavigation />
+              <HomePageTabs />
             </div>
-            <ActionsPanel />
+            <CAllToActions />
           </div>
         </Layout>
       ) : (

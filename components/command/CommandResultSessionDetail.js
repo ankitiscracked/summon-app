@@ -1,18 +1,17 @@
-function FrequentLinks({ frequentLinks }) {
+function MiscLinks({ miscLinks }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between px-4 py-2">
         <p className="text-md font-bold text-gray-700">Misc links</p>
-        <p className="text-xs text-slate-500">
-          {frequentLinks.length} misc links
-        </p>
+        <p className="text-xs text-slate-500">{miscLinks.length} misc links</p>
       </div>
-      {frequentLinks.map((link) => (
-        <div className="px-4 py-1 hover:bg-gray-200">
+      {miscLinks.map((link) => (
+        <div className="px-4 py-1 hover:bg-gray-200" key={link.id}>
           <p className="text-sm text-gray-900">{link.title}</p>
           <a
             href={link.link}
             target="_blank"
+            rel="noreferrer"
             className="font-mono text-xs text-blue-500"
           >
             {link.link}
@@ -23,22 +22,24 @@ function FrequentLinks({ frequentLinks }) {
   );
 }
 
-function RecentTabGroups({ recentTabGroups }) {
+function TabGroups({ tabGroups }) {
   function openLinks(tabGroup) {
     tabGroup.links.forEach((link) => {
       window.open(link.link, "_blank");
     });
   }
+
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between px-4 py-2">
         <p className="text-md font-bold text-gray-700">Recent Tab Groups</p>
-        <p className="font-slate-500 text-xs">
-          {recentTabGroups.length} tab groups
-        </p>
+        <p className="font-slate-500 text-xs">{tabGroups.length} tab groups</p>
       </div>
-      {recentTabGroups.map((tabGroup) => (
-        <div className="flex items-center justify-between px-4 py-1">
+      {tabGroups.map((tabGroup) => (
+        <div
+          className="flex items-center justify-between px-4 py-1"
+          key={tabGroup.id}
+        >
           <div className="flex flex-col">
             <p className="text-sm font-semibold text-gray-700">
               {tabGroup.title}
@@ -65,17 +66,20 @@ function RecentTabGroups({ recentTabGroups }) {
   );
 }
 
-function RecentLinkBundles({ recentLinkBundles }) {
+function LinkBundles({ linkBundles }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between px-4 py-2">
         <p className="text-md font-bold text-gray-700">Recent Link Bundles</p>
         <p className="font-slate-500 text-xs">
-          {recentLinkBundles.length} links bundles
+          {linkBundles.length} links bundles
         </p>
       </div>
-      {recentLinkBundles.map((linkBundle) => (
-        <div className="flex items-center justify-between px-4 py-1">
+      {linkBundles.map((linkBundle) => (
+        <div
+          className="flex items-center justify-between px-4 py-1"
+          key={linkBundle.id}
+        >
           <div className="flex flex-col">
             <p className="rounded-md bg-slate-200 p-2 text-sm text-gray-800">
               {linkBundle.hostName}
@@ -90,20 +94,14 @@ function RecentLinkBundles({ recentLinkBundles }) {
   );
 }
 
-export default function CommandPalleteSessionInfo({ activeOption }) {
+export default function CommandResultSessionDetail({
+  session: { tabGroups, linkBundles, miscLinks },
+}) {
   return (
     <div className="flex max-h-96 flex-col space-y-4 divide-y overflow-y-auto overflow-x-hidden">
-      {activeOption.recentTabGroups && (
-        <RecentTabGroups recentTabGroups={activeOption.tabGroups} />
-      )}
-
-      {activeOption.recentLinkBundles && (
-        <RecentLinkBundles recentLinkBundles={activeOption.linkBundles} />
-      )}
-
-      {activeOption.miscLinks && (
-        <FrequentLinks frequentLinks={activeOption.miscLinks} />
-      )}
+      {tabGroups && <TabGroups tabGroups={tabGroups} />}
+      {linkBundles && <LinkBundles linkBundles={linkBundles} />}
+      {miscLinks && <MiscLinks miscLinks={miscLinks} />}
     </div>
   );
 }

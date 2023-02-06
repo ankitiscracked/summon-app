@@ -1,9 +1,9 @@
 import { ResumeIcon } from "@radix-ui/react-icons";
 import { useEffect, useState } from "react";
-import ListDropdownMenu from "../links/ListDropDownMenu";
+import ListDropdownMenu from "../common/DropdownMenu";
 import LoadingSpinner from "../messages/LoadingSpinner";
 
-export default function RecentSessionsList({ sessions, heading }) {
+export default function RecentSessions({ sessions, heading }) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
 
   useEffect(() => {
@@ -50,7 +50,10 @@ export default function RecentSessionsList({ sessions, heading }) {
                 <p className="text-xs">Tab Groups</p>
                 <div className="mt-1 space-x-2">
                   {session.tabGroups.map((tabGroup) => (
-                    <span className="rounded-sm border bg-slate-100 p-0.5 text-xs">
+                    <span
+                      className="rounded-sm border bg-slate-100 p-0.5 text-xs"
+                      key={tabGroup.id}
+                    >
                       {tabGroup.title}
                     </span>
                   ))}
@@ -63,7 +66,10 @@ export default function RecentSessionsList({ sessions, heading }) {
                 <p className="text-xs">Link Bundles</p>
                 <div className="mt-1 space-x-2">
                   {session.linkBundles.map((linkBundle) => (
-                    <span className="rounded-sm border bg-slate-100 p-0.5 text-xs">
+                    <span
+                      className="rounded-sm border bg-slate-100 p-0.5 text-xs"
+                      key={linkBundle.id}
+                    >
                       {linkBundle.hostName}
                     </span>
                   ))}
