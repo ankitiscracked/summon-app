@@ -5,11 +5,20 @@ import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 
 export default function InboxTab() {
+  const auth = useAuth();
+  const idToken = auth.user.getIdToken(true);
+
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const { isLoading, error, data, status } = useQuery("inbox", async () => {
-    const response = await axios.get(`${url}/inbox?offset=0&count=25`);
-    return response.data.data;
-  });
+  const { isLoading, error, data, status } = useQuery(
+    "inbox",
+    async () => {
+      const response = await axios.get(`${url}/inbox?offset=0&count=25`);
+      return response.data;
+    },
+    {
+      enabled: !!idToken,
+    }
+  );
 
   if (isLoading) {
     return <LoadingMessage message="Summoning the inbox items" />;
@@ -21,7 +30,7 @@ export default function InboxTab() {
 
   return (
     <>
-      {data.length > 0 ? (
+      {data && (
         <div className="mt-8 flex flex-col divide-y">
           {data.map((inboxItem) => (
             <>

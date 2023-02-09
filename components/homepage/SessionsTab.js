@@ -6,45 +6,64 @@ import LoadingMessage from "../messages/LoadingMessage";
 
 function Sessions(sessions, heading) {
   return (
-    <div>
-      {<p className="text-md font-semibold">{heading}</p>}
-      <div className="flex flex-col divide-y">
-        {sessions.map((session) => (
-          <div className="space-y-3 py-4" key={session.id}>
-            <p className="text-sm">{session.title}</p>
-            <div className="flex space-x-4">
-              <p className="border border-black px-1 font-mono text-xs">
-                {session.tabGroups.length} tab groups
-              </p>
-              <p className="border border-black px-1 font-mono text-xs">
-                {session.linkBundles.length} link bundles
-              </p>
-              <p className="border border-black px-1 font-mono text-xs">
-                {session.miscLinks.length} other links{" "}
-              </p>
-            </div>
-            <p className=" text-xs">Last resumed on: {session.lastOpenedOn}</p>
+    <>
+      {sessions ? (
+        <>
+          {<p className="text-md font-semibold">{heading}</p>}
+          <div className="flex flex-col divide-y">
+            {sessions.map((session) => (
+              <div className="space-y-3 py-4" key={session.id}>
+                <p className="text-sm">{session.title}</p>
+                <div className="flex space-x-4">
+                  <p className="border border-black px-1 font-mono text-xs">
+                    {session.tabGroups.length} tab groups
+                  </p>
+                  <p className="border border-black px-1 font-mono text-xs">
+                    {session.linkBundles.length} link bundles
+                  </p>
+                  <p className="border border-black px-1 font-mono text-xs">
+                    {session.miscLinks.length} other links{" "}
+                  </p>
+                </div>
+                <p className=" text-xs">
+                  Last resumed on: {session.lastOpenedOn}
+                </p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
-    </div>
+        </>
+      ) : (
+        <>
+          {isPinned && (
+            <div>
+              <p>No pinned sessios found</p>
+            </div>
+          )}
+        </>
+      )}
+    </>
   );
 }
 
 export default function SessionsTab() {
-  // const auth = useAuth;
-  //todo: get the firebase idToken here and send with the request
+  const auth = useAuth();
+  const idToken = auth.user.getIdToken(true);
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const { isLoading, error, data } = useQuery(
+  const {
+    isLoading,
+    error,
+    data: { pinned, timeGroupedSessions },
+  } = useQuery(
     ["sessions", "homepage"],
     async () => {
-      const response = await axios.get(`${url}/sessions/homepage`);
+      const response = await axios.get(
+        `${url}/sessions/homepage/count=50&offset=0`
+      );
       return response.data;
-    }
+    },
+    { enabled: !!idToken }
   );
-
-  const { pinned, timeGroupedSessions } = data;
 
   if (isLoading) {
     <LoadingMessage message="Summoning sessions..." />;
@@ -65,29 +84,22 @@ export default function SessionsTab() {
         <Sessions sessions={pinned} />
       </div>
 
-      {timeGroupedSessions.today.length > 0 && (
-        <Sessions sessions={timeGroupedSessions.today} heading="Today" />
-      )}
-
-      {timeGroupedSessions.yesterday.length > 0 && (
-        <Sessions
-          sessions={timeGroupedSessions.yesterday}
-          heading="Yesterday"
-        />
-      )}
-
-      {timeGroupedSessions.earlierThisWeek.length > 0 && (
-        <Sessions
-          sessions={timeGroupedSessions.earlierThisWeek}
-          heading="Earlier This Week"
-        />
-      )}
-
-      {data.timeGroupedSessions.earlierThisMonth.length > 0 && (
-        <Sessions
-          sessions={timeGroupedSessions.earlierThisMonth}
-          heading="Earlier This Month"
-        />
+      {timeGroupedSessions && (
+        <>
+          <Sessions sessions={timeGroupedSessions.today} heading="Today" />
+          <Sessions
+            sessions={timeGroupedSessions.yesterday}
+            heading="Yesterday"
+          />
+          <Sessions
+            sessions={timeGroupedSessions.earlierThisWeek}
+            heading="Earlier This Week"
+          />
+          <Sessions
+            sessions={timeGroupedSessions.earlierThisMonth}
+            heading="Earlier This Month"
+          />
+        </>
       )}
     </div>
   );
