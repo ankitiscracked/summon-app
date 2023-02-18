@@ -1,9 +1,11 @@
 import { ResumeIcon } from "@radix-ui/react-icons";
-import { useEffect, useState } from "react";
-import ListDropdownMenu from "../common/DropdownMenu";
+import { useContext, useEffect, useState } from "react";
 import LoadingSpinner from "../messages/LoadingSpinner";
+import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import { ExpandedViewContext } from "../../utils/contexts";
 
 export default function RecentSessions({ sessions, heading }) {
+  const expandedView = useContext(ExpandedViewContext);
   const [isSessionResuming, setIsSessionResuming] = useState(false);
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export default function RecentSessions({ sessions, heading }) {
         <div className="p-2">
           <p className="text-md font-semibold">{heading}</p>
           <div className="flex flex-col divide-y">
-            {sessions.map((session) => (
+            {sessions.data.map((session) => (
               // <div className="flex items-center">
               <div className="flex flex-col space-y-3 py-4" key={session.id}>
                 <div className="flex flex-row items-center justify-between">
@@ -47,7 +49,7 @@ export default function RecentSessions({ sessions, heading }) {
                   </p>
                 </div>
 
-                {session.tabGroups && (
+                {expandedView && session.tabGroups && (
                   <div>
                     <p className="text-xs">Tab Groups</p>
                     <div className="mt-1 space-x-2">
@@ -63,7 +65,7 @@ export default function RecentSessions({ sessions, heading }) {
                   </div>
                 )}
 
-                {session.linkBundles.length > 0 && (
+                {expandedView && session.linkBundles.length > 0 && (
                   <div>
                     <p className="text-xs">Link Bundles</p>
                     <div className="mt-1 space-x-2">
@@ -79,7 +81,7 @@ export default function RecentSessions({ sessions, heading }) {
                   </div>
                 )}
 
-                {session.miscLinks && (
+                {expandedView && session.miscLinks && (
                   <p className="font-mono text-xs italic">
                     and {session.miscLinks.length} other links
                   </p>
@@ -93,11 +95,11 @@ export default function RecentSessions({ sessions, heading }) {
                   </button>
                   <LoadingSpinner visible={isSessionResuming} />
                   <div className="flex items-center">
-                    <ListDropdownMenu
+                    <ItemDropdownMenu
                       side="top"
                       itemId={session.id}
                       itemType="SESSION"
-                    ></ListDropdownMenu>
+                    ></ItemDropdownMenu>
                   </div>
                 </div>
               </div>

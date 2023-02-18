@@ -3,7 +3,7 @@ import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useMutation, useQueryClient } from "react-query";
 
-export default function ListDropdownMenu({ side, itemId, itemType }) {
+export default function ItemDropdownMenu({ side, itemId, itemType }) {
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const queyClient = useQueryClient();
 

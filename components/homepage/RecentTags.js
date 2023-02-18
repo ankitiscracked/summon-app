@@ -1,7 +1,9 @@
 import * as Accordion from "@radix-ui/react-accordion";
-import DropdownMenu from "../common/DropdownMenu";
+import { useContext } from "react";
+import { ExpandedViewContext } from "../../utils/contexts";
 
 export default function RecentTags({ tags, heading }) {
+  const expandedView = useContext(ExpandedViewContext);
   return (
     <>
       {tags.data ? (
@@ -13,7 +15,7 @@ export default function RecentTags({ tags, heading }) {
             defaultValue="item-0"
             collapsible
           >
-            {tags.map((tag, index) => (
+            {tags.data.map((tag, index) => (
               <Accordion.Item value={`item-${index}`} key={tag.id}>
                 <Accordion.Trigger className="border bg-slate-200 p-1 text-sm font-semibold text-gray-700">
                   {`# ${tag.title}`}
@@ -29,18 +31,18 @@ export default function RecentTags({ tags, heading }) {
                               <p className="text-sm font-normal text-gray-700">
                                 {link.title}
                               </p>
-                              <a
-                                href={link.url}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="font-mono text-xs text-gray-500"
-                              >
-                                {link.url}
-                              </a>
+                              {expandedView && (
+                                <a
+                                  href={link.url}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="font-mono text-xs text-gray-500"
+                                >
+                                  {link.url}
+                                </a>
+                              )}
                             </div>
-                            <div className="flex items-center">
-                              <DropdownMenu />
-                            </div>
+                            <div className="flex items-center"></div>
                           </div>
                         ))}
                       </div>

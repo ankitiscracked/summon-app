@@ -7,8 +7,9 @@ import RecentSessions from "../sessions/RecentSessions";
 import { useAuth } from "../../utils/useAuth";
 import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import BottomActionNavigation from "../common/BottomActionNavigation";
+import { ExpandedViewContext } from "../../utils/contexts";
 
 export default function RecentsTab() {
   const auth = useAuth();
@@ -17,11 +18,7 @@ export default function RecentsTab() {
   const [checkedItems, setCheckedItems] = useState();
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const {
-    isLoading,
-    error,
-    data: { recentLinks, recentSessions, recentTopics, recentTags },
-  } = useQuery(
+  const { isLoading, error, data } = useQuery(
     "recentItems",
     async () => {
       const response = await axios.get(`${url}/recent/objects`, {
@@ -48,19 +45,26 @@ export default function RecentsTab() {
 
   return (
     <>
-      <div className="mt-8 grid grid-cols-2 gap-4">
-        <RecentLinks links={recentLinks} heading="Recent Links" />
-        <RecentSessions sessions={recentSessions} heading="Recent Sessions" />
-        <RecentTopics topics={recentTopics} heading="Recent Topics" />
-        <RecentTags tags={recentTags} heading="Recent Tags" />
-      </div>
+      {data && (
+        <div>
+          <div className="mt-6 grid grid-cols-2 gap-4">
+            <RecentLinks links={data.recentLinks} heading="Recent Links" />
+            <RecentSessions
+              sessions={data.recentSessions}
+              heading="Recent Sessions"
+            />
+            <RecentTopics topics={data.recentTopics} heading="Recent Topics" />
+            <RecentTags tags={data.recentTags} heading="Recent Tags" />
+          </div>
 
-      {checkedItems &&
-        checkedItems.length > 1 &&
-        createPortal(
-          <BottomActionNavigation itemIds={checkedItems} />,
-          document.body
-        )}
+          {checkedItems &&
+            checkedItems.length > 1 &&
+            createPortal(
+              <BottomActionNavigation itemIds={checkedItems} />,
+              document.body
+            )}
+        </div>
+      )}
     </>
   );
 }

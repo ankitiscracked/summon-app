@@ -1,6 +1,7 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useQuery } from "react-query";
+import { useAuth } from "../../utils/useAuth";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 
@@ -50,11 +51,7 @@ export default function SessionsTab() {
   const idToken = auth.user.getIdToken(true);
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const {
-    isLoading,
-    error,
-    data: { pinned, timeGroupedSessions },
-  } = useQuery(
+  const { isLoading, error, data } = useQuery(
     ["sessions", "homepage"],
     async () => {
       const response = await axios.get(
@@ -74,33 +71,40 @@ export default function SessionsTab() {
   }
 
   return (
-    <div className="mt-8 flex flex-col space-y-8">
-      <div className="flex items-center space-x-3">
-        <DrawingPinFilledIcon />
-        <p className="text-md font-semibold">Pinned Sessions</p>
-      </div>
+    <>
+      {data && (
+        <div className="mt-8 flex flex-col space-y-8">
+          <div className="flex items-center space-x-3">
+            <DrawingPinFilledIcon />
+            <p className="text-md font-semibold">Pinned Sessions</p>
+          </div>
 
-      <div className="grid grid-cols-4 gap-4">
-        <Sessions sessions={pinned} />
-      </div>
+          <div className="grid grid-cols-4 gap-4">
+            <Sessions sessions={data.pinned} />
+          </div>
 
-      {timeGroupedSessions && (
-        <>
-          <Sessions sessions={timeGroupedSessions.today} heading="Today" />
-          <Sessions
-            sessions={timeGroupedSessions.yesterday}
-            heading="Yesterday"
-          />
-          <Sessions
-            sessions={timeGroupedSessions.earlierThisWeek}
-            heading="Earlier This Week"
-          />
-          <Sessions
-            sessions={timeGroupedSessions.earlierThisMonth}
-            heading="Earlier This Month"
-          />
-        </>
+          {data.timeGroupedSessions && (
+            <>
+              <Sessions
+                sessions={data.timeGroupedSessions.today}
+                heading="Today"
+              />
+              <Sessions
+                sessions={data.timeGroupedSessions.yesterday}
+                heading="Yesterday"
+              />
+              <Sessions
+                sessions={data.timeGroupedSessions.earlierThisWeek}
+                heading="Earlier This Week"
+              />
+              <Sessions
+                sessions={data.timeGroupedSessions.earlierThisMonth}
+                heading="Earlier This Month"
+              />
+            </>
+          )}
+        </div>
       )}
-    </div>
+    </>
   );
 }

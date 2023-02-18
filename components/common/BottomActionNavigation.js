@@ -1,5 +1,4 @@
 import LinkBundleDialog from "../links/LinkBundleDialog";
-import ListDropdownMenu from "./DropdownMenu";
 
 export default function BottomActionNavigation({ itemIds }) {
   const linkIds = itemIds
@@ -19,9 +18,7 @@ export default function BottomActionNavigation({ itemIds }) {
         <button className=" rounded-md border p-2 font-semibold text-slate-600">
           Delete
         </button>
-        <div className="flex items-center">
-          <ListDropdownMenu></ListDropdownMenu>
-        </div>
+        <div className="flex items-center"></div>
       </div>
     </div>
   );

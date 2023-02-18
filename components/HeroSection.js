@@ -1,6 +1,6 @@
 export default function HeroSection() {
   return (
-    <div className="mt-20 flex justify-center">
+    <div className="mt-8 flex justify-center">
       <p>
         <span className="text-4xl font-extrabold text-blue-500">
           Cmd/Ctrl K

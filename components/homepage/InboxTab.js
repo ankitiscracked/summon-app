@@ -1,6 +1,7 @@
 import { GlobeIcon, Link2Icon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useQuery } from "react-query";
+import { useAuth } from "../../utils/useAuth";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 
@@ -20,6 +21,8 @@ export default function InboxTab() {
     }
   );
 
+  console.log("inbox data: ", data);
+
   if (isLoading) {
     return <LoadingMessage message="Summoning the inbox items" />;
   }
@@ -30,7 +33,7 @@ export default function InboxTab() {
 
   return (
     <>
-      {data && (
+      {data ? (
         <div className="mt-8 flex flex-col divide-y">
           {data.map((inboxItem) => (
             <>

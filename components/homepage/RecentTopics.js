@@ -1,10 +1,12 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
-import DropdownMenu from "../common/DropdownMenu";
-import RecentTags from "./RecentTags";
+import { useContext } from "react";
+import { ExpandedViewContext } from "../../utils/contexts";
+import ItemDropdownMenu from "../common/ItemDropdownMenu";
 
 export default function RecentTopics({ topics, heading }) {
+  const expandedView = useContext(ExpandedViewContext);
   function toggleLinkChecked(linkId) {
     alert(linkId);
     // if (checkedLinkIds.includes(linkId)) {
@@ -24,7 +26,7 @@ export default function RecentTopics({ topics, heading }) {
             collapsible
             className="space-y-4"
           >
-            {topics.map((topic, index) => (
+            {topics.data.map((topic, index) => (
               <Accordion.Item value={`item-${index}`} key={topic.id}>
                 <Accordion.Trigger className="border bg-slate-200 p-1 text-sm font-semibold text-gray-900">
                   {topic.title}
@@ -46,18 +48,18 @@ export default function RecentTopics({ topics, heading }) {
                         <p className="text-sm font-normal text-gray-800">
                           {link.title}
                         </p>
-                        <a
-                          href={link.url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="font-mono text-xs text-gray-600"
-                        >
-                          {link.url}
-                        </a>
+                        {expandedView && (
+                          <a
+                            href={link.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="font-mono text-xs text-gray-600"
+                          >
+                            {link.url}
+                          </a>
+                        )}
                       </div>
-                      <div className="flex items-center">
-                        <DropdownMenu />
-                      </div>
+                      <div className="flex items-center"></div>
                     </div>
                   ))}
                 </Accordion.Content>

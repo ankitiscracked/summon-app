@@ -1,6 +1,7 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useQuery } from "react-query";
+import { useAuth } from "../../utils/useAuth";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 
@@ -42,11 +43,7 @@ export default function LinksTab() {
   const idToken = auth.user.getIdToken(true);
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const {
-    isLoading,
-    error,
-    data: { pinned, timeGroupedLinks },
-  } = useQuery(
+  const { isLoading, error, data } = useQuery(
     ["links", "homepage"],
     async () => {
       const response = await axios.get(
@@ -67,30 +64,39 @@ export default function LinksTab() {
     <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />;
   }
 
-  return (
-    <div className="mt-8 mb-32 flex flex-col space-y-8">
-      <div className="flex items-center space-x-3">
-        <DrawingPinFilledIcon />
-        <p className="text-md font-semibold">Pinned Links</p>
-      </div>
-      <div className="grid grid-cols-4 gap-4">
-        <Links links={pinned} isPinned={true} />
-      </div>
+  console.log("links data: ", data);
 
-      {timeGroupedLinks && (
-        <>
-          <Links links={timeGroupedLinks.today} heading="Today" />
-          <Links links={timeGroupedLinks.yesterday} heading="Yesterday" />
-          <Links
-            links={timeGroupedLinks.earlierThisWeek}
-            heading="Earlier This Week"
-          />
-          <Links
-            links={timeGroupedLinks.earlierThisMonth}
-            heading="Earlier This Month"
-          />
-        </>
+  return (
+    <>
+      {data && (
+        <div className="mt-8 mb-32 flex flex-col space-y-8">
+          <div className="flex items-center space-x-3">
+            <DrawingPinFilledIcon />
+            <p className="text-md font-semibold">Pinned Links</p>
+          </div>
+          <div className="grid grid-cols-4 gap-4">
+            {/* <Links links={data.pinned} isPinned={true} /> */}
+          </div>
+
+          {data.timeGroupedLinks && (
+            <>
+              <Links links={data.timeGroupedLinks.today} heading="Today" />
+              <Links
+                links={data.timeGroupedLinks.yesterday}
+                heading="Yesterday"
+              />
+              <Links
+                links={data.timeGroupedLinks.earlierThisWeek}
+                heading="Earlier This Week"
+              />
+              <Links
+                links={data.timeGroupedLinks.earlierThisMonth}
+                heading="Earlier This Month"
+              />
+            </>
+          )}
+        </div>
       )}
-    </div>
+    </>
   );
 }

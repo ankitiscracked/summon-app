@@ -6,6 +6,7 @@ import {
   GoogleAuthProvider,
   onAuthStateChanged,
 } from "firebase/auth";
+import { flatMap } from "lodash";
 import { createContext, useContext, useEffect, useState } from "react";
 
 const firebaseConfig = {
@@ -34,6 +35,7 @@ export const useAuth = () => {
 
 function useProvideAuth() {
   const [user, setUser] = useState(null);
+  const [loggedOut, setLoggedOut] = useState(false);
 
   const logOut = () => {
     signOut(auth).then(setUser(false));
@@ -50,8 +52,10 @@ function useProvideAuth() {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setUser(user);
+        setLoggedOut(false);
       } else {
         setUser(false);
+        setLoggedOut(true);
       }
     });
 
@@ -62,5 +66,6 @@ function useProvideAuth() {
     user,
     logIn,
     logOut,
+    loggedOut,
   };
 }

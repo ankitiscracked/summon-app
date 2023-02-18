@@ -1,11 +1,13 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
-import { useState } from "react";
-import { createPortal } from "react-dom";
-import BottomActionNavigation from "../common/BottomActionNavigation";
-import ListDropdownMenu from "../common/DropdownMenu";
+import { useContext, useState } from "react";
+import { ExpandedViewContext } from "../../utils/contexts";
+import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import Favicon from "./Favicon";
 
 export default function RecentLinks({ links, heading }) {
+  const expandedView = useContext(ExpandedViewContext);
+
   const [checkedLinkIds, setCheckedLinkIds] = useState([]);
 
   function toggleLinkChecked(linkId) {
@@ -19,11 +21,11 @@ export default function RecentLinks({ links, heading }) {
   return (
     <>
       {links.data ? (
-        <div className="p-4">
-          <p className="text-md font-semibold">{heading}</p>
-          <div className="flex flex-col divide-y">
-            {links.map((link) => (
-              <div className="flex space-x-4" key={link.id}>
+        <div>
+          <p className="text-base font-bold text-gray-700">{heading}</p>
+          <div className="mt-6 flex flex-col divide-y">
+            {links.data.map((link) => (
+              <div className="flex space-x-4 py-1" key={link.id}>
                 <div className="flex items-center">
                   <Checkbox.Root
                     onCheckedChange={() => toggleLinkChecked(link.id)}
@@ -35,23 +37,29 @@ export default function RecentLinks({ links, heading }) {
                   </Checkbox.Root>
                 </div>
                 <div className="flex-1 py-2">
-                  <p className="text-sm font-normal text-gray-900">
-                    {link.title}
-                  </p>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="m-0 font-mono text-xs text-gray-600"
-                  >
-                    {link.url}
-                  </a>
+                  <div className="flex items-center space-x-2">
+                    <Favicon linkUrl={link.url} />
+                    <p className="text-sm font-normal text-gray-900">
+                      {link.title}
+                    </p>
+                  </div>
+
+                  {expandedView && (
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="m-0 font-mono text-xs text-gray-600"
+                    >
+                      {link.url}
+                    </a>
+                  )}
                 </div>
                 <div className="flex items-center">
-                  <ListDropdownMenu
+                  <ItemDropdownMenu
                     itemId={link.id}
                     itemType="LINK"
-                  ></ListDropdownMenu>
+                  ></ItemDropdownMenu>
                 </div>
               </div>
             ))}
