@@ -14,7 +14,7 @@ export default function Layout({ children }) {
         setSidebarVisible={setSidebarVisible}
         sidebarVisible={sidebarVisible}
       />
-      <div className="flex flex-col">
+      <div className="flex w-full flex-col">
         <Header
           profilePictureUrl={auth.user.photoURL}
           setSidebarVisible={setSidebarVisible}

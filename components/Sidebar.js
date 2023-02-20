@@ -1,13 +1,15 @@
 import {
+  CopyIcon,
   DoubleArrowLeftIcon,
   Link1Icon,
-  TargetIcon,
+  MagnifyingGlassIcon,
+  Share1Icon,
+  Share2Icon,
 } from "@radix-ui/react-icons";
 import Link from "next/link";
-import { useContext, useState } from "react";
-import { SidebarContext } from "../utils/contexts";
 import { useAuth } from "../utils/useAuth";
-import { HashtagIcon } from "@heroicons/react/24/solid";
+import TopTags from "./sidebar/TopTags";
+import TopTopics from "./sidebar/TopTopics";
 
 export default function Sidebar({ setSidebarVisible, sidebarVisible }) {
   const auth = useAuth();
@@ -26,17 +28,23 @@ export default function Sidebar({ setSidebarVisible, sidebarVisible }) {
         </button>
       </div>
       <div className="mt-4 flex flex-col space-y-2">
-        <div className="flex items-center space-x-4">
-          <HashtagIcon className="h-4 w-4" />
-          <Link href="/tags">Tags</Link>
-        </div>
-        <div className="flex items-center space-x-4">
-          <TargetIcon className="h-4 w-4" />
-          <Link href="/tags">Topics</Link>
-        </div>
-        <div className="flex items-center space-x-4">
+        <TopTags />
+        <TopTopics />
+        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
           <Link1Icon className="h-4 w-4" />
           <Link href="/linkBundles">Link Bundles</Link>
+        </div>
+        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
+          <CopyIcon className="h-4 w-4" />
+          <Link href="/linkBundles">Copied</Link>
+        </div>
+        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
+          <Share2Icon className="h-4 w-4" />
+          <Link href="/linkBundles">Shared</Link>
+        </div>
+        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
+          <MagnifyingGlassIcon className="h-4 w-4" />
+          <Link href="/searches">Saved Searches</Link>
         </div>
       </div>
     </div>

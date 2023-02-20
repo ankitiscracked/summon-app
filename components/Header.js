@@ -4,6 +4,7 @@ import {
   DoubleArrowRightIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
+import Link from "next/link";
 import { useAuth } from "../utils/useAuth";
 
 export default function Header({
@@ -16,8 +17,6 @@ export default function Header({
   function logout() {
     auth.logOut();
   }
-
-  console.log(auth.user);
 
   return (
     <div className="mt-4 flex justify-between">
@@ -32,7 +31,9 @@ export default function Header({
         </div>
       )}
       <div className="flex flex-1 items-center justify-center">
-        <p className="text-2xl font-bold italic text-gray-600">Summon</p>
+        <Link href="/" className="text-2xl font-bold italic text-gray-600">
+          Summon
+        </Link>
         <div className="ml-4 flex w-[40%] items-center justify-between rounded-lg bg-[#F3F3F3] p-2">
           <div className="ml-2 flex items-center">
             <MagnifyingGlassIcon className="h-5 w-5 text-slate-500" />

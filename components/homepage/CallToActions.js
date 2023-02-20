@@ -10,7 +10,7 @@ export default function CAllToActions() {
   const [integrationError, setIntegrationError] = useState();
 
   const { isLoading, error, data, status, refetch } = useQuery(
-    "inbox",
+    "integration",
     async () => {
       try {
         const response = await axios.get(

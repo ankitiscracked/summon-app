@@ -63,8 +63,6 @@ export default function CommandPallete() {
     [debouncedQuery] // Only call effect if debounced search term changes
   );
 
-  console.log("data: ", data);
-
   return (
     <Dialog
       open={isOpen}
