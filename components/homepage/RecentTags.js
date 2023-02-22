@@ -1,68 +1,67 @@
 import * as Accordion from "@radix-ui/react-accordion";
+import { ChevronDownIcon, TargetIcon } from "@radix-ui/react-icons";
 import { useContext } from "react";
 import { ExpandedViewContext } from "../../utils/contexts";
+import { HashtagIcon } from "@heroicons/react/24/solid";
+import SessionItem from "../sessions/SessionItem";
+import LinkItem from "../links/LinkItem";
 
 export default function RecentTags({ tags, heading }) {
   const expandedView = useContext(ExpandedViewContext);
   return (
     <>
       {tags.data ? (
-        <div className="mb-24 flex flex-col space-y-2 p-2">
+        <div className="mb-24 flex flex-col">
           <p className="text-md font-semibold">{heading}</p>
           <Accordion.Root
-            className="space-y-4"
+            className="mt-6"
             type="single"
             defaultValue="item-0"
             collapsible
           >
-            {tags.data.map((tag, index) => (
-              <Accordion.Item value={`item-${index}`} key={tag.id}>
-                <Accordion.Trigger className="border bg-slate-200 p-1 text-sm font-semibold text-gray-700">
-                  {`# ${tag.title}`}
-                </Accordion.Trigger>
-                <Accordion.Content>
-                  {tag.links.length > 0 && (
-                    <>
-                      <p className="text-md font-nomal underline">Links</p>
-                      <div className="flex flex-col divide-y">
-                        {tag.links.map((link) => (
-                          <div className="flex justify-between" key={link.id}>
-                            <div className="py-2">
-                              <p className="text-sm font-normal text-gray-700">
-                                {link.title}
-                              </p>
-                              {expandedView && (
-                                <a
-                                  href={link.url}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  className="font-mono text-xs text-gray-500"
-                                >
-                                  {link.url}
-                                </a>
-                              )}
-                            </div>
-                            <div className="flex items-center"></div>
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                  {tag.sessions.length > 0 && (
-                    <div>
-                      <p className="text-md font-nomal underline">Sessions</p>
-                      {tag.sessions.map((session) => (
-                        <div key={session.id}>
-                          <p className="text-sm font-normal text-gray-700">
-                            {session.title}
-                          </p>
-                        </div>
-                      ))}
+            <div className="divide-y">
+              {tags.data.map((tag, index) => (
+                <Accordion.Item value={`item-${index}`} key={tag.id}>
+                  <Accordion.Trigger className="group flex w-full items-center py-3 text-sm font-semibold text-gray-900">
+                    <div className="flex flex-1 items-center justify-start space-x-4">
+                      <HashtagIcon className="h-4 w-4" />
+                      <p>{tag.title}</p>
                     </div>
-                  )}
-                </Accordion.Content>
-              </Accordion.Item>
-            ))}
+                    <ChevronDownIcon className="transition-transform group-data-[state=open]:rotate-180" />
+                  </Accordion.Trigger>
+                  <Accordion.Content>
+                    {tag.links.length > 0 && (
+                      <div className="rounded-md bg-gray-50 py-2 px-3">
+                        <p className="text-md font-semibold">Links</p>
+                        <div className="mt-2 flex flex-col divide-y rounded-md bg-white p-2">
+                          {tag.links.map((link) => (
+                            <LinkItem
+                              link={link}
+                              expandedView={expandedView}
+                              itemPadding={2}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {tag.sessions.length > 0 && (
+                      <div className="mt-4 rounded-md bg-gray-50 py-2 px-3">
+                        <p className="text-md font-semibold">Sessions</p>
+                        <div className="mt-2 flex flex-col divide-y rounded-md bg-white p-2">
+                          {tag.sessions.map((session) => (
+                            <SessionItem
+                              session={session}
+                              itemPadding={2}
+                              expandedView={expandedView}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </Accordion.Content>
+                </Accordion.Item>
+              ))}
+            </div>
           </Accordion.Root>
         </div>
       ) : (

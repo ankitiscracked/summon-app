@@ -1,42 +1,10 @@
-import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useQuery } from "react-query";
 import { useAuth } from "../../utils/useAuth";
+import PinnedLinks from "../links/PinnedLinks";
+import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
-
-function Links(links, heading, isPinned) {
-  return (
-    <div>
-      {heading && <p className="text-md font-semibold">{heading}</p>}
-      {links ? (
-        <div className="flex flex-col divide-y">
-          {links.map((link) => (
-            <div className="py-3" key={link.id}>
-              <p className="text-sm">{link.title}</p>
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-mono text-xs text-blue-600"
-              >
-                {link.url}
-              </a>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <>
-          {isPinned && (
-            <div className="flex items-center justify-center">
-              <p>No pinned Links found</p>
-            </div>
-          )}
-        </>
-      )}
-    </div>
-  );
-}
 
 export default function LinksTab() {
   const auth = useAuth();
@@ -70,26 +38,23 @@ export default function LinksTab() {
     <>
       {data && (
         <div className="mt-8 mb-32 flex flex-col space-y-8">
-          <div className="flex items-center space-x-3">
-            <DrawingPinFilledIcon />
-            <p className="text-md font-semibold">Pinned Links</p>
-          </div>
-          <div className="grid grid-cols-4 gap-4">
-            {/* <Links links={data.pinned} isPinned={true} /> */}
-          </div>
+          <PinnedLinks links={data.pinned} />
 
           {data.timeGroupedLinks && (
             <>
-              <Links links={data.timeGroupedLinks.today} heading="Today" />
-              <Links
+              <TimeGroupedLinks
+                links={data.timeGroupedLinks.today}
+                heading="Today"
+              />
+              <TimeGroupedLinks
                 links={data.timeGroupedLinks.yesterday}
                 heading="Yesterday"
               />
-              <Links
+              <TimeGroupedLinks
                 links={data.timeGroupedLinks.earlierThisWeek}
                 heading="Earlier This Week"
               />
-              <Links
+              <TimeGroupedLinks
                 links={data.timeGroupedLinks.earlierThisMonth}
                 heading="Earlier This Month"
               />

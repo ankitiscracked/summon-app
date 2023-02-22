@@ -34,34 +34,43 @@ export default function ItemDropdownMenu({ side, itemId, itemType }) {
     },
   });
 
+  function ActionItem({ title, action }) {
+    return (
+      <button className="flex w-full items-start rounded-md hover:bg-slate-200">
+        <DropdownMenu.Item
+          onSelect={() => action()}
+          className="py-1 px-3 text-sm outline-none "
+        >
+          <button>{title}</button>
+        </DropdownMenu.Item>
+      </button>
+    );
+  }
+
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger asChild className="bg-white">
-        <DotsHorizontalIcon aria-label="Link actions"></DotsHorizontalIcon>
-      </DropdownMenu.Trigger>
+      <button>
+        <DropdownMenu.Trigger className="rounded-md bg-white">
+          <DotsHorizontalIcon aria-label="Link actions"></DotsHorizontalIcon>
+        </DropdownMenu.Trigger>
+      </button>
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           side={side}
-          className="space-y-2 rounded-md bg-white p-4 opacity-100 shadow-lg shadow-gray-300"
+          className="flex flex-col rounded-md bg-white p-1 opacity-100 shadow-lg shadow-gray-300"
         >
-          <DropdownMenu.Item
-            onSelect={() => inboxMutation.mutate()}
-            className="text-sm"
-          >
-            <button>Add to Inbox</button>
-          </DropdownMenu.Item>
-          <DropdownMenu.Item className="text-sm">
-            <button>Add a reminder</button>
-          </DropdownMenu.Item>
-          <DropdownMenu.Item
-            onSelect={() => pinMutation.mutate()}
-            className="text-sm"
-          >
-            <button>{`Pin to the ${
+          <ActionItem
+            action={() => inboxMutation.mutate()}
+            title="Add to inbox"
+          />
+          <ActionItem title="Add a reminder" />
+          <ActionItem
+            action={() => pinMutation.mutate()}
+            title={`Pin to the ${
               itemType === "LINK" ? "links" : "sessions"
-            } tab`}</button>
-          </DropdownMenu.Item>
+            } tab`}
+          />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

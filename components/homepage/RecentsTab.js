@@ -47,7 +47,7 @@ export default function RecentsTab() {
     <>
       {data && (
         <div>
-          <div className="mt-6 grid grid-cols-2 gap-4">
+          <div className="mt-6 grid grid-cols-2 gap-16">
             <RecentLinks links={data.recentLinks} heading="Recent Links" />
             <RecentSessions
               sessions={data.recentSessions}

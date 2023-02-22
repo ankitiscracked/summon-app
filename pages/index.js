@@ -4,6 +4,7 @@ import CAllToActions from "../components/homepage/CallToActions";
 import HomePageTabs from "../components/homepage/HomePageTabs";
 import LandingPage from "../components/homepage/LandingPage";
 import Layout from "../components/Layout";
+import SessionResumeProgress from "../components/sessions/SessionResumeProgress";
 import { useAuth } from "../utils/useAuth";
 
 export default function Home() {

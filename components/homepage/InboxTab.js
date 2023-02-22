@@ -2,8 +2,10 @@ import { GlobeIcon, Link2Icon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useQuery } from "react-query";
 import { useAuth } from "../../utils/useAuth";
+import InboxLink from "../links/InboxLink";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
+import InboxSession from "../sessions/InboxSession";
 
 export default function InboxTab() {
   const auth = useAuth();
@@ -35,49 +37,13 @@ export default function InboxTab() {
     <>
       {data ? (
         <div className="mt-8 flex flex-col divide-y">
-          {data.map((inboxItem) => (
-            <>
-              {inboxItem.type === "LINK" ? (
-                <div className="space-y-1 py-3">
-                  <div className="flex items-center space-x-3">
-                    <Link2Icon />
-                    <p
-                      className={`text-sm text-gray-700 ${
-                        inboxItem.unread ? "font-semibold" : "font-normal"
-                      }`}
-                    >
-                      {inboxItem.item.title}
-                    </p>
-                  </div>
-                  <a
-                    className={`${
-                      inboxItem.unread ? "font-semibold" : "font-normal"
-                    } font-mono text-xs text-blue-600`}
-                  >
-                    {inboxItem.item.url}
-                  </a>
-                </div>
-              ) : (
-                <div className="space-y-2 py-3">
-                  <div className="flex items-center space-x-3">
-                    <GlobeIcon />
-                    <p className="text-sm">{inboxItem.item.title}</p>
-                  </div>
-                  <div className="flex space-x-4">
-                    <p className="border border-black px-1 font-mono text-xs">
-                      {inboxItem.item.tabGroups.length} tab groups
-                    </p>
-                    <p className="border border-black px-1 font-mono text-xs">
-                      {inboxItem.item.linkBundles.length} link bundles
-                    </p>
-                    <p className="border border-black px-1 font-mono text-xs">
-                      {inboxItem.item.miscLinks.length} other links{" "}
-                    </p>
-                  </div>
-                </div>
-              )}
-            </>
-          ))}
+          {data.map((inboxItem) =>
+            inboxItem.type === "LINK" ? (
+              <InboxLink inboxItem={inboxItem} />
+            ) : (
+              <InboxSession inboxItem={inboxItem} />
+            )
+          )}
         </div>
       ) : (
         <div className="flex h-96 items-center justify-center">
