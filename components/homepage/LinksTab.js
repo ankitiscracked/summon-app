@@ -15,7 +15,10 @@ export default function LinksTab() {
     ["links", "homepage"],
     async () => {
       const response = await axios.get(
-        `${url}/links/homepage?count=50&offset=0`
+        `${url}/links/homepage?count=50&offset=0`,
+        {
+          headers: { idToken: idToken },
+        }
       );
       return response.data;
     },
@@ -32,13 +35,11 @@ export default function LinksTab() {
     <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />;
   }
 
-  console.log("links data: ", data);
-
   return (
     <>
       {data && (
         <div className="mt-8 mb-32 flex flex-col space-y-8">
-          <PinnedLinks links={data.pinned} />
+          <PinnedLinks pinned={data.pinned} />
 
           {data.timeGroupedLinks && (
             <>

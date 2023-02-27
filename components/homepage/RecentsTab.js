@@ -1,15 +1,14 @@
 import axios from "axios";
+import { useState } from "react";
 import { useQuery } from "react-query";
+import { useAuth } from "../../utils/useAuth";
+import BottomActionNavigation from "../common/BottomActionNavigation";
 import RecentLinks from "../links/RecentLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import RecentSessions from "../sessions/RecentSessions";
-import { useAuth } from "../../utils/useAuth";
 import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
-import { useContext, useState } from "react";
-import BottomActionNavigation from "../common/BottomActionNavigation";
-import { ExpandedViewContext } from "../../utils/contexts";
 
 export default function RecentsTab() {
   const auth = useAuth();

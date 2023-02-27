@@ -5,9 +5,10 @@ import { useQuery } from "react-query";
 import { useDebounce } from "../utils/hooks";
 import { useAuth } from "../utils/useAuth";
 import BottomActionBar from "./command/CommandBottomAction";
-import CommandPalleteLinkInfo from "./CommandPalleteLinkInfo";
-import CommandPalleteResults from "./CommandPalleteResults";
-import CommandPalleteSessionInfo from "./CommandPalleteSessionInfo";
+import CommandResults from "./command/CommandResults";
+import CommandResults from "./command/CommandResultSessionDetail";
+import { LINK } from "../utils/constants";
+import CommandResultSessionDetail from "./command/CommandResultSessionDetail";
 
 export default function CommandPallete() {
   const auth = useAuth();
@@ -78,9 +79,7 @@ export default function CommandPallete() {
         value={selectedItems}
         onChange={(res) => {
           setSelectedItems(res);
-          //todo: open the link in a new tab
-          // window.open(link.link, "_blank");
-          if (res.type === "LINK") {
+          if (res.type === LINK) {
             window.open(res.data.url, "_blank");
           }
         }}
@@ -94,29 +93,7 @@ export default function CommandPallete() {
               placeholder="Search links, sessions, topics and tags"
               onChange={(event) => setQuery(event.target.value)}
             />
-            <div className="flex flex-row">
-              <div className="w-3/5">
-                <CommandPalleteResults commandResults={data} />
-              </div>
-
-              <div className="w-2/5">
-                {/* {activeOption && activeOption.itemType === "LINK" && (
-                  <CommandPalleteLinkInfo activeOption={activeOption} />
-                )} */}
-
-                {activeOption && activeOption.itemType === "SESSION" && (
-                  <CommandPalleteSessionInfo activeOption={activeOption} />
-                )}
-
-                {activeOption && activeOption.itemType === "TOPIC" && (
-                  <CommandPalleteProjectInfo activeOption={activeOption} />
-                )}
-
-                {activeOption && activeOption.itemType === "TAG" && (
-                  <CommandPalleteProjectInfo activeOption={activeOption} />
-                )}
-              </div>
-            </div>
+            <CommandResults commandResults={data} />
             <BottomActionBar results={data} selected={selectedItems} />
           </>
         )}

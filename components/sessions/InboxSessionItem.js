@@ -2,11 +2,12 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
 import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { INBOX_CONTEXT } from "../../utils/constants";
 import { ExpandedViewContext } from "../../utils/contexts";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import SessionResumeProgress from "./SessionResumeProgress";
 
-export default function InboxSession({ inboxItem }) {
+export default function InboxSessionItem({ inboxItem }) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
   const expandedView = useContext(ExpandedViewContext);
@@ -65,9 +66,9 @@ export default function InboxSession({ inboxItem }) {
         </div>
         <div className="flex-1">
           <p
-            className={`${
+            className={`text-sm ${
               inboxItem.unread ? "font-bold" : "font-normal"
-            }text-sm`}
+            } text-gray-800`}
           >
             {inboxItem.item.title}
           </p>
@@ -81,8 +82,9 @@ export default function InboxSession({ inboxItem }) {
           </button>
           <ItemDropdownMenu
             side="bottom"
-            itemId={inboxItem.item.id}
+            itemId={inboxItem.id}
             itemType="SESSION"
+            context={INBOX_CONTEXT}
           ></ItemDropdownMenu>
         </div>
       </div>

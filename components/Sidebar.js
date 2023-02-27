@@ -7,15 +7,19 @@ import {
   Share2Icon,
 } from "@radix-ui/react-icons";
 import Link from "next/link";
+import { useContext } from "react";
+import { SidebarContext } from "../utils/contexts";
 import { useAuth } from "../utils/useAuth";
 import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
 
-export default function Sidebar({ setSidebarVisible, sidebarVisible }) {
+export default function Sidebar({ setSidebarVisible }) {
   const auth = useAuth();
+  const sidebarVisible = useContext(SidebarContext);
+
   return (
     <div
-      className={`w-[560px] bg-[#F8F8FA] p-4 ${
+      className={`w-1/5 bg-[#F8F8FA] p-4 ${
         sidebarVisible ? "visible" : "hidden"
       }`}
     >
@@ -23,8 +27,11 @@ export default function Sidebar({ setSidebarVisible, sidebarVisible }) {
         <p className="text-base font-semibold text-gray-700">
           {auth.user.displayName}
         </p>
-        <button className="rounded-md p-2 hover:bg-slate-200">
-          <DoubleArrowLeftIcon onClick={() => setSidebarVisible(false)} />
+        <button
+          className="rounded-md p-2 hover:bg-slate-200"
+          onClick={() => setSidebarVisible(false)}
+        >
+          <DoubleArrowLeftIcon />
         </button>
       </div>
       <div className="mt-4 flex flex-col space-y-2">

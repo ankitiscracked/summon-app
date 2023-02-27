@@ -10,7 +10,7 @@ export default function TimeGroupedLinks({ links, heading }) {
       {links && (
         <div className="mt-4 flex flex-col divide-y">
           {links.map((link) => (
-            <LinkItem link={link} itemPadding={3} />
+            <LinkItem link={link} itemPadding={3} key={link.id} />
           ))}
         </div>
       )}

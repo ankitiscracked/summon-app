@@ -15,7 +15,10 @@ export default function SessionsTab() {
     ["sessions", "homepage"],
     async () => {
       const response = await axios.get(
-        `${url}/sess/homepage?count=50&offset=0`
+        `${url}/sess/homepage?count=50&offset=0`,
+        {
+          headers: { idToken: idToken },
+        }
       );
       return response.data;
     },
@@ -30,13 +33,11 @@ export default function SessionsTab() {
     <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />;
   }
 
-  console.log("data: ", data);
-
   return (
     <>
       {data && (
         <div className="mt-8 flex flex-col space-y-8">
-          <PinnedSessions />
+          <PinnedSessions pinned={data.pinned} />
           {data.timeGroupedSessions && (
             <>
               <TimeGroupedSessions

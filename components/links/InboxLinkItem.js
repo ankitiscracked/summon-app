@@ -1,11 +1,12 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { useContext } from "react";
+import { INBOX_CONTEXT } from "../../utils/constants";
 import { ExpandedViewContext } from "../../utils/contexts";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
 
-export default function InboxLink({ inboxItem }) {
+export default function InboxLinkItem({ inboxItem }) {
   const expandedView = useContext(ExpandedViewContext);
   return (
     <div className={`group flex space-x-4 py-3 hover:bg-gray-50`}>
@@ -25,7 +26,7 @@ export default function InboxLink({ inboxItem }) {
           <p
             className={`text-sm ${
               inboxItem.unread ? "font-bold" : "font-normal"
-            } text-gray-900`}
+            } text-gray-800`}
           >
             {inboxItem.item.title}
           </p>
@@ -46,8 +47,9 @@ export default function InboxLink({ inboxItem }) {
       </div>
       <div className="flex items-center">
         <ItemDropdownMenu
-          itemId={inboxItem.item.id}
+          itemId={inboxItem.id}
           itemType="LINK"
+          context={INBOX_CONTEXT}
         ></ItemDropdownMenu>
       </div>
     </div>

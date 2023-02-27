@@ -1,5 +1,8 @@
 import { Combobox } from "@headlessui/react";
-import { CheckIcon } from "@radix-ui/react-icons";
+import CommandLinkOption from "./CommandLinkOption";
+import CommandSessionOption from "./CommandSessionOption";
+import CommandTagOption from "./CommandTagOption";
+import CommandTopicOption from "./CommandTopicOption";
 
 export default function CommandResults({ commandResults }) {
   return (
@@ -8,47 +11,23 @@ export default function CommandResults({ commandResults }) {
         static
         className="max-h-96 overflow-y-auto scroll-smooth py-4 text-sm"
       >
-        {commandResults &&
-          commandResults.links &&
+        {commandResults.links &&
           commandResults.links.map((link) => {
-            return (
-              <Combobox.Option value={link} key={link.id}>
-                {({ active, selected }) => (
-                  <div
-                    className={`rounded-md px-4 py-2 ${
-                      active ? "bg-slate-200" : "bg-white"
-                    }`}
-                  >
-                    <div className="justify-between">
-                      <p className="font-sm">{link.title}</p>
-                      <a className="font-mono text-xs">{link.url}</a>
-                    </div>
-                    {selected && <CheckIcon />}
-                  </div>
-                )}
-              </Combobox.Option>
-            );
+            <CommandLinkOption link={link} />;
           })}
-        {commandResults &&
-          commandResults.links &&
-          commandResults.sessions.map((session) => {
-            return (
-              <Combobox.Option value={session} key={session.id}>
-                {({ active }) => (
-                  <div
-                    className={`rounded-md px-4 py-2 ${
-                      active ? "bg-slate-200" : "bg-white"
-                    }`}
-                  >
-                    <div className="font-normal">{session.title}</div>
-                    <div className="font-mono text-sm">
-                      {session.lastResumedOn}
-                    </div>
-                  </div>
-                )}
-              </Combobox.Option>
-            );
-          })}
+
+        {commandResults.sessions &&
+          commandResults.sessions.map((session) => (
+            <CommandSessionOption session={session} />
+          ))}
+
+        {commandResults.tags &&
+          commandResults.tags.map((tag) => <CommandTagOption tag={tag} />)}
+
+        {commandResults.topics &&
+          commandResults.topics.map((topic) => (
+            <CommandTopicOption topic={topic} />
+          ))}
       </Combobox.Options>
     </div>
   );

@@ -1,9 +1,5 @@
-import * as Checkbox from "@radix-ui/react-checkbox";
-import { CheckIcon } from "@radix-ui/react-icons";
 import { useContext, useState } from "react";
 import { ExpandedViewContext } from "../../utils/contexts";
-import ItemDropdownMenu from "../common/ItemDropdownMenu";
-import Favicon from "./Favicon";
 import LinkItem from "./LinkItem";
 
 export default function RecentLinks({ links, heading }) {

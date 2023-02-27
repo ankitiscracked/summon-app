@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeroSection from "../components/HeroSection";
+import HomePage from "../components/HomePage";
 import CAllToActions from "../components/homepage/CallToActions";
 import HomePageTabs from "../components/homepage/HomePageTabs";
 import LandingPage from "../components/homepage/LandingPage";
@@ -24,13 +25,7 @@ export default function Home() {
     <>
       {auth.user ? (
         <Layout>
-          <div className="mx-24 flex flex-row space-x-4 font-sans">
-            <div className=" flex w-3/4 flex-col">
-              {/* <HeroSection /> */}
-              <HomePageTabs />
-            </div>
-            <CAllToActions />
-          </div>
+          <HomePage />
         </Layout>
       ) : (
         <div className="flex h-screen items-center justify-center">

@@ -12,15 +12,21 @@ import { useQuery } from "react-query";
 import { useAuth } from "../../utils/useAuth";
 
 export default function TopTags() {
-  const auth = useAuth();
-  const idToken = auth.user.getIdToken(true);
+  const { user } = useAuth();
+
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const { isLoading, error, data } = useQuery("topTags", async () => {
-    const response = await axios.get(`${url}/tags/top`, {
-      headers: { idToken: idToken },
-    });
-    return response.data;
-  });
+  const { isLoading, error, data } = useQuery(
+    "topTags",
+    async () => {
+      const response = await axios.get(`${url}/tags/top`, {
+        headers: { idToken: user.getIdToken(true) },
+      });
+      return response.data;
+    },
+    {
+      enabled: !!user,
+    }
+  );
 
   return (
     <>
@@ -41,7 +47,7 @@ export default function TopTags() {
             <div className="ml-6 mt-2 flex flex-col space-y-2">
               {data &&
                 data.map((tag) => (
-                  <div className="rounded-sm px-2 py-1 hover:bg-slate-200">
+                  <div className="rounded-sm px-2 py-0.5 hover:bg-slate-200">
                     <Link
                       href={`/search?tag=${tag}`}
                       className="rounded-md bg-blue-200 px-2 py-0.5 text-sm"

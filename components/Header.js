@@ -5,14 +5,13 @@ import {
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
 import Link from "next/link";
+import { useContext } from "react";
+import { SidebarContext } from "../utils/contexts";
 import { useAuth } from "../utils/useAuth";
 
-export default function Header({
-  profilePictureUrl,
-  setSidebarVisible,
-  sidebarVisible,
-}) {
+export default function Header({ setSidebarVisible }) {
   const auth = useAuth();
+  const sidebarVisible = useContext(SidebarContext);
 
   function logout() {
     auth.logOut();
@@ -22,7 +21,7 @@ export default function Header({
     <div className="mt-4 flex justify-between">
       {!sidebarVisible && (
         <div className="ml-24 flex items-center justify-end">
-          <button className=" flex items-center justify-center rounded-md p-2 text-center hover:bg-slate-200">
+          <button className="flex items-center justify-center rounded-md p-2 text-center hover:bg-slate-200">
             <DoubleArrowRightIcon
               className="  h-4 w-4 text-gray-800"
               onClick={() => setSidebarVisible(true)}

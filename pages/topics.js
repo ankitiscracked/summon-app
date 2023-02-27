@@ -3,14 +3,24 @@ import Link from "next/link";
 import { useQuery } from "react-query";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
+import { useAuth } from "../utils/useAuth";
 
 export default function Topics() {
+  const { user } = useAuth();
+
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data, status } = useQuery(
     "recentObjects",
     async () => {
-      const response = await axios.get(`${url}/topics/grouped`);
+      const response = await axios.get(`${url}/topics/grouped`, {
+        headers: {
+          idToken: user.getIdToken(true),
+        },
+      });
       return response.data;
+    },
+    {
+      enabled: !!user,
     }
   );
 

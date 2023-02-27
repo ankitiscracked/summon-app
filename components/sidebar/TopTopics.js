@@ -11,15 +11,18 @@ import { useQuery } from "react-query";
 import { useAuth } from "../../utils/useAuth";
 
 export default function TopTopics() {
-  const auth = useAuth();
-  const idToken = auth.user.getIdToken(true);
+  const { user } = useAuth();
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const { isLoading, error, data } = useQuery("topTopics", async () => {
-    const response = await axios.get(`${url}/topics/top`, {
-      headers: { idToken: idToken },
-    });
-    return response.data;
-  });
+  const { isLoading, error, data } = useQuery(
+    "topTopics",
+    async () => {
+      const response = await axios.get(`${url}/topics/top`, {
+        headers: { idToken: user.getIdToken(true) },
+      });
+      return response.data;
+    },
+    { enabled: !!user }
+  );
 
   return (
     <>

@@ -11,7 +11,7 @@ export default function HomePageTabs() {
   const [expandedView, setExpandedView] = useState(false);
   const tabHeaders = ["Recent", "Inbox", "Links", "Sessions"];
   return (
-    <div className="mt-12 p-4">
+    <div className="px-4">
       <Tabs.Root defaultValue="Recent">
         <div className="flex justify-between">
           <Tabs.List className="flex flex-row space-x-8 rounded-md">

@@ -4,13 +4,23 @@ import { useQuery } from "react-query";
 import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
+import { useAuth } from "../utils/useAuth";
 
 export default function Tags() {
+  const { user } = useAuth();
+
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
-  const { isLoading, error, data, status } = useQuery("tags", async () => {
-    const response = await axios.get(`${url}/tags/grouped`);
-    return response.data;
-  });
+  const { isLoading, error, data, status } = useQuery(
+    "tags",
+    async () => {
+      const response = await axios.get(`${url}/tags/grouped`, {
+        headers: { idToken: user.getIdToken(true) },
+      });
+      return response.data;
+    },
+    { enabled: !!user }
+  );
+
   if (isLoading) {
     return <LoadingMessage message="Summoning all tags" />;
   }

@@ -5,7 +5,7 @@ import { ExpandedViewContext } from "../../utils/contexts";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
 
-export default function LinkItem({ link, itemPadding }) {
+export default function LinkItem({ link, itemPadding, parentItemId }) {
   const expandedView = useContext(ExpandedViewContext);
   return (
     <div className={`group flex space-x-4 py-${itemPadding} hover:bg-gray-50`}>
@@ -37,7 +37,10 @@ export default function LinkItem({ link, itemPadding }) {
         )}
       </div>
       <div className="flex items-center">
-        <ItemDropdownMenu itemId={link.id} itemType="LINK"></ItemDropdownMenu>
+        <ItemDropdownMenu
+          itemId={parentItemId ?? link.id}
+          itemType="LINK"
+        ></ItemDropdownMenu>
       </div>
     </div>
   );

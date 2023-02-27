@@ -6,7 +6,7 @@ import { ExpandedViewContext } from "../../utils/contexts";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import SessionResumeProgress from "./SessionResumeProgress";
 
-export default function SessionItem({ session, itemPadding }) {
+export default function SessionItem({ session, itemPadding, parentItemId }) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
   const expandedView = useContext(ExpandedViewContext);
@@ -75,7 +75,7 @@ export default function SessionItem({ session, itemPadding }) {
           </button>
           <ItemDropdownMenu
             side="bottom"
-            itemId={session.id}
+            itemId={parentItemId ?? session.id}
             itemType="SESSION"
           ></ItemDropdownMenu>
         </div>

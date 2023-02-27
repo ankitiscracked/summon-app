@@ -3,8 +3,11 @@ import { getAuth, signInWithPopup, TwitterAuthProvider } from "firebase/auth";
 import Link from "next/link";
 import { useState } from "react";
 import { useQuery } from "react-query";
+import { useAuth } from "../../utils/useAuth";
 
 export default function CAllToActions() {
+  const { user } = useAuth();
+
   const authProvider = new TwitterAuthProvider();
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const [integrationError, setIntegrationError] = useState();
@@ -14,13 +17,17 @@ export default function CAllToActions() {
     async () => {
       try {
         const response = await axios.get(
-          `${url}/integrations?serviceName=TWITTER`
+          `${url}/integrations?serviceName=TWITTER`,
+          {
+            headers: { idToken: user.getIdToken(true) },
+          }
         );
         return response.data;
       } catch (err) {
         console.log(err.message);
       }
-    }
+    },
+    { enabled: !!user }
   );
 
   async function connectTwitter() {
@@ -45,7 +52,7 @@ export default function CAllToActions() {
   }
 
   return (
-    <div className="mt-20 flex h-64 w-1/4 flex-col space-y-2 rounded-md bg-gray-100 p-4 font-sans subpixel-antialiased">
+    <div className="flex h-64 w-[360px] flex-col space-y-2 rounded-md bg-gray-100 p-4">
       <div className="rounded-md bg-white px-4 py-4">
         {data && data.connectionStatus === "SUCCESS" ? (
           <div className="space-y-2">

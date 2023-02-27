@@ -5,14 +5,22 @@ import { useQuery } from "react-query";
 import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
+import { useAuth } from "../utils/useAuth";
 
 export default function LinkBundles() {
+  const { user } = useAuth();
+
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data, status } = useQuery(
     "recentObjects",
     async () => {
-      const response = await axios.get(`${url}/link_bundles`);
+      const response = await axios.get(`${url}/link_bundles`, {
+        headers: { idToken: user.getIdToken(true) },
+      });
       return response.data;
+    },
+    {
+      enabled: !!user,
     }
   );
 
