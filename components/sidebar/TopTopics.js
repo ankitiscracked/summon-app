@@ -42,10 +42,18 @@ export default function TopTopics() {
             </Accordion.Trigger>
             <Accordion.Content>
               <div className="ml-6 mt-2 flex flex-col space-y-2">
-                {data.map((topic) => (
-                  <div className="rounded-sm px-2 py-1 hover:bg-slate-200">
+                {data.map((topic, index) => (
+                  <div
+                    className="rounded-sm px-2 py-1 hover:bg-slate-200"
+                    key={index}
+                  >
                     <Link
-                      href={``}
+                      href={`/search?filter=${encodeURIComponent(
+                        JSON.stringify({
+                          type: "Topic",
+                          value: { title: `${topic}` },
+                        })
+                      )}`}
                       className="rounded-md bg-blue-200 px-2 py-0.5 text-sm"
                     >
                       {topic}

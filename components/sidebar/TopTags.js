@@ -1,11 +1,6 @@
-import * as Accordion from "@radix-ui/react-accordion";
-import {
-  ArrowDownIcon,
-  ArrowRightIcon,
-  ChevronDownIcon,
-  TargetIcon,
-} from "@radix-ui/react-icons";
 import { HashtagIcon } from "@heroicons/react/24/solid";
+import * as Accordion from "@radix-ui/react-accordion";
+import { ArrowRightIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
 import { useQuery } from "react-query";
@@ -46,10 +41,18 @@ export default function TopTags() {
           <Accordion.Content>
             <div className="ml-6 mt-2 flex flex-col space-y-2">
               {data &&
-                data.map((tag) => (
-                  <div className="rounded-sm px-2 py-0.5 hover:bg-slate-200">
+                data.map((tag, index) => (
+                  <div
+                    key={index}
+                    className="rounded-sm px-2 py-0.5 hover:bg-slate-200"
+                  >
                     <Link
-                      href={`/search?tag=${tag}`}
+                      href={`/search?filter=${encodeURIComponent(
+                        JSON.stringify({
+                          type: "Tag",
+                          value: { title: `${tag}` },
+                        })
+                      )}`}
                       className="rounded-md bg-blue-200 px-2 py-0.5 text-sm"
                     >
                       {tag}

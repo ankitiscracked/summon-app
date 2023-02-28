@@ -74,11 +74,9 @@ export default function ItemDropdownMenu({
   return (
     <>
       <DropdownMenu.Root>
-        <button>
-          <DropdownMenu.Trigger className="rounded-md bg-white">
-            <DotsHorizontalIcon aria-label="Link actions"></DotsHorizontalIcon>
-          </DropdownMenu.Trigger>
-        </button>
+        <DropdownMenu.Trigger className="rounded-md bg-white">
+          <DotsHorizontalIcon aria-label="Link actions"></DotsHorizontalIcon>
+        </DropdownMenu.Trigger>
 
         <DropdownMenu.Portal>
           <DropdownMenu.Content

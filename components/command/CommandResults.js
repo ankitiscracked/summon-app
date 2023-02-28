@@ -12,9 +12,7 @@ export default function CommandResults({ commandResults }) {
         className="max-h-96 overflow-y-auto scroll-smooth py-4 text-sm"
       >
         {commandResults.links &&
-          commandResults.links.map((link) => {
-            <CommandLinkOption link={link} />;
-          })}
+          commandResults.links.map((link) => <CommandLinkOption link={link} />)}
 
         {commandResults.sessions &&
           commandResults.sessions.map((session) => (

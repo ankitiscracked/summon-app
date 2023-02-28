@@ -8,7 +8,6 @@ import Sidebar from "./Sidebar";
 export default function Layout({ children }) {
   const [sidebarVisible, setSidebarVisible] = useState(false);
 
-  console.log("sidebar visible:", sidebarVisible);
   const auth = useAuth();
   return (
     <SidebarContext.Provider value={sidebarVisible}>

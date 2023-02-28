@@ -30,7 +30,7 @@ export default function CommandPallete() {
         },
         { headers: { idToken: idToken } }
       );
-      return result.data.data;
+      return result.data;
     },
     {
       refetchOnWindowFocus: false,
@@ -57,7 +57,6 @@ export default function CommandPallete() {
   useEffect(
     () => {
       if (debouncedQuery) {
-        console.log("debounced query: ", debouncedQuery);
         refetch();
       }
     },
@@ -93,8 +92,8 @@ export default function CommandPallete() {
               placeholder="Search links, sessions, topics and tags"
               onChange={(event) => setQuery(event.target.value)}
             />
-            <CommandResults commandResults={data} />
-            <BottomActionBar results={data} selected={selectedItems} />
+            {/* {data && <CommandResults commandResults={data} />} */}
+            {/* <BottomActionBar results={data} selected={selectedItems} /> */}
           </>
         )}
       </Combobox>

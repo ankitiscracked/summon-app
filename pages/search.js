@@ -12,14 +12,23 @@ export default function Search() {
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data } = useQuery(
-    ["search", router.query.tag],
+    ["search", router.query],
     async () => {
-      const response = await axios.get(
-        `${url}/search?tag=${router.query.tag}`,
+      let filters;
+      if (Array.isArray(router.query.filter)) {
+        filters = router.query.filter.map((f) => JSON.parse(f));
+      } else {
+        filters = Array.of(JSON.parse(router.query.filter));
+      }
+
+      const response = await axios.post(
+        `${url}/search`,
+        { filters: filters },
         {
           headers: { idToken: user.getIdToken(true) },
         }
       );
+
       return response.data;
     },
     {

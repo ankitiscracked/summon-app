@@ -23,9 +23,7 @@ export default function CAllToActions() {
           }
         );
         return response.data;
-      } catch (err) {
-        console.log(err.message);
-      }
+      } catch (err) {}
     },
     { enabled: !!user }
   );

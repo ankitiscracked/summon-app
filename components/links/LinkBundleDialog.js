@@ -14,8 +14,6 @@ export default function LinkBundleDialog({ linkIds }) {
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
 
-  console.log(linkIds);
-
   async function createLinkBundle() {
     setSpin(true);
     const linkBundle = {

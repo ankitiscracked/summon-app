@@ -29,7 +29,7 @@ export default function CommandPallete() {
         },
         { headers: { idToken: idToken } }
       );
-      return result.data.data;
+      return result.data;
     },
     {
       refetchOnWindowFocus: false,
@@ -56,7 +56,6 @@ export default function CommandPallete() {
   useEffect(
     () => {
       if (debouncedQuery) {
-        console.log("debounced query: ", debouncedQuery);
         refetch();
       }
     },
@@ -94,21 +93,7 @@ export default function CommandPallete() {
               placeholder="Search links, sessions, topics and tags"
               onChange={(event) => setQuery(event.target.value)}
             />
-            <div className="flex flex-row">
-              <div className="w-3/5">
-                <CommandResults commandResults={data} />
-              </div>
-
-              <div className="w-2/5">
-                {activeOption && activeOption.itemType === "LINK" && (
-                  <CommandResultLinkDetail link={activeOption} />
-                )}
-
-                {activeOption && activeOption.itemType === "SESSION" && (
-                  <CommandResultSessionDetail session={activeOption} />
-                )}
-              </div>
-            </div>
+            {data && <CommandResults commandResults={data} />}
             <CommandBottomAction results={data} selected={selectedItems} />
           </>
         )}

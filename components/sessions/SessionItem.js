@@ -26,7 +26,6 @@ export default function SessionItem({ session, itemPadding, parentItemId }) {
         event.data.type === "SUMMON_RESPONSE" &&
         event.data.status === "SUCCESS"
       ) {
-        console.log("successfully resumed...");
         timer = setTimeout(() => setProgress(100), 2000);
         setIsSessionResuming(false);
       }

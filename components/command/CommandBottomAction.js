@@ -1,7 +1,5 @@
 export default function CommandBottomAction({ results, selected }) {
-  function addItemsToInbox() {
-    console.log("inbox button clicked...");
-  }
+  function addItemsToInbox() {}
 
   async function copyToClipboard() {
     try {
@@ -9,9 +7,7 @@ export default function CommandBottomAction({ results, selected }) {
         selected.map((item) => item.url).join("\n\n")
       );
       alert("Links copied to the clipboard");
-    } catch (error) {
-      console.log(error);
-    }
+    } catch (error) {}
   }
 
   function postLinksAsTweet() {
