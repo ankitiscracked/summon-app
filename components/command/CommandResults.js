@@ -1,10 +1,19 @@
 import { Combobox } from "@headlessui/react";
+import { useEffect } from "react";
 import CommandLinkOption from "./CommandLinkOption";
 import CommandSessionOption from "./CommandSessionOption";
 import CommandTagOption from "./CommandTagOption";
 import CommandTopicOption from "./CommandTopicOption";
 
-export default function CommandResults({ commandResults }) {
+export default function CommandResults({
+  commandResults,
+  activeOption,
+  setActiveOpt,
+}) {
+  useEffect(() => {
+    setActiveOpt(activeOption);
+  });
+
   return (
     <div className="flex flex-col">
       <Combobox.Options

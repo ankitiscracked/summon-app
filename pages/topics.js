@@ -1,6 +1,7 @@
 import axios from "axios";
 import Link from "next/link";
 import { useQuery } from "react-query";
+import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { useAuth } from "../utils/useAuth";
@@ -33,22 +34,37 @@ export default function Topics() {
       <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />
     );
   }
+  console.log("data: ", data);
   return (
-    <div className="grid grid-cols-5 gap-4">
-      {data.map((topicGroup) => (
-        <div key={topicGroup.id} className="rounded border p-4">
-          <p className="text-md font-semibold">{topicGroup.id}</p>
-          {topicGroup.topic.map((topic) => (
-            <Link
-              key={topic.id}
-              href={`/search?topic=${topic.title}`}
-              className="inline-block bg-slate-200 p-1 text-sm"
-            >
-              {topic.title}
-            </Link>
-          ))}
-        </div>
-      ))}
-    </div>
+    <>
+      {user && (
+        <Layout>
+          <div className="grid grid-cols-5 gap-4 p-8">
+            {data &&
+              data.map((topicGroup, index) => (
+                <div key={index} className="rounded border px-4 py-2">
+                  <p className="text-md font-semibold">{topicGroup.alphabet}</p>
+                  <div className="mt-4 space-x-2">
+                    {topicGroup.topics.map((topic) => (
+                      <Link
+                        key={topic.title}
+                        href={`/search?filter=${encodeURIComponent(
+                          JSON.stringify({
+                            type: "Topic",
+                            value: { title: `${topic.title}` },
+                          })
+                        )}`}
+                        className="inline-block rounded-sm bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
+                      >
+                        {topic.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+          </div>
+        </Layout>
+      )}
+    </>
   );
 }

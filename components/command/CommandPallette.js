@@ -1,5 +1,6 @@
 import { Combobox, Dialog } from "@headlessui/react";
 import axios from "axios";
+import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { useQuery } from "react-query";
 import { useDebounce } from "../../utils/hooks";
@@ -11,9 +12,12 @@ import CommandResultSessionDetail from "./CommandResultSessionDetail";
 
 export default function CommandPallete() {
   const auth = useAuth();
+  const router = useRouter();
+
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [selectedItems, setSelectedItems] = useState();
+  const [selectedItems, setSelectedItems] = useState([]);
+  const [activeOpt, setActiveOpt] = useState();
   const debouncedQuery = useDebounce(query, 300);
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
@@ -32,7 +36,6 @@ export default function CommandPallete() {
       return result.data;
     },
     {
-      refetchOnWindowFocus: false,
       enabled: !!debouncedQuery,
       refetchOnMount: "always",
     }
@@ -66,6 +69,7 @@ export default function CommandPallete() {
     <Dialog
       open={isOpen}
       onClose={() => {
+        setSelectedItems([]);
         setIsOpen(false);
         remove();
       }}
@@ -76,6 +80,31 @@ export default function CommandPallete() {
         multiple
         value={selectedItems}
         onChange={(res) => {
+          if (activeOpt.itemType === "TOPIC") {
+            setIsOpen(false);
+            router.push(
+              `/search?filter=${encodeURIComponent(
+                JSON.stringify({
+                  type: "Topic",
+                  value: { title: `${activeOpt.title}` },
+                })
+              )}`
+            );
+          }
+
+          if (activeOpt.itemType === "TAG") {
+            setIsOpen(false);
+            router.push(
+              `/search?filter=${encodeURIComponent(
+                JSON.stringify({
+                  type: "Tag",
+                  value: { title: `${activeOpt.title}` },
+                })
+              )}`
+            );
+          }
+          console.log("selected item: ", res);
+          console.log("active option: ", activeOpt);
           setSelectedItems(res);
           //todo: open the link in a new tab
           // window.open(link.link, "_blank");
@@ -93,7 +122,13 @@ export default function CommandPallete() {
               placeholder="Search links, sessions, topics and tags"
               onChange={(event) => setQuery(event.target.value)}
             />
-            {data && <CommandResults commandResults={data} />}
+            {data && (
+              <CommandResults
+                commandResults={data}
+                activeOption={activeOption}
+                setActiveOpt={setActiveOpt}
+              />
+            )}
             <CommandBottomAction results={data} selected={selectedItems} />
           </>
         )}

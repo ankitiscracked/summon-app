@@ -1,3 +1,4 @@
+import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
 export const useDebounce = (value, delay) => {
@@ -41,4 +42,33 @@ export const useKeyPress = (targetKey) => {
   }, []);
 
   return keyPressed;
+};
+
+export const useFilter = (filter) => {
+  const { push, query } = useRouter();
+  const filters = Array.isArray(query.filter)
+    ? query.filter.map((f) => JSON.parse(f))
+    : Array.of(JSON.parse(query.filter));
+
+  function applyFilters(filters) {
+    const queryParams = filters.map(
+      (f) => `filter=${encodeURIComponent(JSON.stringify(f))}`
+    );
+    const newSearchUrl = `/search?${queryParams.join("&")}`;
+    push(newSearchUrl);
+  }
+
+  function handleAddFilter() {
+    const newFilters = [...filters, filter];
+    applyFilters(newFilters);
+  }
+
+  function handleRemoveFilter(e) {
+    const newFilters = filters.filter(
+      (f) => f.value.title !== filter.value.title
+    );
+    applyFilters(newFilters);
+  }
+
+  return [handleAddFilter, handleRemoveFilter];
 };

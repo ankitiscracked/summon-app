@@ -12,8 +12,8 @@ export default function CommandLinkOption({ link }) {
           }`}
         >
           <div className="flex justify-between">
-            <div className="flex flex-1 items-center space-x-2">
-              <Favicon linkUrl={link.url} />
+            <div className="flex flex-1 items-center space-x-4">
+              <Favicon link={link} />
               <p className="font-sm">{link.title}</p>
             </div>
             <div>{selected && <CheckIcon />}</div>

@@ -46,7 +46,7 @@ export default function Search() {
                 <h1 className="text-2xl font-bold text-gray-700">
                   Links and Sessions
                 </h1>
-                <Filters />
+                {data && <Filters filterMetadata={data.filterMetadata} />}
               </div>
 
               {data && <Results results={data} />}

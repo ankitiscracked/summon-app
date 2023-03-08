@@ -68,7 +68,7 @@ export default function RecentTopics({ topics, heading }) {
         </div>
       ) : (
         <div className="flex items-center justify-center">
-          <p>{topics.error.message}</p>
+          {/* <p>{topics.error.message}</p> */}
         </div>
       )}
     </>

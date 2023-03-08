@@ -14,10 +14,7 @@ export default function Layout({ children }) {
       <div className="flex justify-start">
         <Sidebar setSidebarVisible={setSidebarVisible} />
         <div className="flex w-full flex-col justify-start">
-          <Header
-            profilePictureUrl={auth.user.photoURL}
-            setSidebarVisible={setSidebarVisible}
-          />
+          <Header setSidebarVisible={setSidebarVisible} />
           <CommandPallete />
           {children}
         </div>

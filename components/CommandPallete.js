@@ -33,9 +33,7 @@ export default function CommandPallete() {
       return result.data;
     },
     {
-      refetchOnWindowFocus: false,
       enabled: !!debouncedQuery,
-      refetchOnMount: "always",
     }
   );
 

@@ -30,10 +30,7 @@ export default function Header({ setSidebarVisible }) {
         </div>
       )}
       <div className="flex flex-1 items-center justify-center">
-        <Link
-          href="/"
-          className="font-serif text-xl font-extrabold italic text-blue-600"
-        >
+        <Link href="/" className="text-xl font-extrabold italic text-blue-600">
           Summon
         </Link>
         <div className="ml-4 flex w-[40%] items-center justify-between rounded-lg bg-[#F3F3F3] p-2">

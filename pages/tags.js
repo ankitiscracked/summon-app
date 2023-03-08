@@ -30,24 +30,37 @@ export default function Tags() {
       <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />
     );
   }
+
   return (
-    <Layout>
-      <div className="grid grid-cols-5 gap-4 p-8">
-        {data.data.map((tagGroup) => (
-          <div key={tagGroup.id} className="rounded border p-4">
-            <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
-            {tagGroup.tags.map((tag) => (
-              <Link
-                key={tag.id}
-                href={`/search?tag=${tag.title}`}
-                className="inline-block bg-slate-200 p-1 text-sm"
-              >
-                {tag.title}
-              </Link>
-            ))}
+    <>
+      {user && (
+        <Layout>
+          <div className="grid grid-cols-5 gap-4 p-8">
+            {data &&
+              data.map((tagGroup, index) => (
+                <div key={index} className="rounded border py-2 px-4">
+                  <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
+                  <div className="mt-4 space-x-2">
+                    {tagGroup.tags.map((tag) => (
+                      <Link
+                        key={tag.title}
+                        href={`/search?filter=${encodeURIComponent(
+                          JSON.stringify({
+                            type: "Tag",
+                            value: { title: `${tag.title}` },
+                          })
+                        )}`}
+                        className="inline-block rounded-sm bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
+                      >
+                        {tag.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
           </div>
-        ))}
-      </div>
-    </Layout>
+        </Layout>
+      )}
+    </>
   );
 }

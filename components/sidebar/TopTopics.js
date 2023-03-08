@@ -61,10 +61,12 @@ export default function TopTopics() {
                   </div>
                 ))}
               </div>
-              <div className="space-inset-x-4 mt-2 flex items-center rounded-sm px-2 py-1 hover:bg-slate-200">
-                <p className="pl-6">All topics</p>
-                <ArrowRightIcon />
-              </div>
+              <Link href="/topics">
+                <div className="space-inset-x-4 mt-2 flex items-center rounded-sm px-2 py-1 hover:bg-slate-200">
+                  <p className="pl-6">All topics</p>
+                  <ArrowRightIcon />
+                </div>
+              </Link>
             </Accordion.Content>
           </Accordion.Item>
         </Accordion.Root>

@@ -21,7 +21,7 @@ export default function LinkItem({ link, itemPadding, parentItemId }) {
       </div>
       <div className="flex-1">
         <div className="flex items-center space-x-2">
-          <Favicon linkUrl={link.url} />
+          <Favicon link={link} />
           <p className="text-sm font-normal text-gray-900">{link.title}</p>
         </div>
 

@@ -60,7 +60,7 @@ export default function TopTags() {
                   </div>
                 ))}
             </div>
-            <Link href={``}>
+            <Link href={`/tags`}>
               <div className="mt-2 flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
                 <p className="pl-6">All tags</p>
                 <ArrowRightIcon />
