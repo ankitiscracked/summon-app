@@ -5,7 +5,7 @@ import { ExpandedViewContext } from "../../utils/contexts";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
 
-export default function LinkItem({ link, itemPadding, parentItemId }) {
+export default function LinkItem({ link, itemPadding, parentItemId, context }) {
   const expandedView = useContext(ExpandedViewContext);
   return (
     <div className={`group flex space-x-4 py-${itemPadding} hover:bg-gray-50`}>
@@ -20,10 +20,22 @@ export default function LinkItem({ link, itemPadding, parentItemId }) {
         </Checkbox.Root>
       </div>
       <div className="flex-1">
-        <div className="flex items-center space-x-2">
-          <Favicon link={link} />
-          <p className="text-sm font-normal text-gray-900">{link.title}</p>
-        </div>
+        {!expandedView ? (
+          <a
+            className="flex items-center space-x-2"
+            href={link.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Favicon link={link} />
+            <p className="text-sm font-normal text-gray-900">{link.title}</p>
+          </a>
+        ) : (
+          <div className="flex items-center space-x-2">
+            <Favicon link={link} />
+            <p className="text-sm font-normal text-gray-900">{link.title}</p>
+          </div>
+        )}
 
         {expandedView && (
           <a
@@ -40,6 +52,7 @@ export default function LinkItem({ link, itemPadding, parentItemId }) {
         <ItemDropdownMenu
           itemId={parentItemId ?? link.id}
           itemType="LINK"
+          context={context}
         ></ItemDropdownMenu>
       </div>
     </div>

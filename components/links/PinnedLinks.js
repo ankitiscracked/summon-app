@@ -1,4 +1,5 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
+import { LINKS_CONTEXT } from "../../utils/constants";
 import LinkItem from "./LinkItem";
 
 export default function PinnedLinks({ pinned }) {
@@ -10,12 +11,13 @@ export default function PinnedLinks({ pinned }) {
       </div>
       <div className="grid grid-cols-3 gap-x-8 gap-y-4">
         {pinned &&
-          pinned.map((pin) => (
+          pinned.map((pin, index) => (
             <LinkItem
               link={pin.item}
               itemPadding={2}
-              key={pin.id}
+              key={index}
               parentItemId={pin.id}
+              context={LINKS_CONTEXT}
             />
           ))}
       </div>

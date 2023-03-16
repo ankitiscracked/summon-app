@@ -1,15 +1,23 @@
+import axios from "axios";
 import { useMutation } from "react-query";
+import { LINK } from "./constants";
+import { useAuth } from "./useAuth";
 
 const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
 
-export const addToInbox = (queryClient, itemId, itemType) =>
-  useMutation({
-    mutationFn: () => {
-      axios.post(`${url}/inbox`, {
-        itemId: itemId,
-        itemType: itemType,
-        unread: true,
-      });
+export const useInboxMutation = (queryClient, itemId, itemType) => {
+  const { user } = useAuth();
+  const addToInbox = useMutation({
+    mutationFn: async () => {
+      axios.post(
+        `${url}/inbox`,
+        {
+          itemId: itemId,
+          itemType: itemType,
+          unread: true,
+        },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
     },
     onSuccess: () => {
       alert(`${itemType === LINK ? "Link" : "Session"} added to the inbox`);
@@ -17,10 +25,11 @@ export const addToInbox = (queryClient, itemId, itemType) =>
     },
   });
 
-export const removeFromInbox = (queryClient, itemId, itemType) =>
-  useMutation({
-    mutationFn: () => {
-      axios.delete(`${url}/inbox/${itemId}`);
+  const removeFromInbox = useMutation({
+    mutationFn: async () => {
+      axios.delete(`${url}/inbox/${itemId}`, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
     },
     onSuccess: () => {
       alert(`${itemType === LINK ? "Link" : "Session"} removed from the inbox`);
@@ -28,13 +37,22 @@ export const removeFromInbox = (queryClient, itemId, itemType) =>
     },
   });
 
-export const pinMutation = (queryClient, itemId, itemType) =>
-  useMutation({
-    mutationFn: () => {
-      axios.post(`${url}/pins`, {
-        itemId: itemId,
-        itemType: itemType,
-      });
+  return { addToInbox, removeFromInbox };
+};
+
+export const usePinMutation = (queryClient, itemId, itemType) => {
+  const { user } = useAuth();
+
+  const pinItem = useMutation({
+    mutationFn: async () => {
+      axios.post(
+        `${url}/pins`,
+        {
+          itemId: itemId,
+          itemType: itemType,
+        },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
     },
     onSuccess: () => {
       alert(`${itemType === LINK ? "Link" : "Session"} has been pinned`);
@@ -44,12 +62,10 @@ export const pinMutation = (queryClient, itemId, itemType) =>
     },
   });
 
-export const unpinMutation = (queryClient, itemId, itemType) =>
-  useMutation({
-    mutationFn: () => {
-      axios.delete(`${url}/pins`, {
-        itemId: itemId,
-        itemType: itemType,
+  const unpinItem = useMutation({
+    mutationFn: async () => {
+      axios.delete(`${url}/pins?itemId=${itemId}&itemType=${itemType}`, {
+        headers: { idToken: await user.getIdToken(true) },
       });
     },
     onSuccess: () => {
@@ -59,3 +75,6 @@ export const unpinMutation = (queryClient, itemId, itemType) =>
       });
     },
   });
+
+  return { pinItem, unpinItem };
+};

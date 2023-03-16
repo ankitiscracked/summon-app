@@ -19,7 +19,7 @@ export default function CAllToActions() {
         const response = await axios.get(
           `${url}/integrations?serviceName=TWITTER`,
           {
-            headers: { idToken: user.getIdToken(true) },
+            headers: { idToken: await user.getIdToken(true) },
           }
         );
         return response.data;

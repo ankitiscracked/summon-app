@@ -7,12 +7,7 @@ import {
   LINKS_CONTEXT,
   SESSIONS_CONTEXT,
 } from "../../utils/constants";
-import {
-  addToInbox,
-  pinMutation,
-  removeFromInbox,
-  unpinMutation,
-} from "../../utils/mutations";
+import { useInboxMutation, usePinMutation } from "../../utils/mutations";
 
 export default function ItemDropdownMenu({
   side,
@@ -21,6 +16,13 @@ export default function ItemDropdownMenu({
   context = GENERAL_CONTEXT,
 }) {
   const queryClient = useQueryClient();
+  const { addToInbox, removeFromInbox } = useInboxMutation(
+    queryClient,
+    itemId,
+    itemType
+  );
+
+  const { pinItem, unpinItem } = usePinMutation(queryClient, itemId, itemType);
 
   function ActionItem({ title, action }) {
     return (
@@ -36,19 +38,16 @@ export default function ItemDropdownMenu({
   }
 
   function InboxActionItem() {
-    if (context === GENERAL_CONTEXT) {
-      return (
-        <ActionItem
-          title="Add to inbox"
-          action={() => addToInbox(queryClient, itemId, itemType).mutate()}
-        />
-      );
-    } else if (context === INBOX_CONTEXT) {
+    if (context === INBOX_CONTEXT) {
       return (
         <ActionItem
           title="Remove from inbox"
-          action={() => removeFromInbox(queryClient, itemId, itemType).mutate()}
+          action={() => removeFromInbox.mutate()}
         />
+      );
+    } else {
+      return (
+        <ActionItem title="Add to inbox" action={() => addToInbox.mutate()} />
       );
     }
   }
@@ -58,14 +57,14 @@ export default function ItemDropdownMenu({
       return (
         <ActionItem
           title={`Unpin this ${itemType === "LINK" ? "Link" : "Session"}`}
-          action={() => unpinMutation(queryClient, itemId, itemType).mutate()}
+          action={() => unpinItem.mutate()}
         />
       );
     } else {
       return (
         <ActionItem
           title={`Pin to the ${itemType === "LINK" ? "links" : "sessions"} tab`}
-          action={() => pinMutation(queryClient, itemId, itemType).mutate()}
+          action={() => pinItem.mutate()}
         />
       );
     }

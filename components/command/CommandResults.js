@@ -1,19 +1,10 @@
 import { Combobox } from "@headlessui/react";
-import { useEffect } from "react";
 import CommandLinkOption from "./CommandLinkOption";
 import CommandSessionOption from "./CommandSessionOption";
 import CommandTagOption from "./CommandTagOption";
 import CommandTopicOption from "./CommandTopicOption";
 
-export default function CommandResults({
-  commandResults,
-  activeOption,
-  setActiveOpt,
-}) {
-  useEffect(() => {
-    setActiveOpt(activeOption);
-  });
-
+export default function CommandResults({ commandResults }) {
   return (
     <div className="flex flex-col">
       <Combobox.Options
@@ -21,19 +12,23 @@ export default function CommandResults({
         className="max-h-96 overflow-y-auto scroll-smooth py-4 text-sm"
       >
         {commandResults.links &&
-          commandResults.links.map((link) => <CommandLinkOption link={link} />)}
+          commandResults.links.map((link) => (
+            <CommandLinkOption link={link} key={link.id} />
+          ))}
 
         {commandResults.sessions &&
           commandResults.sessions.map((session) => (
-            <CommandSessionOption session={session} />
+            <CommandSessionOption session={session} key={session.id} />
           ))}
 
         {commandResults.tags &&
-          commandResults.tags.map((tag) => <CommandTagOption tag={tag} />)}
+          commandResults.tags.map((tag) => (
+            <CommandTagOption tag={tag} key={tag.id} />
+          ))}
 
         {commandResults.topics &&
           commandResults.topics.map((topic) => (
-            <CommandTopicOption topic={topic} />
+            <CommandTopicOption topic={topic} key={topic.id} />
           ))}
       </Combobox.Options>
     </div>

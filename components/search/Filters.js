@@ -29,6 +29,8 @@ export default function Filters({ filterMetadata }) {
     filterMetadata.relatedAuthors
   );
 
+  console.log("filters: ", filterMetadata);
+
   return (
     <div
       className="mt-4 flex scroll-m-0 space-x-4 overflow-x-auto 
@@ -36,8 +38,9 @@ export default function Filters({ filterMetadata }) {
     >
       {appliedFilters &&
         appliedFilters.length > 0 &&
-        appliedFilters.map((f) => <Filter filter={f} active={true} />)}
-      <ItemDropdown />
+        appliedFilters.map((f, index) => (
+          <Filter filter={f} active={true} key={index} />
+        ))}
       {topTag && <Filter filter={topTag} />}
       {relatedTags && (
         <RelatedFilters filters={relatedTags} placeholder="Tags" />

@@ -5,12 +5,13 @@ import { ExpandedViewContext } from "../../utils/contexts";
 import { HashtagIcon } from "@heroicons/react/24/solid";
 import SessionItem from "../sessions/SessionItem";
 import LinkItem from "../links/LinkItem";
+import ErrorOrEmpty from "../common/ErrorOrEmpty";
 
 export default function RecentTags({ tags, heading }) {
   const expandedView = useContext(ExpandedViewContext);
   return (
     <>
-      {tags.data ? (
+      {tags.data && tags.data.length > 0 ? (
         <div className="mb-24 flex flex-col">
           <p className="text-md font-semibold">{heading}</p>
           <Accordion.Root
@@ -21,7 +22,7 @@ export default function RecentTags({ tags, heading }) {
           >
             <div className="divide-y">
               {tags.data.map((tag, index) => (
-                <Accordion.Item value={`item-${index}`} key={tag.id}>
+                <Accordion.Item value={`item-${index}`} key={index}>
                   <Accordion.Trigger className="group flex w-full items-center py-3 text-sm font-semibold text-gray-900">
                     <div className="flex flex-1 items-center justify-start space-x-4">
                       <HashtagIcon className="h-4 w-4" />
@@ -39,6 +40,7 @@ export default function RecentTags({ tags, heading }) {
                               link={link}
                               expandedView={expandedView}
                               itemPadding={2}
+                              key={link.id}
                             />
                           ))}
                         </div>
@@ -53,6 +55,7 @@ export default function RecentTags({ tags, heading }) {
                               session={session}
                               itemPadding={2}
                               expandedView={expandedView}
+                              key={session.id}
                             />
                           ))}
                         </div>
@@ -65,9 +68,7 @@ export default function RecentTags({ tags, heading }) {
           </Accordion.Root>
         </div>
       ) : (
-        <div className="flex items-center justify-center">
-          <p>{tags.error.message}</p>
-        </div>
+        <ErrorOrEmpty items={tags} itemName="Tags" />
       )}
     </>
   );

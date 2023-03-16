@@ -1,15 +1,18 @@
-import * as Avatar from "@radix-ui/react-avatar";
-import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
   DoubleArrowRightIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
+import Image from "next/image";
 import Link from "next/link";
 import { useContext } from "react";
+import { ErrorBoundary } from "react-error-boundary";
+import summonLogo from "../public/Summon.png";
 import { SidebarContext } from "../utils/contexts";
 import { useAuth } from "../utils/useAuth";
+import Fallback from "./common/Fallback";
+import SettingsMenu from "./common/SettingsMenu";
 
-export default function Header({ setSidebarVisible }) {
+export default function Header({ setSidebarVisible, setOpenCommandPallette }) {
   const auth = useAuth();
   const sidebarVisible = useContext(SidebarContext);
 
@@ -23,18 +26,21 @@ export default function Header({ setSidebarVisible }) {
         <div className="ml-24 flex items-center justify-end">
           <button className="flex items-center justify-center rounded-md p-2 text-center hover:bg-slate-200">
             <DoubleArrowRightIcon
-              className="  h-4 w-4 text-gray-800"
+              className="h-4 w-4 text-gray-800"
               onClick={() => setSidebarVisible(true)}
             />
           </button>
         </div>
       )}
-      <div className="flex flex-1 items-center justify-center">
-        <Link href="/" className="text-xl font-extrabold italic text-blue-600">
-          Summon
+      <div className="mr-16 flex flex-1 items-center justify-center">
+        <Link href="/" className="text-2xl font-extrabold italic text-blue-600">
+          <Image src={summonLogo} alt="Summon Logo" width={36} height={36} />
         </Link>
-        <div className="ml-4 flex w-[40%] items-center justify-between rounded-lg bg-[#F3F3F3] p-2">
-          <div className="ml-2 flex items-center">
+        <button
+          onClick={() => setOpenCommandPallette(true)}
+          className="ml-4 flex w-[40%] items-center justify-between rounded-lg bg-[#F3F3F3] p-2 focus:outline-none"
+        >
+          <div className="ml-2 flex items-center ">
             <MagnifyingGlassIcon className="h-5 w-5 text-slate-500" />
             <p className="ml-2 text-base text-slate-500">
               Search links, sessions, topics and tags
@@ -48,39 +54,12 @@ export default function Header({ setSidebarVisible }) {
               K
             </span>
           </div>
-        </div>
+        </button>
       </div>
       <div className="pr-8">
-        <DropdownMenu.Root>
-          <DropdownMenu.Trigger>
-            <Avatar.Root className="">
-              <Avatar.Image
-                className="h-9 w-9 rounded-full"
-                src={auth.user.photoURL}
-              />
-              <Avatar.Fallback />
-            </Avatar.Root>
-          </DropdownMenu.Trigger>
-
-          <DropdownMenu.Portal>
-            <DropdownMenu.Content
-              side="left"
-              className="mt-12 w-56 space-y-2 divide-y-2 rounded-md bg-white p-2 shadow-md shadow-gray-400"
-            >
-              <div>
-                <p className="text-sm font-semibold text-gray-700">
-                  {auth.user.displayName}
-                </p>
-                <p className="text-xs text-gray-400">{auth.user.email}</p>
-              </div>
-              <div className="my-2 flex flex-col space-y-2">
-                <DropdownMenu.Item className="rounded-md py-1 text-sm hover:bg-gray-200">
-                  <button onClick={logout}>Logout</button>
-                </DropdownMenu.Item>
-              </div>
-            </DropdownMenu.Content>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
+        <ErrorBoundary fallback={Fallback}>
+          <SettingsMenu />
+        </ErrorBoundary>
       </div>
     </div>
   );

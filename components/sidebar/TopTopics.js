@@ -12,12 +12,13 @@ import { useAuth } from "../../utils/useAuth";
 
 export default function TopTopics() {
   const { user } = useAuth();
+
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data } = useQuery(
     "topTopics",
     async () => {
       const response = await axios.get(`${url}/topics/top`, {
-        headers: { idToken: user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken(true) },
       });
       return response.data;
     },

@@ -8,7 +8,7 @@ export default function CommandTagOption({ tag }) {
         {({ active }) => (
           <div
             className={`rounded-md px-4 py-2 ${
-              active ? "bg-slate-200" : "bg-white"
+              active ? "bg-gray-200" : "bg-white"
             }`}
           >
             <div className="flex items-center space-x-2">

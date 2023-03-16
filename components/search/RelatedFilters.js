@@ -26,7 +26,8 @@ export default function RelatedFilters({ filters, placeholder }) {
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content className="flex flex-col rounded-md bg-white p-1 opacity-100 shadow-lg shadow-gray-300">
-          {filters && filters.map((f) => <FilterItem filter={f} />)}
+          {filters &&
+            filters.map((f, index) => <FilterItem filter={f} key={index} />)}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

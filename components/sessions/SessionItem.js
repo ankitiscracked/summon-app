@@ -6,7 +6,12 @@ import { ExpandedViewContext } from "../../utils/contexts";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import SessionResumeProgress from "./SessionResumeProgress";
 
-export default function SessionItem({ session, itemPadding, parentItemId }) {
+export default function SessionItem({
+  session,
+  itemPadding,
+  parentItemId,
+  context,
+}) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
   const expandedView = useContext(ExpandedViewContext);
@@ -26,6 +31,7 @@ export default function SessionItem({ session, itemPadding, parentItemId }) {
         event.data.type === "SUMMON_RESPONSE" &&
         event.data.status === "SUCCESS"
       ) {
+        console.log("session resumed successfully");
         timer = setTimeout(() => setProgress(100), 2000);
         setIsSessionResuming(false);
       }
@@ -76,6 +82,7 @@ export default function SessionItem({ session, itemPadding, parentItemId }) {
             side="bottom"
             itemId={parentItemId ?? session.id}
             itemType="SESSION"
+            context={context}
           ></ItemDropdownMenu>
         </div>
       </div>

@@ -22,7 +22,7 @@ export default function InboxLinkItem({ inboxItem }) {
       </div>
       <div className="flex-1">
         <div className="flex items-center space-x-2">
-          <Favicon linkUrl={inboxItem.item.url} />
+          <Favicon link={inboxItem.item} />
           <p
             className={`text-sm ${
               inboxItem.unread ? "font-bold" : "font-normal"

@@ -1,4 +1,5 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
+import { SESSIONS_CONTEXT } from "../../utils/constants";
 import SessionItem from "./SessionItem";
 
 export default function PinnedSessions({ pinned }) {
@@ -10,11 +11,13 @@ export default function PinnedSessions({ pinned }) {
       </div>
       <div className="grid grid-cols-3 gap-x-8 gap-y-4">
         {pinned &&
-          pinned.map((pin) => (
+          pinned.map((pin, index) => (
             <SessionItem
               session={pin.item}
               itemPadding={2}
               parentItemId={pin.id}
+              key={index}
+              context={SESSIONS_CONTEXT}
             />
           ))}
       </div>

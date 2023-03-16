@@ -13,10 +13,10 @@ export default function CommandSessionOption({ session }) {
   }
   return (
     <Combobox.Option value={session} key={session.id}>
-      {({ active, selected }) => (
+      {({ active }) => (
         <div
           className={`rounded-md px-4 py-2 ${
-            active ? "bg-slate-200" : "bg-white"
+            active ? "bg-gray-200" : "bg-white"
           }`}
         >
           <div className="flex justify-between">
@@ -30,7 +30,6 @@ export default function CommandSessionOption({ session }) {
                   className="text-blue-500 group-hover:text-white"
                 />
               </button>
-              {selected && <CheckIcon />}
             </div>
           </div>
         </div>

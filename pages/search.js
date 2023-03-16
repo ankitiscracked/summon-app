@@ -25,7 +25,7 @@ export default function Search() {
         `${url}/search`,
         { filters: filters },
         {
-          headers: { idToken: user.getIdToken(true) },
+          headers: { idToken: await user.getIdToken(true) },
         }
       );
 

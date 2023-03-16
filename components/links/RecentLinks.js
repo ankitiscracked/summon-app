@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { ExpandedViewContext } from "../../utils/contexts";
+import ErrorOrEmpty from "../common/ErrorOrEmpty";
 import LinkItem from "./LinkItem";
 
 export default function RecentLinks({ links, heading }) {
@@ -17,7 +18,7 @@ export default function RecentLinks({ links, heading }) {
 
   return (
     <>
-      {links.data ? (
+      {links.data && links.data.length > 0 ? (
         <div>
           <p className="text-base font-bold text-gray-700">{heading}</p>
           <div className="mt-6 flex flex-col divide-y">
@@ -32,9 +33,7 @@ export default function RecentLinks({ links, heading }) {
           </div>
         </div>
       ) : (
-        <div className="flex items-center justify-center">
-          <p>{links.error.message}</p>
-        </div>
+        <ErrorOrEmpty items={links} itemName="Links" />
       )}
     </>
   );

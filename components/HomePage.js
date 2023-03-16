@@ -1,5 +1,7 @@
 import { useContext } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import { SidebarContext } from "../utils/contexts";
+import Fallback from "./common/Fallback";
 import CAllToActions from "./homepage/CallToActions";
 import HomePageTabs from "./homepage/HomePageTabs";
 
@@ -13,10 +15,11 @@ export default function HomePage() {
       } mt-16 flex flex-row space-x-8 font-sans`}
     >
       <div className=" flex w-[70%] flex-col">
-        {/* <HeroSection /> */}
         <HomePageTabs />
       </div>
-      <CAllToActions />
+      <ErrorBoundary fallback={Fallback}>
+        <CAllToActions />
+      </ErrorBoundary>
     </div>
   );
 }

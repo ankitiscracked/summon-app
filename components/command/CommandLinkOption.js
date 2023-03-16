@@ -1,14 +1,13 @@
 import { Combobox } from "@headlessui/react";
-import { CheckIcon } from "@radix-ui/react-icons";
 import Favicon from "../links/Favicon";
 
 export default function CommandLinkOption({ link }) {
   return (
     <Combobox.Option value={link} key={link.id}>
-      {({ active, selected }) => (
+      {({ active }) => (
         <div
           className={`rounded-md px-4 py-2 ${
-            active ? "bg-slate-200" : "bg-white"
+            active ? "bg-gray-200" : "bg-white"
           }`}
         >
           <div className="flex justify-between">
@@ -16,7 +15,6 @@ export default function CommandLinkOption({ link }) {
               <Favicon link={link} />
               <p className="font-sm">{link.title}</p>
             </div>
-            <div>{selected && <CheckIcon />}</div>
           </div>
         </div>
       )}

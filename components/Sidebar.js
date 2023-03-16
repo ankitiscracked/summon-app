@@ -1,15 +1,13 @@
 import {
-  CopyIcon,
   DoubleArrowLeftIcon,
-  Link1Icon,
   MagnifyingGlassIcon,
-  Share1Icon,
-  Share2Icon,
 } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { useContext } from "react";
+import { ErrorBoundary } from "react-error-boundary";
 import { SidebarContext } from "../utils/contexts";
 import { useAuth } from "../utils/useAuth";
+import Fallback from "./common/Fallback";
 import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
 
@@ -35,20 +33,13 @@ export default function Sidebar({ setSidebarVisible }) {
         </button>
       </div>
       <div className="mt-4 flex flex-col space-y-2">
-        <TopTags />
-        <TopTopics />
-        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
-          <Link1Icon className="h-4 w-4" />
-          <Link href="/linkBundles">Link Bundles</Link>
-        </div>
-        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
-          <CopyIcon className="h-4 w-4" />
-          <Link href="/linkBundles">Copied</Link>
-        </div>
-        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
-          <Share2Icon className="h-4 w-4" />
-          <Link href="/linkBundles">Shared</Link>
-        </div>
+        <ErrorBoundary fallback={Fallback}>
+          <TopTags />
+        </ErrorBoundary>
+
+        <ErrorBoundary fallback={Fallback}>
+          <TopTopics />
+        </ErrorBoundary>
         <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
           <MagnifyingGlassIcon className="h-4 w-4" />
           <Link href="/searches">Saved Searches</Link>

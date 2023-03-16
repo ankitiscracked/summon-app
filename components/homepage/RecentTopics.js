@@ -4,6 +4,7 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ChevronDownIcon, TargetIcon } from "@radix-ui/react-icons";
 import { useContext } from "react";
 import { ExpandedViewContext } from "../../utils/contexts";
+import ErrorOrEmpty from "../common/ErrorOrEmpty";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import LinkItem from "../links/LinkItem";
 
@@ -19,9 +20,9 @@ export default function RecentTopics({ topics, heading }) {
   }
   return (
     <>
-      {topics.data ? (
-        <div className="mb-24 flex flex-col">
-          <p className="text-md font-semibold">{heading}</p>
+      <div className="mb-24 flex flex-col">
+        <p className="text-md font-semibold">{heading}</p>
+        {topics.data && topics.data.length > 0 ? (
           <Accordion.Root
             type="single"
             defaultValue="item-0"
@@ -65,12 +66,10 @@ export default function RecentTopics({ topics, heading }) {
               ))}
             </div>
           </Accordion.Root>
-        </div>
-      ) : (
-        <div className="flex items-center justify-center">
-          {/* <p>{topics.error.message}</p> */}
-        </div>
-      )}
+        ) : (
+          <ErrorOrEmpty items={topics} itemName="Topics" />
+        )}
+      </div>
     </>
   );
 }

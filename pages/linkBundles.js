@@ -15,7 +15,7 @@ export default function LinkBundles() {
     "recentObjects",
     async () => {
       const response = await axios.get(`${url}/link_bundles`, {
-        headers: { idToken: user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken(true) },
       });
       return response.data;
     },

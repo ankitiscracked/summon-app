@@ -15,7 +15,7 @@ export default function Topics() {
     async () => {
       const response = await axios.get(`${url}/topics/grouped`, {
         headers: {
-          idToken: user.getIdToken(true),
+          idToken: await user.getIdToken(true),
         },
       });
       return response.data;

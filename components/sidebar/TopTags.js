@@ -14,7 +14,7 @@ export default function TopTags() {
     "topTags",
     async () => {
       const response = await axios.get(`${url}/tags/top`, {
-        headers: { idToken: user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken(true) },
       });
       return response.data;
     },
