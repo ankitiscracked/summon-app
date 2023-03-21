@@ -1,0 +1,41 @@
+import { Combobox } from "@headlessui/react";
+import { FuzzyMultiSearchResult } from "../../utils/types";
+import CommandLinkOption from "./CommandLinkOption";
+import CommandSessionOption from "./CommandSessionOption";
+import CommandTagOption from "./CommandTagOption";
+import CommandTopicOption from "./CommandTopicOption";
+
+export default function CommandResults({
+  commandResults,
+}: {
+  commandResults: FuzzyMultiSearchResult;
+}) {
+  return (
+    <div className="flex flex-col">
+      <Combobox.Options
+        static
+        className="max-h-96 overflow-y-auto scroll-smooth py-4 text-sm"
+      >
+        {commandResults.links &&
+          commandResults.links.map((link) => (
+            <CommandLinkOption link={link} key={link.id} />
+          ))}
+
+        {commandResults.sessions &&
+          commandResults.sessions.map((session) => (
+            <CommandSessionOption session={session} key={session.id} />
+          ))}
+
+        {commandResults.tags &&
+          commandResults.tags.map((tag) => (
+            <CommandTagOption tag={tag} key={tag.id} />
+          ))}
+
+        {commandResults.topics &&
+          commandResults.topics.map((topic) => (
+            <CommandTopicOption topic={topic} key={topic.id} />
+          ))}
+      </Combobox.Options>
+    </div>
+  );
+}
