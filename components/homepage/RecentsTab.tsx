@@ -1,11 +1,21 @@
 import { ErrorBoundary } from "react-error-boundary";
 import { useApiQuery } from "../../utils/hooks";
-import { RecentItems } from "../../utils/types";
+import {
+  Link,
+  RecentItems,
+  Session,
+  TagItem,
+  Topic,
+  TopicItem,
+} from "../../utils/types";
 import Fallback from "../common/Fallback";
+import LinkItem from "../links/LinkItem";
 import RecentLinks from "../links/RecentLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import RecentSessions from "../sessions/RecentSessions";
+import SessionItem from "../sessions/SessionItem";
+import RecentItemsWidget from "./RecentItemsWidget";
 import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
 
@@ -16,15 +26,11 @@ export default function RecentsTab() {
   );
 
   if (isLoading) {
-    return (
-      <LoadingMessage message="Summoning recent links, sessions, projects and notes" />
-    );
+    return <LoadingMessage itemTitle="recent" />;
   }
 
   if (error) {
-    return (
-      <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />
-    );
+    return <ErrorMessage itemTitle="recent" />;
   }
 
   return (
@@ -33,22 +39,51 @@ export default function RecentsTab() {
         <div>
           <div className="mt-6 grid grid-cols-2 gap-16">
             <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentLinks links={data.links} heading="Recent Links" />
-            </ErrorBoundary>
-
-            <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentSessions
-                sessions={data.sessions}
-                heading="Recent Sessions"
+              <RecentItemsWidget
+                items={data.links}
+                itemTitle="Recent Links"
+                render={(links) =>
+                  links.map((l) => (
+                    <LinkItem link={l as Link} padding={3} key={l.id} />
+                  ))
+                }
               />
             </ErrorBoundary>
 
             <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentTopics topics={data.topics} heading="Recent Topics" />
+              <RecentItemsWidget
+                items={data.sessions}
+                itemTitle="Recent Sessions"
+                render={(sessions) =>
+                  sessions.map((s) => (
+                    <SessionItem
+                      session={s as Session}
+                      padding={3}
+                      key={s.id}
+                    />
+                  ))
+                }
+              />
             </ErrorBoundary>
 
             <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentTags tags={data.tags} heading="Recent Tags" />
+              <RecentItemsWidget
+                items={data.topics}
+                itemTitle="Recent Topics"
+                render={(topics) => (
+                  <RecentTopics topics={topics as TopicItem[]} />
+                )}
+              />
+            </ErrorBoundary>
+
+            <ErrorBoundary FallbackComponent={Fallback}>
+              <RecentItemsWidget
+                items={data.tags}
+                itemTitle="Recent Tags"
+                render={(tags) =>
+                  tags.map((l) => <RecentTags tags={tags as TagItem[]} />)
+                }
+              />
             </ErrorBoundary>
           </div>
         </div>

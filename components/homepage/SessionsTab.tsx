@@ -14,11 +14,11 @@ export default function SessionsTab() {
   );
 
   if (isLoading) {
-    <LoadingMessage message="Summoning sessions..." />;
+    return <LoadingMessage itemTitle="Session" />;
   }
 
   if (error) {
-    <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />;
+    return <ErrorMessage itemTitle="Session" />;
   }
 
   return (

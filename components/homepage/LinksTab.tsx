@@ -14,11 +14,11 @@ export default function LinksTab() {
   );
 
   if (isLoading) {
-    <LoadingMessage message="Summoning links..." />;
+    return <LoadingMessage itemTitle="Link" />;
   }
 
   if (error) {
-    <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />;
+    return <ErrorMessage itemTitle="Link" />;
   }
 
   return (

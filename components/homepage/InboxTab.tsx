@@ -15,11 +15,11 @@ export default function InboxTab() {
   );
 
   if (isLoading) {
-    return <LoadingMessage message="Summoning the inbox items" />;
+    return <LoadingMessage itemTitle="Inbox" />;
   }
 
   if (error) {
-    return <ErrorMessage message="Couldn't summon the inbox items" />;
+    return <ErrorMessage itemTitle="Inbox" />;
   }
 
   return (
@@ -36,10 +36,13 @@ export default function InboxTab() {
             )}
           </div>
         ) : (
-          <div className="flex h-96 items-center justify-center">
-            <div>
-              <p>Shoot! Inbox is empty.</p>
-            </div>
+          <div className="flex h-96 flex-col items-center justify-center">
+            <p className="flex-none rounded-md bg-green-50 p-2 text-sm text-green-700">
+              Aah! You haven't put anything in the inbox yet 🌱.
+            </p>
+            <p className="mt-4 text-xs font-semibold text-gray-400">
+              You can put things here to revisit them later.
+            </p>
           </div>
         )}
       </ErrorBoundary>

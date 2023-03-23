@@ -14,7 +14,7 @@ export default function HomePage() {
         sidebarVisible ? "ml-8 mr-8" : "mr-16 ml-24"
       } mt-16 flex flex-row space-x-8 font-sans`}
     >
-      <div className=" flex w-[70%] flex-col">
+      <div className=" flex h-screen w-[70%] flex-col">
         <HomePageTabs />
       </div>
       <ErrorBoundary FallbackComponent={Fallback}>

@@ -1,10 +1,13 @@
 import LoadingSpinner from "./LoadingSpinner";
 
-export default function LoadingMessage({ message }) {
+export default function LoadingMessage({ itemTitle }) {
   return (
-    <div className="flex h-screen items-center justify-center">
-      <div className="flex items-center space-x-4">
-        <p className="text-xl font-semibold text-gray-700">{message}</p>
+    <div className="bg flex h-[600px] items-center justify-center ">
+      <div className=" flex items-center space-x-2 rounded-lg bg-blue-50">
+        <p className="p-2 text-lg text-blue-700">
+          Summoning the <span className="font-semibold">{itemTitle}</span>{" "}
+          items.
+        </p>
         <LoadingSpinner display={true} />
       </div>
     </div>

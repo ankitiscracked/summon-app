@@ -105,7 +105,13 @@ export const useApiQuery = <Type>(
       }
       return response.data;
     },
-    misc && misc.options ? misc.options : { enabled: !!user }
+    misc && misc.options
+      ? misc.options
+      : {
+          enabled: !!user,
+          retryOnMount: false,
+          retryDelay: 5000,
+        }
   );
 
   return { isLoading, error, data, refetch, remove } as ApiQueryState<Type>;

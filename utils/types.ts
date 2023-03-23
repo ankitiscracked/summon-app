@@ -220,3 +220,11 @@ export type SearchResult = {
   data: Array<Link | Session>;
   filterMetadata: FilterMetadata;
 };
+
+export type RecentItemsData =
+  | RecentLinksData
+  | RecentSesssionsData
+  | RecentTagsData
+  | RecentTopicsData;
+
+export type ItemsArray = Array<Link | Session | TagItem | TopicItem>;
