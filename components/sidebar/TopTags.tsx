@@ -2,6 +2,7 @@ import { HashtagIcon } from "@heroicons/react/24/solid";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ArrowRightIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
+import { getTagColors } from "../../utils/constants";
 import { useApiQuery } from "../../utils/hooks";
 import { Tag } from "../../utils/types";
 
@@ -16,7 +17,7 @@ export default function TopTags() {
             <div className="flex items-center justify-between rounded-sm px-2 py-1 hover:bg-slate-200">
               <div className="flex flex-1 items-center space-x-2">
                 <HashtagIcon className="h-4 w-4" />
-                <p>Tags</p>
+                <p className="">Tags</p>
               </div>
               <div>
                 <ChevronDownIcon className="transition-transform group-data-[state=open]:rotate-180" />
@@ -24,26 +25,31 @@ export default function TopTags() {
             </div>
           </Accordion.Trigger>
           <Accordion.Content>
-            <div className="ml-6 mt-2 flex flex-col space-y-2">
+            <div className="space-y ml-6 mt-2 flex flex-col">
               {data &&
-                data.map((tag) => (
-                  <div
-                    key={tag.id}
-                    className="rounded-sm px-2 py-0.5 hover:bg-slate-200"
-                  >
-                    <Link
-                      href={`/search?filter=${encodeURIComponent(
-                        JSON.stringify({
-                          type: "Tag",
-                          value: { title: `${tag.title}` },
-                        })
-                      )}`}
-                      className="rounded-md bg-blue-200 px-2 py-0.5 text-sm"
+                data.map((tag) => {
+                  const { bg: bgColor, fg: fgColor } = getTagColors();
+
+                  return (
+                    <div
+                      key={tag.id}
+                      className="rounded-sm px-2 py-0.5 hover:bg-slate-200"
                     >
-                      {tag.title}
-                    </Link>
-                  </div>
-                ))}
+                      <Link
+                        href={`/search?filter=${encodeURIComponent(
+                          JSON.stringify({
+                            type: "Tag",
+                            value: { title: `${tag.title}` },
+                          })
+                        )}`}
+                        className={`rounded-md px-2 py-0.5 text-xs font-semibold`}
+                        style={{ backgroundColor: bgColor, color: fgColor }}
+                      >
+                        {tag.title}
+                      </Link>
+                    </div>
+                  );
+                })}
             </div>
             <Link href={`/tags`}>
               <div className="mt-2 flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">

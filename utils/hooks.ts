@@ -109,6 +109,7 @@ export const useApiQuery = <Type>(
       ? misc.options
       : {
           enabled: !!user,
+          refetchOnMount: false,
           retryOnMount: false,
           retryDelay: 5000,
         }

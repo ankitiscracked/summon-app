@@ -1,8 +1,4 @@
 export default function BottomActionNavigation({ itemIds }) {
-  const linkIds = itemIds
-    .filter((item) => item.itemType == "LINK")
-    .map((item) => item.id);
-
   return (
     <div className="fixed inset-x-0 bottom-0 mx-auto mb-4 flex h-16 w-1/2 rounded-md border bg-white p-4 opacity-100 shadow-lg shadow-gray-400">
       <p className="font-semibold text-slate-600">

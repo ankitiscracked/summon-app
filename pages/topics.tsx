@@ -26,13 +26,11 @@ export default function Topics() {
   );
 
   if (isLoading) {
-    return <LoadingMessage message="Summoning all topics" />;
+    return <LoadingMessage itemTitle="topics" />;
   }
 
   if (error) {
-    return (
-      <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />
-    );
+    return <ErrorMessage itemTitle="topics" />;
   }
   console.log("data: ", data);
   return (

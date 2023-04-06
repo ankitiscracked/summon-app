@@ -27,7 +27,7 @@ export default function RecentItemsWidget({
             ) : (
               <div className="flex h-48 items-center justify-center">
                 <p className="flex-none rounded-md bg-green-50 p-2 text-sm text-green-700">
-                  Aah! You don't have any{" "}
+                  Aah! You don&apost have any{" "}
                   {itemTitle.split(" ")[1].toLowerCase()} yet 🌱.
                 </p>
               </div>

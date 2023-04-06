@@ -5,15 +5,12 @@ import {
   RecentItems,
   Session,
   TagItem,
-  Topic,
   TopicItem,
 } from "../../utils/types";
 import Fallback from "../common/Fallback";
 import LinkItem from "../links/LinkItem";
-import RecentLinks from "../links/RecentLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
-import RecentSessions from "../sessions/RecentSessions";
 import SessionItem from "../sessions/SessionItem";
 import RecentItemsWidget from "./RecentItemsWidget";
 import RecentTags from "./RecentTags";
@@ -80,9 +77,7 @@ export default function RecentsTab() {
               <RecentItemsWidget
                 items={data.tags}
                 itemTitle="Recent Tags"
-                render={(tags) =>
-                  tags.map((l) => <RecentTags tags={tags as TagItem[]} />)
-                }
+                render={(tags) => <RecentTags tags={tags as TagItem[]} />}
               />
             </ErrorBoundary>
           </div>

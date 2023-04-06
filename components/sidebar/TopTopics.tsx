@@ -5,6 +5,7 @@ import {
   TargetIcon,
 } from "@radix-ui/react-icons";
 import Link from "next/link";
+import { getTagColors } from "../../utils/constants";
 import { useApiQuery } from "../../utils/hooks";
 import { Topic } from "../../utils/types";
 
@@ -29,24 +30,29 @@ export default function TopTopics() {
             </Accordion.Trigger>
             <Accordion.Content>
               <div className="ml-6 mt-2 flex flex-col space-y-2">
-                {data.map((topic) => (
-                  <div
-                    className="rounded-sm px-2 py-1 hover:bg-slate-200"
-                    key={topic.id}
-                  >
-                    <Link
-                      href={`/search?filter=${encodeURIComponent(
-                        JSON.stringify({
-                          type: "Topic",
-                          value: { title: `${topic.id}` },
-                        })
-                      )}`}
-                      className="rounded-md bg-blue-200 px-2 py-0.5 text-sm"
+                {data.map((topic) => {
+                  const { bg: bgColor, fg: fgColor } = getTagColors();
+
+                  return (
+                    <div
+                      className="rounded-sm px-2 hover:bg-slate-200"
+                      key={topic.id}
                     >
-                      {topic.title}
-                    </Link>
-                  </div>
-                ))}
+                      <Link
+                        href={`/search?filter=${encodeURIComponent(
+                          JSON.stringify({
+                            type: "Topic",
+                            value: { title: `${topic.id}` },
+                          })
+                        )}`}
+                        className="rounded-md bg-blue-200 px-2 py-0.5 text-xs font-semibold"
+                        style={{ backgroundColor: bgColor, color: fgColor }}
+                      >
+                        {topic.title}
+                      </Link>
+                    </div>
+                  );
+                })}
               </div>
               <Link href="/topics">
                 <div className="space-inset-x-4 mt-2 flex items-center rounded-sm px-2 py-1 hover:bg-slate-200">

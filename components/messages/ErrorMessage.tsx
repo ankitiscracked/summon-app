@@ -5,7 +5,7 @@ const ErrorMessage = ({ itemTitle }) => {
         {`Couldn't summon the ${itemTitle} items!`}
       </p>
       <p className="mt-4 text-xs font-semibold text-gray-500">
-        Don't worry though, we are taking care of the issue. 🙂
+        Don&apost worry though, we are taking care of the issue. 🙂
       </p>
     </div>
   );

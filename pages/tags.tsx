@@ -22,13 +22,11 @@ export default function Tags() {
   );
 
   if (isLoading) {
-    return <LoadingMessage message="Summoning all tags" />;
+    return <LoadingMessage itemTitle="tags" />;
   }
 
   if (error) {
-    return (
-      <ErrorMessage message="Couldn't summon the goodies. We are looking into the issue." />
-    );
+    return <ErrorMessage itemTitle="tags" />;
   }
 
   return (
