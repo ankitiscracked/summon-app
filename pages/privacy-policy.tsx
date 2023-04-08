@@ -4,6 +4,7 @@ import matter from "gray-matter";
 import { remark } from "remark";
 import html from "remark-html";
 import PublicHeader from "../components/common/PublicHeader";
+import PublicFooter from "../components/common/PublicFooter";
 
 export async function getStaticProps() {
   const markdownPath = path.join(process.cwd(), "privacyPolicy.md");
@@ -29,10 +30,8 @@ export default function PrivacyPolicy({ matterData, content }) {
         <p className="text-4xl font-bold">{matterData.title}</p>
         <p className="font-semibold">Revised at: {matterData.date}</p>
         <div dangerouslySetInnerHTML={{ __html: content }}></div>
-        <div className="mt-24 flex justify-center">
-          <p>© Summon, Inc. All rights reserved.</p>
-        </div>
       </div>
+      <PublicFooter />
     </>
   );
 }
