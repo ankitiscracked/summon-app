@@ -7,7 +7,7 @@ import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
 
 export default function InboxLinkItem({ inboxItem }: { inboxItem: InboxItem }) {
-  const expandedView = useContext(ExpandedViewContext);
+  const homepageViewType = useContext(ExpandedViewContext);
   const link = inboxItem.item as Link;
   return (
     <div className={`group flex space-x-4 py-3 hover:bg-gray-50`}>
@@ -33,7 +33,7 @@ export default function InboxLinkItem({ inboxItem }: { inboxItem: InboxItem }) {
           </p>
         </div>
 
-        {expandedView && (
+        {homepageViewType !== "CARD" && (
           <a
             href={link.url}
             target="_blank"

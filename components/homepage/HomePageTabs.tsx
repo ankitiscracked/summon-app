@@ -6,10 +6,19 @@ import InboxTab from "./InboxTab";
 import LinksTab from "./LinksTab";
 import RecentsTab from "./RecentsTab";
 import SessionsTab from "./SessionsTab";
+import { useApiQuery } from "../../utils/hooks";
+import { useUserPreferenceMutation } from "../../utils/mutations";
+import { useQueryClient } from "react-query";
 
 export default function HomePageTabs() {
-  const [expandedView, setExpandedView] = useState(false);
   const tabHeaders = ["Recent", "Inbox", "Links", "Sessions"];
+  const queryClient = useQueryClient();
+  const { updateUserPreference } = useUserPreferenceMutation(queryClient);
+  const { data } = useApiQuery<Record<string, any>>(
+    "userPreferences",
+    "/user/preferences"
+  );
+
   return (
     <div className="px-4">
       <Tabs.Root defaultValue="Recent">
@@ -31,29 +40,43 @@ export default function HomePageTabs() {
             <button
               tabIndex={0}
               className={`${
-                !expandedView ? "bg-white p-1" : ""
+                data.homepageViewType && data.homepageViewType === "LIST"
+                  ? "bg-white p-1"
+                  : ""
               }  rounded-md text-slate-500`}
             >
               <RowsIcon
                 className="h-3.5 w-3.5"
-                onClick={() => setExpandedView(false)}
+                onClick={() =>
+                  updateUserPreference.mutate({
+                    name: "homepageViewType",
+                    value: "LIST",
+                  })
+                }
               />
             </button>
             <button
               tabIndex={0}
               className={`${
-                expandedView ? "bg-white p-1" : ""
+                data.homepageViewType && data.homepageViewType === "CARD"
+                  ? "bg-white p-1"
+                  : ""
               } rounded-md text-slate-500`}
             >
               <ViewHorizontalIcon
                 className="h-3.5 w-3.5"
-                onClick={() => setExpandedView(true)}
+                onClick={() =>
+                  updateUserPreference.mutate({
+                    name: "homepageViewType",
+                    value: "CARD",
+                  })
+                }
               />
             </button>
           </div>
         </div>
 
-        <ExpandedViewContext.Provider value={expandedView}>
+        <ExpandedViewContext.Provider value={data.homepageViewType}>
           <Tabs.Content value="Recent">
             <RecentsTab />
           </Tabs.Content>

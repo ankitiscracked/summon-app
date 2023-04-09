@@ -1,5 +1,8 @@
 import axios from "axios";
-import { useMutation } from "react-query";
+import { getAuth } from "firebase/auth";
+import { userAgent } from "next/server";
+import { useReducer } from "react";
+import { QueryClient, useMutation } from "react-query";
 import { LINK } from "./constants";
 import { useAuth } from "./useAuth";
 
@@ -77,4 +80,22 @@ export const usePinMutation = (queryClient, itemId, itemType) => {
   });
 
   return { pinItem, unpinItem };
+};
+
+export const useUserPreferenceMutation = (queryClient: QueryClient) => {
+  const { user } = useAuth();
+  const updateUserPreference = useMutation({
+    mutationFn: async (preference: { name: string; value: any }) => {
+      axios.post(
+        `${url}/user/preferences`,
+        { [preference.name]: preference.value },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: "userPreferences" });
+    },
+  });
+
+  return { updateUserPreference };
 };

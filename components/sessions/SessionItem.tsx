@@ -15,7 +15,7 @@ export default function SessionItem({
 }: SessionItemData) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
-  const expandedView = useContext(ExpandedViewContext);
+  const homepageViewType = useContext(ExpandedViewContext);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -89,7 +89,7 @@ export default function SessionItem({
       </div>
 
       <div>
-        {expandedView && session.tabGroups && (
+        {homepageViewType !== "CARD" && session.tabGroups && (
           <div>
             <p className="text-xs">Tab Groups</p>
             <div className="mt-1 space-x-2">
@@ -105,7 +105,7 @@ export default function SessionItem({
           </div>
         )}
 
-        {expandedView && session.linkBundles && (
+        {homepageViewType !== "CARD" && session.linkBundles && (
           <div>
             <p className="text-xs">Link Bundles</p>
             <div className="mt-1 space-x-2">
@@ -121,7 +121,7 @@ export default function SessionItem({
           </div>
         )}
 
-        {expandedView && session.miscLinks && (
+        {homepageViewType !== "CARD" && session.miscLinks && (
           <p className="font-mono text-xs italic">
             and {session.miscLinks.length} other links
           </p>

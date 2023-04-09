@@ -14,7 +14,7 @@ export default function LinkItem({
   parentId,
   viewContext,
 }: LinkItemData) {
-  const expandedView = useContext(ExpandedViewContext);
+  const homepageViewType = useContext(ExpandedViewContext);
 
   const topicColor = getTagColors();
   const tagColors = link.tags?.map((tag) => getTagColors());
@@ -32,7 +32,7 @@ export default function LinkItem({
         </Checkbox.Root>
       </div>
       <div className="flex-1">
-        {!expandedView ? (
+        {homepageViewType !== "CARD" ? (
           <a
             className="flex items-center space-x-2"
             href={link.url}
@@ -49,7 +49,7 @@ export default function LinkItem({
           </div>
         )}
 
-        {expandedView && (
+        {homepageViewType === "CARD" && (
           <>
             <a
               href={link.url}
