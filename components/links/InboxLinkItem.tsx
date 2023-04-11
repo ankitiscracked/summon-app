@@ -1,13 +1,15 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { useContext } from "react";
-import { ExpandedViewContext } from "../../utils/contexts";
+import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { UserPreferenceContext } from "../../utils/renderUtils";
 import { InboxItem, Link } from "../../utils/types";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
 
 export default function InboxLinkItem({ inboxItem }: { inboxItem: InboxItem }) {
-  const homepageViewType = useContext(ExpandedViewContext);
+  const userPreferences = useContext(UserPreferenceContext);
+
   const link = inboxItem.item as Link;
   return (
     <div className={`group flex space-x-4 py-3 hover:bg-gray-50`}>
@@ -33,18 +35,19 @@ export default function InboxLinkItem({ inboxItem }: { inboxItem: InboxItem }) {
           </p>
         </div>
 
-        {homepageViewType !== "CARD" && (
-          <a
-            href={link.url}
-            target="_blank"
-            rel="noreferrer"
-            className={`m-0 overflow-hidden text-clip text-xs text-gray-600 ${
-              inboxItem.unread ? "font-bold" : "font-normal"
-            }`}
-          >
-            {link.url}
-          </a>
-        )}
+        {userPreferences &&
+          userPreferences[HOMEPAGE_ITEM_VIEW] === CARD_VIEW && (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className={`m-0 overflow-hidden text-clip text-xs text-gray-600 ${
+                inboxItem.unread ? "font-bold" : "font-normal"
+              }`}
+            >
+              {link.url}
+            </a>
+          )}
       </div>
       <div className="flex items-center">
         <ItemDropdownMenu

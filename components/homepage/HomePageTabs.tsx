@@ -1,23 +1,26 @@
 import { RowsIcon, ViewHorizontalIcon } from "@radix-ui/react-icons";
 import * as Tabs from "@radix-ui/react-tabs";
-import { useState } from "react";
-import { ExpandedViewContext } from "../../utils/contexts";
+import { useContext } from "react";
+import { useQueryClient } from "react-query";
+import {
+  CARD_VIEW,
+  HOMEPAGE_ITEM_VIEW,
+  LIST_VIEW,
+} from "../../utils/constants";
+import {
+  UserPreferenceContext,
+  useUserPreferenceMutation,
+} from "../../utils/renderUtils";
 import InboxTab from "./InboxTab";
 import LinksTab from "./LinksTab";
 import RecentsTab from "./RecentsTab";
 import SessionsTab from "./SessionsTab";
-import { useApiQuery } from "../../utils/hooks";
-import { useUserPreferenceMutation } from "../../utils/mutations";
-import { useQueryClient } from "react-query";
 
 export default function HomePageTabs() {
   const tabHeaders = ["Recent", "Inbox", "Links", "Sessions"];
   const queryClient = useQueryClient();
   const { updateUserPreference } = useUserPreferenceMutation(queryClient);
-  const { data } = useApiQuery<Record<string, any>>(
-    "userPreferences",
-    "/user/preferences"
-  );
+  const userPreferences = useContext(UserPreferenceContext);
 
   return (
     <div className="px-4">
@@ -40,7 +43,8 @@ export default function HomePageTabs() {
             <button
               tabIndex={0}
               className={`${
-                data.homepageViewType && data.homepageViewType === "LIST"
+                userPreferences &&
+                userPreferences[HOMEPAGE_ITEM_VIEW] === LIST_VIEW
                   ? "bg-white p-1"
                   : ""
               }  rounded-md text-slate-500`}
@@ -49,8 +53,8 @@ export default function HomePageTabs() {
                 className="h-3.5 w-3.5"
                 onClick={() =>
                   updateUserPreference.mutate({
-                    name: "homepageViewType",
-                    value: "LIST",
+                    name: HOMEPAGE_ITEM_VIEW,
+                    value: LIST_VIEW,
                   })
                 }
               />
@@ -58,7 +62,8 @@ export default function HomePageTabs() {
             <button
               tabIndex={0}
               className={`${
-                data.homepageViewType && data.homepageViewType === "CARD"
+                userPreferences &&
+                userPreferences[HOMEPAGE_ITEM_VIEW] === CARD_VIEW
                   ? "bg-white p-1"
                   : ""
               } rounded-md text-slate-500`}
@@ -67,8 +72,8 @@ export default function HomePageTabs() {
                 className="h-3.5 w-3.5"
                 onClick={() =>
                   updateUserPreference.mutate({
-                    name: "homepageViewType",
-                    value: "CARD",
+                    name: HOMEPAGE_ITEM_VIEW,
+                    value: CARD_VIEW,
                   })
                 }
               />
@@ -76,20 +81,18 @@ export default function HomePageTabs() {
           </div>
         </div>
 
-        <ExpandedViewContext.Provider value={data.homepageViewType}>
-          <Tabs.Content value="Recent">
-            <RecentsTab />
-          </Tabs.Content>
-          <Tabs.Content value="Inbox">
-            <InboxTab />
-          </Tabs.Content>
-          <Tabs.Content value="Links">
-            <LinksTab />
-          </Tabs.Content>
-          <Tabs.Content value="Sessions">
-            <SessionsTab />
-          </Tabs.Content>
-        </ExpandedViewContext.Provider>
+        <Tabs.Content value="Recent">
+          <RecentsTab />
+        </Tabs.Content>
+        <Tabs.Content value="Inbox">
+          <InboxTab />
+        </Tabs.Content>
+        <Tabs.Content value="Links">
+          <LinksTab />
+        </Tabs.Content>
+        <Tabs.Content value="Sessions">
+          <SessionsTab />
+        </Tabs.Content>
       </Tabs.Root>
     </div>
   );

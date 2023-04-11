@@ -5,20 +5,27 @@ import {
 import Link from "next/link";
 import { useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { SidebarContext } from "../utils/contexts";
+import { useQueryClient } from "react-query";
+import { SIDEBAR_VISIBLE } from "../utils/constants";
+import {
+  UserPreferenceContext,
+  useUserPreferenceMutation,
+} from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
 import Fallback from "./common/Fallback";
 import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
 
-export default function Sidebar({ setSidebarVisible }) {
+export default function Sidebar() {
   const auth = useAuth();
-  const sidebarVisible = useContext(SidebarContext);
-
+  const userPreferences = useContext(UserPreferenceContext);
+  const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
   return (
     <div
-      className={`w-1/5 bg-[#F8F8FA] p-4 ${
-        sidebarVisible ? "visible" : "hidden"
+      className={`w-1/5 bg-[#F8F8FA] p-4 font-sans text-sm ${
+        userPreferences && userPreferences[SIDEBAR_VISIBLE]
+          ? "visible"
+          : "hidden"
       }`}
     >
       <div className="flex items-center justify-between">
@@ -27,7 +34,9 @@ export default function Sidebar({ setSidebarVisible }) {
         </p>
         <button
           className="rounded-md p-2 hover:bg-slate-200"
-          onClick={() => setSidebarVisible(false)}
+          onClick={() =>
+            updateUserPreference.mutate({ name: SIDEBAR_VISIBLE, value: false })
+          }
         >
           <DoubleArrowLeftIcon />
         </button>

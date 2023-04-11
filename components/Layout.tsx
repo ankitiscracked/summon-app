@@ -1,27 +1,29 @@
 import { useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { SidebarContext } from "../utils/contexts";
+import { useApiQuery, UserPreferenceContext } from "../utils/renderUtils";
 import CommandPallete from "./command/CommandPallette";
 import Fallback from "./common/Fallback";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 
 export default function Layout({ children }) {
-  const [sidebarVisible, setSidebarVisible] = useState(false);
   const [openCommandPallette, setOpenCommandPallette] = useState(false);
+
+  const { data } = useApiQuery<Record<string, any>>(
+    "userPreferences",
+    "/user/preferences"
+  );
+
   return (
-    <SidebarContext.Provider value={sidebarVisible}>
+    <UserPreferenceContext.Provider value={data}>
       <div className="flex justify-start">
         <ErrorBoundary FallbackComponent={Fallback}>
-          <Sidebar setSidebarVisible={setSidebarVisible} />
+          <Sidebar />
         </ErrorBoundary>
 
         <div className="flex w-full flex-col justify-start">
           <ErrorBoundary FallbackComponent={Fallback}>
-            <Header
-              setSidebarVisible={setSidebarVisible}
-              setOpenCommandPallette={setOpenCommandPallette}
-            />
+            <Header setOpenCommandPallette={setOpenCommandPallette} />
           </ErrorBoundary>
 
           <ErrorBoundary FallbackComponent={Fallback}>
@@ -34,6 +36,6 @@ export default function Layout({ children }) {
           {children}
         </div>
       </div>
-    </SidebarContext.Provider>
+    </UserPreferenceContext.Provider>
   );
 }

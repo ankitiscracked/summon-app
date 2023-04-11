@@ -1,12 +1,11 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { useContext } from "react";
-import { getTagColors } from "../../utils/constants";
-import { ExpandedViewContext } from "../../utils/contexts";
+import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { UserPreferenceContext } from "../../utils/renderUtils";
 import { LinkItemData } from "../../utils/types";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
-import _ from "lodash";
 
 export default function LinkItem({
   link,
@@ -14,10 +13,7 @@ export default function LinkItem({
   parentId,
   viewContext,
 }: LinkItemData) {
-  const homepageViewType = useContext(ExpandedViewContext);
-
-  const topicColor = getTagColors();
-  const tagColors = link.tags?.map((tag) => getTagColors());
+  const userPreferences = useContext(UserPreferenceContext);
 
   return (
     <div className={`group flex space-x-4 py-${padding} hover:bg-gray-50`}>
@@ -32,7 +28,8 @@ export default function LinkItem({
         </Checkbox.Root>
       </div>
       <div className="flex-1">
-        {homepageViewType !== "CARD" ? (
+        {userPreferences &&
+        userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW ? (
           <a
             className="flex items-center space-x-2"
             href={link.url}
@@ -49,59 +46,60 @@ export default function LinkItem({
           </div>
         )}
 
-        {homepageViewType === "CARD" && (
-          <>
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              className="m-0 overflow-hidden text-clip text-xs text-gray-600"
-            >
-              {link.url}
-            </a>
-            <div
-              className={`flex ${
-                viewContext === "LINK"
-                  ? "flex-row items-center space-x-2"
-                  : "flex-col space-y-2"
-              } pt-2`}
-            >
-              {link.topic && (
-                <p className="text-xs">
-                  In:{" "}
-                  <span
-                    className="ml-2 rounded-sm px-1 text-xs"
-                    style={{
-                      backgroundColor: topicColor.bg,
-                      color: topicColor.fg,
-                    }}
-                  >
-                    {link.topic}
-                  </span>
-                </p>
-              )}
-              {link.tags && (
-                <div className="flex space-x-2 text-xs">
-                  <p>Under:</p>
-                  <div className="flex space-x-1">
-                    {link.tags.map((tag, i) => (
-                      <span
-                        className="rounded-sm px-1 text-xs"
-                        style={{
-                          backgroundColor: tagColors[i].bg,
-                          color: tagColors[i].fg,
-                        }}
-                        key={i}
-                      >
-                        {tag}
-                      </span>
-                    ))}
+        {userPreferences &&
+          userPreferences[HOMEPAGE_ITEM_VIEW] === CARD_VIEW && (
+            <>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noreferrer"
+                className="m-0 overflow-hidden text-clip text-xs text-gray-600"
+              >
+                {link.url}
+              </a>
+              <div
+                className={`flex ${
+                  viewContext === "LINK"
+                    ? "flex-row items-center space-x-2"
+                    : "flex-col space-y-2"
+                } pt-2`}
+              >
+                {link.topic && (
+                  <p className="text-xs">
+                    In:{" "}
+                    <span
+                      className="ml-2 rounded-sm px-1 text-xs"
+                      style={{
+                        backgroundColor: link.topic.bgColor,
+                        color: link.topic.fgColor,
+                      }}
+                    >
+                      {link.topic.name}
+                    </span>
+                  </p>
+                )}
+                {link.tags && (
+                  <div className="flex space-x-2 text-xs">
+                    <p>Under:</p>
+                    <div className="flex space-x-1">
+                      {link.tags.map((tag, i) => (
+                        <span
+                          className="rounded-sm px-1 text-xs"
+                          style={{
+                            backgroundColor: tag.bgColor,
+                            color: tag.fgColor,
+                          }}
+                          key={i}
+                        >
+                          {tag.name}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
-          </>
-        )}
+                )}
+              </div>
+            </>
+          )}
       </div>
       <div className="flex items-center">
         <ItemDropdownMenu

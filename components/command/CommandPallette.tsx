@@ -2,7 +2,7 @@ import { Combobox, Dialog } from "@headlessui/react";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { LINK, TAG, TOPIC } from "../../utils/constants";
-import { useApiQuery, useDebounce } from "../../utils/hooks";
+import { useApiQuery, useDebounce } from "../../utils/renderUtils";
 import {
   CommandResultItem,
   FuzzyMultiSearchResult,

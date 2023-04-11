@@ -8,7 +8,15 @@ export const INBOX_CONTEXT = "Inbox";
 export const LINKS_CONTEXT = "Links";
 export const SESSIONS_CONTEXT = "Sessions";
 
-export const tagColors = [
+export const SUMMON_API_BASE = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
+
+export const HOMEPAGE_ITEM_VIEW = "homepageItemView";
+export const SIDEBAR_VISIBLE = "sidebarVisible";
+export const LIST_VIEW = "LIST";
+export const CARD_VIEW = "CARD";
+export const GRID_VIEW = "GRID";
+
+const tagColors = [
   { bg: "#ffe6e2", fg: "#ca3214" },
 
   { bg: "#ffe5e5", fg: "#cd2b31" },

@@ -1,4 +1,4 @@
-import { useAppliedFilters } from "../../utils/hooks";
+import { useAppliedFilters } from "../../utils/renderUtils";
 import { Filter, FilterMetadata } from "../../utils/types";
 import RelatedFilters from "./RelatedFilters";
 import SearchFilter from "./SearchFilter";

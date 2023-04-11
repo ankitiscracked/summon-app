@@ -1,6 +1,6 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
-import { useFilter } from "../../utils/hooks";
+import { useFilter } from "../../utils/renderUtils";
 import { Filter } from "../../utils/types";
 
 function FilterItem({ filter }: { filter: Filter }) {

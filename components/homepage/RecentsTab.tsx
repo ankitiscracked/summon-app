@@ -1,5 +1,5 @@
 import { ErrorBoundary } from "react-error-boundary";
-import { useApiQuery } from "../../utils/hooks";
+import { useApiQuery } from "../../utils/renderUtils";
 import {
   Link,
   RecentItems,

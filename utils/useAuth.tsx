@@ -1,4 +1,3 @@
-import { initializeApp } from "firebase/app";
 import {
   GoogleAuthProvider,
   onAuthStateChanged,
@@ -44,7 +43,10 @@ function useProvideAuth() {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (!user) setLoggedOut(true);
-      setUser(user);
+      else {
+        setUser(user);
+        setLoggedOut(false);
+      }
     });
 
     return () => unsubscribe();

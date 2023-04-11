@@ -1,4 +1,17 @@
 import { User } from "firebase/auth";
+import z from "zod";
+
+export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC";
+export type FilterType = "Tag" | "Topic" | "Publisher" | "Author";
+type TimeGroup = "today" | "yesterday" | "earlierThisWeek" | "earlierThisMonth";
+type ViewContext = "GENERAL" | "LINK" | "SESSION" | "INBOX";
+type RenderDirection = "top" | "right" | "bottom" | "left";
+
+type ColoredTag = {
+  name: string;
+  bgColor: string;
+  fgColor: string;
+};
 
 export interface AuthState {
   user: User;
@@ -14,9 +27,6 @@ export interface ApiQueryState<Type> {
   refetch: any;
   remove: () => void;
 }
-
-export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC";
-export type FilterType = "Tag" | "Topic" | "Publisher" | "Author";
 
 export interface LinkMetadata {
   author?: string;
@@ -34,8 +44,8 @@ export interface Link {
   id: string;
   title: string;
   url: string;
-  topic?: string;
-  tags?: string[];
+  topic?: ColoredTag;
+  tags?: ColoredTag[];
   note?: string;
   openCount: number;
   sharedCount?: number;
@@ -54,6 +64,8 @@ export interface Topic {
   itemType: ItemType;
   itemsCount: number;
   userId: string;
+  bgColor: string;
+  fgColor: string;
 }
 
 export interface TopicItem extends Topic {
@@ -68,6 +80,8 @@ export interface Tag {
   itemType: ItemType;
   itemsCount: number;
   userId: string;
+  bgColor: string;
+  fgColor: string;
 }
 
 export interface TagItem extends Tag {
@@ -91,7 +105,7 @@ export interface LinkBundle {
 export interface Session {
   id: string;
   title: string;
-  tags?: string[];
+  tags?: ColoredTag[];
   note?: string;
   miscLinks?: Pick<Link, "title" | "url">[];
   tabGroups: TabGroup[];
@@ -158,8 +172,6 @@ export interface PinItem {
   userId: string;
 }
 
-type TimeGroup = "today" | "yesterday" | "earlierThisWeek" | "earlierThisMonth";
-
 export interface Sessions {
   pinned: PinItem[];
   timeGroupedSessions: Record<TimeGroup, Session[]>;
@@ -169,9 +181,6 @@ export interface Links {
   pinned: PinItem[];
   timeGroupedLinks: Record<TimeGroup, Link[]>;
 }
-
-type ViewContext = "GENERAL" | "LINK" | "SESSION" | "INBOX";
-type RenderDirection = "top" | "right" | "bottom" | "left";
 
 export type LinkItemData = {
   link: Link;
@@ -228,3 +237,30 @@ export type RecentItemsData =
   | RecentTopicsData;
 
 export type ItemsArray = Array<Link | Session | TagItem | TopicItem>;
+
+const TopicSchema = z.object({
+  label: z.string(),
+  value: z.string(),
+});
+
+export const LinkFormSchema = z.object({
+  title: z
+    .string()
+    .min(3, { message: "Link title must be atleast 3 characters." }),
+  url: z
+    .string()
+    .min(14, { message: "A valid URL must contain more than 14 characters." }),
+  topic: TopicSchema.optional(),
+  tags: z
+    .array(TopicSchema)
+    .max(5, { message: "Maximum of 5 tags are allowed." })
+    .optional(),
+});
+export type LinkFormData = z.infer<typeof LinkFormSchema>;
+
+export interface LinkPayload {
+  title: string;
+  url: string;
+  topic?: string;
+  tags?: string[];
+}

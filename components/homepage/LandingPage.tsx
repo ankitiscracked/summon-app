@@ -4,6 +4,8 @@ import PublicHeader from "../common/PublicHeader";
 import summonHeroBanner from "../../public/Summon_Homepage.jpeg";
 import { featureCopy, purpose } from "../../data/homepage";
 import PublicFooter from "../common/PublicFooter";
+import { useRouter } from "next/router";
+import Home from "../../pages";
 
 function WhySummon() {
   return (
@@ -55,6 +57,7 @@ export default function LandingPage() {
     auth.logIn();
   }
 
+  if (auth.user) return <Home />;
   return (
     <>
       <PublicHeader />

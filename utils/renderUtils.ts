@@ -1,0 +1,254 @@
+import axios, { AxiosResponse } from "axios";
+import { useRouter } from "next/router";
+import { createContext, useEffect, useState } from "react";
+import { QueryClient, QueryKey, useMutation, useQuery } from "react-query";
+import { LINK, SUMMON_API_BASE } from "./constants";
+import { ApiQueryState, Filter, LinkPayload } from "./types";
+import { useAuth } from "./useAuth";
+
+type OptionsAndPayload = {
+  options?: any;
+  payload?: any;
+};
+
+export const UserPreferenceContext = createContext<Record<string, any>>(null);
+
+export const useDebounce = (value: string, delay: number) => {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+};
+
+export const useKeyPress = (targetKey: string) => {
+  const [keyPressed, setKeyPressed] = useState(false);
+
+  function downHandler({ key }) {
+    if (key === targetKey) {
+      setKeyPressed(true);
+    }
+  }
+
+  const upHandler = ({ key }) => {
+    if (key === targetKey) {
+      setKeyPressed(false);
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("keydown", downHandler);
+    window.addEventListener("keyup", upHandler);
+    return () => {
+      window.removeEventListener("keydown", downHandler);
+      window.removeEventListener("keyup", upHandler);
+    };
+  }, []);
+
+  return keyPressed;
+};
+
+export const useFilter = (filter) => {
+  const { push, query } = useRouter();
+  const filters = Array.isArray(query.filter)
+    ? query.filter.map((f) => JSON.parse(f))
+    : Array.of(JSON.parse(query.filter));
+
+  function applyFilters(filters) {
+    const queryParams = filters.map(
+      (f) => `filter=${encodeURIComponent(JSON.stringify(f))}`
+    );
+    const newSearchUrl = `/search?${queryParams.join("&")}`;
+    push(newSearchUrl);
+  }
+
+  function handleAddFilter() {
+    const newFilters = [...filters, filter];
+    applyFilters(newFilters);
+  }
+
+  function handleRemoveFilter(e) {
+    const newFilters = filters.filter(
+      (f) => f.value.title !== filter.value.title
+    );
+    applyFilters(newFilters);
+  }
+
+  return [handleAddFilter, handleRemoveFilter];
+};
+
+export const useApiQuery = <Type>(
+  cacheKey: QueryKey,
+  urlPath: string,
+  misc?: OptionsAndPayload
+) => {
+  const { user } = useAuth();
+  const { isLoading, error, data, refetch, remove } = useQuery(
+    cacheKey,
+    async () => {
+      let response: AxiosResponse<Type>;
+      if (misc && misc.payload) {
+        response = await axios.post(
+          `${SUMMON_API_BASE}${urlPath}`,
+          misc.payload,
+          {
+            headers: { idToken: await user.getIdToken(true) },
+          }
+        );
+      } else {
+        response = await axios.get(`${SUMMON_API_BASE}${urlPath}`, {
+          headers: { idToken: await user.getIdToken(true) },
+        });
+      }
+      return response.data;
+    },
+    misc && misc.options
+      ? misc.options
+      : {
+          enabled: !!user,
+          refetchOnMount: false,
+          retryOnMount: false,
+          retryDelay: 5000,
+        }
+  );
+
+  return { isLoading, error, data, refetch, remove } as ApiQueryState<Type>;
+};
+
+export const useAppliedFilters = () => {
+  const router = useRouter();
+
+  let filters: Filter[];
+  if (Array.isArray(router.query.filter)) {
+    filters = router.query.filter.map((f) => JSON.parse(f));
+  } else {
+    filters =
+      router.query.filter !== undefined
+        ? Array.of(JSON.parse(router.query.filter))
+        : [];
+  }
+
+  return filters;
+};
+
+export const useInboxMutation = (queryClient, itemId, itemType) => {
+  const { user } = useAuth();
+  const addToInbox = useMutation({
+    mutationFn: async () => {
+      axios.post(
+        `${SUMMON_API_BASE}/inbox`,
+        {
+          itemId: itemId,
+          itemType: itemType,
+          unread: true,
+        },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
+    },
+    onSuccess: () => {
+      alert(`${itemType === LINK ? "Link" : "Session"} added to the inbox`);
+      queryClient.invalidateQueries({ queryKey: "inbox" });
+    },
+  });
+
+  const removeFromInbox = useMutation({
+    mutationFn: async () => {
+      axios.delete(`${SUMMON_API_BASE}/inbox/${itemId}`, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+    onSuccess: () => {
+      alert(`${itemType === LINK ? "Link" : "Session"} removed from the inbox`);
+      queryClient.invalidateQueries({ queryKey: "inbox" });
+    },
+  });
+
+  return { addToInbox, removeFromInbox };
+};
+
+export const usePinMutation = (queryClient, itemId, itemType) => {
+  const { user } = useAuth();
+
+  const pinItem = useMutation({
+    mutationFn: async () => {
+      axios.post(
+        `${SUMMON_API_BASE}/pins`,
+        {
+          itemId: itemId,
+          itemType: itemType,
+        },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
+    },
+    onSuccess: () => {
+      alert(`${itemType === LINK ? "Link" : "Session"} has been pinned`);
+      queryClient.invalidateQueries({
+        queryKey: [`${itemType === LINK ? "links" : "sessions"}`, "homepage"],
+      });
+    },
+  });
+
+  const unpinItem = useMutation({
+    mutationFn: async () => {
+      axios.delete(
+        `${SUMMON_API_BASE}/pins?itemId=${itemId}&itemType=${itemType}`,
+        {
+          headers: { idToken: await user.getIdToken(true) },
+        }
+      );
+    },
+    onSuccess: () => {
+      alert(`${itemType === LINK ? "Link" : "Session"} has been unpinned`);
+      queryClient.invalidateQueries({
+        queryKey: [`${itemType === LINK ? "links" : "sessions"}`, "homepage"],
+      });
+    },
+  });
+
+  return { pinItem, unpinItem };
+};
+
+export const useUserPreferenceMutation = (queryClient: QueryClient) => {
+  const { user } = useAuth();
+  const updateUserPreference = useMutation({
+    mutationFn: async (preference: { name: string; value: any }) => {
+      await axios.post(
+        `${SUMMON_API_BASE}/user/preferences`,
+        { name: preference.name, value: preference.value },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: "userPreferences" });
+    },
+    onError: (error) => {
+      console.log("error while updating user preference: ", error);
+    },
+  });
+
+  return { updateUserPreference };
+};
+
+export const useLinkMutation = (queryClient: QueryClient) => {
+  const { user } = useAuth();
+  const saveLink = useMutation({
+    mutationFn: async (link: LinkPayload) => {
+      axios.post(`${SUMMON_API_BASE}/links`, link, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: "recentItems" });
+    },
+  });
+
+  return { saveLink };
+};

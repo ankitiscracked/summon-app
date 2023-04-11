@@ -2,7 +2,8 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
 import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { ExpandedViewContext } from "../../utils/contexts";
+import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { UserPreferenceContext } from "../../utils/renderUtils";
 import { SessionItemData } from "../../utils/types";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import SessionResumeProgress from "./SessionResumeProgress";
@@ -15,7 +16,7 @@ export default function SessionItem({
 }: SessionItemData) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
-  const homepageViewType = useContext(ExpandedViewContext);
+  const userPreferences = useContext(UserPreferenceContext);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -89,43 +90,49 @@ export default function SessionItem({
       </div>
 
       <div>
-        {homepageViewType !== "CARD" && session.tabGroups && (
-          <div>
-            <p className="text-xs">Tab Groups</p>
-            <div className="mt-1 space-x-2">
-              {session.tabGroups.map((tabGroup) => (
-                <span
-                  className="rounded-sm border bg-slate-100 p-0.5 text-xs"
-                  key={tabGroup.id}
-                >
-                  {tabGroup.title}
-                </span>
-              ))}
+        {userPreferences &&
+          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW &&
+          session.tabGroups && (
+            <div>
+              <p className="text-xs">Tab Groups</p>
+              <div className="mt-1 space-x-2">
+                {session.tabGroups.map((tabGroup) => (
+                  <span
+                    className="rounded-sm border bg-slate-100 p-0.5 text-xs"
+                    key={tabGroup.id}
+                  >
+                    {tabGroup.title}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {homepageViewType !== "CARD" && session.linkBundles && (
-          <div>
-            <p className="text-xs">Link Bundles</p>
-            <div className="mt-1 space-x-2">
-              {session.linkBundles.map((linkBundle) => (
-                <span
-                  className="rounded-sm border bg-slate-100 p-0.5 text-xs"
-                  key={linkBundle.hostname}
-                >
-                  {linkBundle.hostname}
-                </span>
-              ))}
+        {userPreferences &&
+          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW &&
+          session.linkBundles && (
+            <div>
+              <p className="text-xs">Link Bundles</p>
+              <div className="mt-1 space-x-2">
+                {session.linkBundles.map((linkBundle) => (
+                  <span
+                    className="rounded-sm border bg-slate-100 p-0.5 text-xs"
+                    key={linkBundle.hostname}
+                  >
+                    {linkBundle.hostname}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {homepageViewType !== "CARD" && session.miscLinks && (
-          <p className="font-mono text-xs italic">
-            and {session.miscLinks.length} other links
-          </p>
-        )}
+        {userPreferences &&
+          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW &&
+          session.miscLinks && (
+            <p className="font-mono text-xs italic">
+              and {session.miscLinks.length} other links
+            </p>
+          )}
       </div>
 
       {isSessionResuming &&

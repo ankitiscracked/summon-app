@@ -1,6 +1,6 @@
 import { HashtagIcon } from "@heroicons/react/24/solid";
 import { Cross1Icon } from "@radix-ui/react-icons";
-import { useFilter } from "../../utils/hooks";
+import { useFilter } from "../../utils/renderUtils";
 import { Filter } from "../../utils/types";
 
 export default function SearchFilter({

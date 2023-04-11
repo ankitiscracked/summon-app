@@ -1,5 +1,5 @@
 import { ErrorBoundary } from "react-error-boundary";
-import { useApiQuery } from "../../utils/hooks";
+import { useApiQuery } from "../../utils/renderUtils";
 import { Sessions } from "../../utils/types";
 import Fallback from "../common/Fallback";
 import ErrorMessage from "../messages/ErrorMessage";

@@ -1,7 +1,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { useQueryClient } from "react-query";
-import { useInboxMutation, usePinMutation } from "../../utils/mutations";
+import { useInboxMutation, usePinMutation } from "../../utils/renderUtils";
 import { ActionItem, ItemDropdown } from "../../utils/types";
 
 export default function ItemDropdownMenu({

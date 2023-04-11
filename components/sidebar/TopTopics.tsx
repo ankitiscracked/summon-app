@@ -6,7 +6,7 @@ import {
 } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { getTagColors } from "../../utils/constants";
-import { useApiQuery } from "../../utils/hooks";
+import { useApiQuery } from "../../utils/renderUtils";
 import { Topic } from "../../utils/types";
 
 export default function TopTopics() {
@@ -31,8 +31,6 @@ export default function TopTopics() {
             <Accordion.Content>
               <div className="ml-6 mt-2 flex flex-col space-y-2">
                 {data.map((topic) => {
-                  const { bg: bgColor, fg: fgColor } = getTagColors();
-
                   return (
                     <div
                       className="rounded-sm px-2 hover:bg-slate-200"
@@ -46,7 +44,10 @@ export default function TopTopics() {
                           })
                         )}`}
                         className="rounded-md bg-blue-200 px-2 py-0.5 text-xs font-semibold"
-                        style={{ backgroundColor: bgColor, color: fgColor }}
+                        style={{
+                          backgroundColor: topic.bgColor,
+                          color: topic.fgColor,
+                        }}
                       >
                         {topic.title}
                       </Link>

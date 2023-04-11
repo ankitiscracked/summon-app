@@ -1,6 +1,6 @@
 import { ErrorBoundary } from "react-error-boundary";
 import { LINK } from "../../utils/constants";
-import { useApiQuery } from "../../utils/hooks";
+import { useApiQuery } from "../../utils/renderUtils";
 import { InboxItem } from "../../utils/types";
 import Fallback from "../common/Fallback";
 import InboxLinkItem from "../links/InboxLinkItem";

@@ -2,7 +2,7 @@ import { useRouter } from "next/router";
 import Layout from "../components/Layout";
 import Filters from "../components/search/Filters";
 import Results from "../components/search/Results";
-import { useApiQuery, useAppliedFilters } from "../utils/hooks";
+import { useApiQuery, useAppliedFilters } from "../utils/renderUtils";
 import { SearchResult } from "../utils/types";
 
 export default function Search() {

@@ -3,7 +3,7 @@ import * as Accordion from "@radix-ui/react-accordion";
 import { ArrowRightIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { getTagColors } from "../../utils/constants";
-import { useApiQuery } from "../../utils/hooks";
+import { useApiQuery } from "../../utils/renderUtils";
 import { Tag } from "../../utils/types";
 
 export default function TopTags() {
@@ -28,8 +28,6 @@ export default function TopTags() {
             <div className="space-y ml-6 mt-2 flex flex-col">
               {data &&
                 data.map((tag) => {
-                  const { bg: bgColor, fg: fgColor } = getTagColors();
-
                   return (
                     <div
                       key={tag.id}
@@ -43,7 +41,10 @@ export default function TopTags() {
                           })
                         )}`}
                         className={`rounded-md px-2 py-0.5 text-xs font-semibold`}
-                        style={{ backgroundColor: bgColor, color: fgColor }}
+                        style={{
+                          backgroundColor: tag.bgColor,
+                          color: tag.fgColor,
+                        }}
                       >
                         {tag.title}
                       </Link>
