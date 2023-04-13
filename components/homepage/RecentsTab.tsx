@@ -8,6 +8,7 @@ import {
   TopicItem,
 } from "../../utils/types";
 import Fallback from "../common/Fallback";
+import ItemsActionBar from "../common/ItemsActionBar";
 import LinkItem from "../links/LinkItem";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
@@ -80,6 +81,8 @@ export default function RecentsTab() {
                 render={(tags) => <RecentTags tags={tags as TagItem[]} />}
               />
             </ErrorBoundary>
+
+            <ItemsActionBar />
           </div>
         </div>
       )}

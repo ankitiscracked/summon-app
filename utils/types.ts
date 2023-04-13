@@ -38,6 +38,7 @@ export interface LinkMetadata {
   video?: string;
   audio?: string;
   lang?: string;
+  title?: string;
 }
 
 export interface Link {

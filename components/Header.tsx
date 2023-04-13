@@ -1,3 +1,4 @@
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   DoubleArrowRightIcon,
   MagnifyingGlassIcon,
@@ -13,9 +14,10 @@ import {
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../utils/renderUtils";
-import AddLinkDialog from "./common/AddLinkDialog";
 import Fallback from "./common/Fallback";
+import LinkDialog from "./common/LinkDialog";
 import SettingsMenu from "./common/SettingsMenu";
+import LinkDialogTrigger from "./links/LinkDialogTrigger";
 
 export default function Header({ setOpenCommandPallette }) {
   const userPreferences = useContext(UserPreferenceContext);
@@ -61,7 +63,15 @@ export default function Header({ setOpenCommandPallette }) {
             </span>
           </div>
         </button>
-        <AddLinkDialog />
+        <LinkDialog
+          trigger={
+            <LinkDialogTrigger>
+              <button className="ml-4 rounded-2xl bg-slate-600 px-4 py-1 text-sm text-white focus:outline-none">
+                Add Link
+              </button>
+            </LinkDialogTrigger>
+          }
+        />
       </div>
       <div className="pr-8">
         <ErrorBoundary FallbackComponent={Fallback}>

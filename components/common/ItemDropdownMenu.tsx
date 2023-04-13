@@ -3,6 +3,8 @@ import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { useQueryClient } from "react-query";
 import { useInboxMutation, usePinMutation } from "../../utils/renderUtils";
 import { ActionItem, ItemDropdown } from "../../utils/types";
+import LinkDialogTrigger from "../links/LinkDialogTrigger";
+import LinkDialog from "./LinkDialog";
 
 export default function ItemDropdownMenu({
   renderDirection = "left",
@@ -85,6 +87,15 @@ export default function ItemDropdownMenu({
             <InboxActionItem />
             <ActionItem title="Add a reminder" action={addReminder} />
             <PinActionItem />
+            <DropdownMenu.Item>
+              <LinkDialog
+                trigger={
+                  <LinkDialogTrigger>
+                    <button>Edit link</button>
+                  </LinkDialogTrigger>
+                }
+              ></LinkDialog>
+            </DropdownMenu.Item>
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
       </DropdownMenu.Root>
