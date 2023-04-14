@@ -1,4 +1,5 @@
 import { User } from "firebase/auth";
+import { Dispatch, SetStateAction } from "react";
 import z from "zod";
 
 export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC";
@@ -188,6 +189,8 @@ export type LinkItemData = {
   padding: number;
   parentId?: string;
   viewContext?: ViewContext;
+  setSelectedItems?: SelectItemsAction;
+  isSelected?: IsItemSelected;
 };
 
 export type SessionItemData = {
@@ -195,6 +198,8 @@ export type SessionItemData = {
   padding: number;
   parentId?: string;
   viewContext?: ViewContext;
+  setSelectedItems?: SelectItemsAction;
+  isSelected?: IsItemSelected;
 };
 
 export type ItemDropdown = {
@@ -265,3 +270,7 @@ export interface LinkPayload {
   topic?: string;
   tags?: string[];
 }
+
+export type IsItemSelected = (item: Link | Session) => boolean;
+export type SelectItemsAction = Dispatch<SetStateAction<Array<Link | Session>>>;
+export type LinkOrSessionArray = Array<Link | Session>;

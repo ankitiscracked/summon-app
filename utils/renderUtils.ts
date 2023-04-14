@@ -3,7 +3,14 @@ import { useRouter } from "next/router";
 import { createContext, useEffect, useState } from "react";
 import { QueryClient, QueryKey, useMutation, useQuery } from "react-query";
 import { LINK, SUMMON_API_BASE } from "./constants";
-import { ApiQueryState, Filter, LinkPayload } from "./types";
+import {
+  ApiQueryState,
+  Filter,
+  InboxItem,
+  Link,
+  LinkPayload,
+  Session,
+} from "./types";
 import { useAuth } from "./useAuth";
 
 type OptionsAndPayload = {
@@ -161,7 +168,7 @@ export const useInboxMutation = (queryClient, itemId, itemType) => {
 
   const removeFromInbox = useMutation({
     mutationFn: async () => {
-      axios.delete(`${SUMMON_API_BASE}/inbox/${itemId}`, {
+      axios.delete(`${SUMMON_API_BASE}/inbox?itemId=${itemId}`, {
         headers: { idToken: await user.getIdToken(true) },
       });
     },
@@ -172,6 +179,44 @@ export const useInboxMutation = (queryClient, itemId, itemType) => {
   });
 
   return { addToInbox, removeFromInbox };
+};
+
+export const useBulkAddToInboxMutation = () => {
+  const { user } = useAuth();
+
+  const bulkAddToInbox = useMutation({
+    mutationFn: async (items: Array<Link | Session>) => {
+      const inboxItems = items.map((item) => ({
+        itemId: item.id,
+        itemType: item.itemType,
+        unread: true,
+      }));
+      axios.post(
+        `${SUMMON_API_BASE}/inbox/bulk`,
+        {
+          items: inboxItems,
+        },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
+    },
+    onSuccess: () => {
+      alert("Items have been added to Inbox");
+    },
+  });
+
+  const bulkRemoveFromInbox = useMutation({
+    mutationFn: async (items: InboxItem[]) => {
+      axios.delete(`${SUMMON_API_BASE}/inbox/bulk`, {
+        data: { itemIds: items.map((item) => item.id) },
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+    onSuccess: () => {
+      alert("Items have been removed from Inbox");
+    },
+  });
+
+  return { bulkAddToInbox, bulkRemoveFromInbox };
 };
 
 export const usePinMutation = (queryClient, itemId, itemType) => {

@@ -1,11 +1,19 @@
 import { HashtagIcon } from "@heroicons/react/24/solid";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
-import { TagItem } from "../../utils/types";
+import { IsItemSelected, SelectItemsAction, TagItem } from "../../utils/types";
 import LinkItem from "../links/LinkItem";
 import SessionItem from "../sessions/SessionItem";
 
-export default function RecentTags({ tags }: { tags: TagItem[] }) {
+export default function RecentTags({
+  tags,
+  setSelectedItems,
+  isSelected,
+}: {
+  tags: TagItem[];
+  setSelectedItems?: SelectItemsAction;
+  isSelected: IsItemSelected;
+}) {
   return (
     <Accordion.Root
       className="mt-6"
@@ -29,7 +37,13 @@ export default function RecentTags({ tags }: { tags: TagItem[] }) {
                   <p className="text-md font-semibold">Links</p>
                   <div className="mt-2 flex flex-col divide-y rounded-md bg-white p-2">
                     {tag.links.map((link) => (
-                      <LinkItem link={link} padding={2} key={link.id} />
+                      <LinkItem
+                        link={link}
+                        padding={2}
+                        key={link.id}
+                        setSelectedItems={setSelectedItems}
+                        isSelected={isSelected}
+                      />
                     ))}
                   </div>
                 </div>
@@ -43,6 +57,8 @@ export default function RecentTags({ tags }: { tags: TagItem[] }) {
                         session={session}
                         padding={2}
                         key={session.id}
+                        setSelectedItems={setSelectedItems}
+                        isSelected={isSelected}
                       />
                     ))}
                   </div>

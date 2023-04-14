@@ -1,12 +1,16 @@
-import { Link } from "../../utils/types";
+import { IsItemSelected, Link, SelectItemsAction } from "../../utils/types";
 import LinkItem from "./LinkItem";
 
 export default function TimeGroupedLinks({
   links,
   heading,
+  setSelectedItems,
+  isSelected,
 }: {
   links: Link[];
   heading: string;
+  setSelectedItems?: SelectItemsAction;
+  isSelected: IsItemSelected;
 }) {
   return (
     <>
@@ -20,6 +24,8 @@ export default function TimeGroupedLinks({
                 padding={3}
                 key={link.id}
                 viewContext="LINK"
+                setSelectedItems={setSelectedItems}
+                isSelected={isSelected}
               />
             ))}
           </div>

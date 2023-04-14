@@ -2,19 +2,20 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Cross2Icon } from "@radix-ui/react-icons";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
+import { ReactElement, useEffect, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useQueryClient } from "react-query";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllTags, getAllTopics, getLinkPayload } from "../../utils/apiUtils";
+import { checkHttpUrl } from "../../utils/appUtils";
+import { SUMMON_API_BASE } from "../../utils/constants";
 import { useLinkMutation } from "../../utils/renderUtils";
 import { LinkFormData, LinkFormSchema, LinkMetadata } from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
 import LoadingSpinner from "../messages/LoadingSpinner";
-import { ReactElement, useEffect, useState } from "react";
-import { checkHttpUrl } from "../../utils/appUtils";
-import axios from "axios";
-import { SUMMON_API_BASE } from "../../utils/constants";
-import LoadingMessage from "../messages/LoadingMessage";
+
+import isEmpty from "lodash/isEmpty";
 
 function SubmitButton({
   success,
@@ -87,7 +88,7 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
 
   async function populateLinkData() {
     setIsGettingTitle(true);
-    if (!Boolean(watch("title"))) {
+    if (isEmpty(watch("title"))) {
       try {
         const result = await axios.get(
           `${SUMMON_API_BASE}/links/metadata?url=${urlFromClipboard}`,
@@ -212,7 +213,7 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
             )}
           </div>
           {urlFromClipboard &&
-            !Boolean(watch("url")) &&
+            isEmpty(watch("url")) &&
             !(saveLink.isSuccess || saveLink.isLoading || saveLink.isError) && (
               <div className="flex flex-col space-y-2 rounded-md border border-blue-500 p-2">
                 <p className="text-xs font-semibold">Link from the clipboard</p>

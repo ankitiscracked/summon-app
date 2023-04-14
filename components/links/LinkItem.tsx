@@ -12,6 +12,8 @@ export default function LinkItem({
   padding,
   parentId,
   viewContext,
+  setSelectedItems,
+  isSelected,
 }: LinkItemData) {
   const userPreferences = useContext(UserPreferenceContext);
 
@@ -19,7 +21,16 @@ export default function LinkItem({
     <div className={`group flex space-x-4 py-${padding} hover:bg-gray-50`}>
       <div className="flex items-center group-hover:visible">
         <Checkbox.Root
-          onCheckedChange={() => console.log(link.id)}
+          checked={isSelected(link)}
+          onCheckedChange={() => {
+            if (!isSelected(link)) {
+              setSelectedItems((items) => [...items, link]);
+            } else {
+              setSelectedItems((items) =>
+                items.filter((item) => item.id !== link.id)
+              );
+            }
+          }}
           className="flex h-3 w-3 items-center justify-center rounded-sm border-2 border-gray-600"
         >
           <Checkbox.Indicator>

@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useApiQuery } from "../../utils/renderUtils";
 import {
   Link,
+  LinkOrSessionArray,
   RecentItems,
   Session,
   TagItem,
@@ -18,10 +20,17 @@ import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
 
 export default function RecentsTab() {
+  const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
   const { isLoading, error, data } = useApiQuery<RecentItems>(
     "recentItems",
     "/recent/objects"
   );
+
+  const isSelected = (item: Link | Session) => {
+    return Boolean(
+      selectedItems.find((selectedItem) => selectedItem.id === item.id)
+    );
+  };
 
   if (isLoading) {
     return <LoadingMessage itemTitle="recent" />;
@@ -42,7 +51,13 @@ export default function RecentsTab() {
                 itemTitle="Recent Links"
                 render={(links) =>
                   links.map((l) => (
-                    <LinkItem link={l as Link} padding={3} key={l.id} />
+                    <LinkItem
+                      link={l as Link}
+                      padding={3}
+                      key={l.id}
+                      setSelectedItems={setSelectedItems}
+                      isSelected={isSelected}
+                    />
                   ))
                 }
               />
@@ -58,6 +73,8 @@ export default function RecentsTab() {
                       session={s as Session}
                       padding={3}
                       key={s.id}
+                      setSelectedItems={setSelectedItems}
+                      isSelected={isSelected}
                     />
                   ))
                 }
@@ -69,7 +86,11 @@ export default function RecentsTab() {
                 items={data.topics}
                 itemTitle="Recent Topics"
                 render={(topics) => (
-                  <RecentTopics topics={topics as TopicItem[]} />
+                  <RecentTopics
+                    topics={topics as TopicItem[]}
+                    setSelectedItems={setSelectedItems}
+                    isSelected={isSelected}
+                  />
                 )}
               />
             </ErrorBoundary>
@@ -78,11 +99,22 @@ export default function RecentsTab() {
               <RecentItemsWidget
                 items={data.tags}
                 itemTitle="Recent Tags"
-                render={(tags) => <RecentTags tags={tags as TagItem[]} />}
+                render={(tags) => (
+                  <RecentTags
+                    tags={tags as TagItem[]}
+                    setSelectedItems={setSelectedItems}
+                    isSelected={isSelected}
+                  />
+                )}
               />
             </ErrorBoundary>
 
-            <ItemsActionBar />
+            {selectedItems.length > 1 && (
+              <ItemsActionBar
+                items={selectedItems}
+                setSelectedItems={setSelectedItems}
+              />
+            )}
           </div>
         </div>
       )}

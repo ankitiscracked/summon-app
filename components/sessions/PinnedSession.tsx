@@ -1,8 +1,21 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
-import { PinItem, Session } from "../../utils/types";
+import {
+  IsItemSelected,
+  PinItem,
+  SelectItemsAction,
+  Session,
+} from "../../utils/types";
 import SessionItem from "./SessionItem";
 
-export default function PinnedSessions({ pinned }: { pinned: PinItem[] }) {
+export default function PinnedSessions({
+  pinned,
+  setSelectedItems,
+  isSelected,
+}: {
+  pinned: PinItem[];
+  setSelectedItems?: SelectItemsAction;
+  isSelected: IsItemSelected;
+}) {
   return (
     <>
       <div className="flex items-center space-x-3">
@@ -18,6 +31,8 @@ export default function PinnedSessions({ pinned }: { pinned: PinItem[] }) {
               parentId={pin.id}
               key={pin.id}
               viewContext="SESSION"
+              setSelectedItems={setSelectedItems}
+              isSelected={isSelected}
             />
           ))}
       </div>

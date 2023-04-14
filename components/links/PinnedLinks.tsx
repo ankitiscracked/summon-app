@@ -1,8 +1,21 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
-import { Link, PinItem } from "../../utils/types";
+import {
+  IsItemSelected,
+  Link,
+  PinItem,
+  SelectItemsAction,
+} from "../../utils/types";
 import LinkItem from "./LinkItem";
 
-export default function PinnedLinks({ pinned }: { pinned: PinItem[] }) {
+export default function PinnedLinks({
+  pinned,
+  setSelectedItems,
+  isSelected,
+}: {
+  pinned: PinItem[];
+  setSelectedItems?: SelectItemsAction;
+  isSelected: IsItemSelected;
+}) {
   return (
     <>
       <div className="flex items-center space-x-3">
@@ -18,6 +31,8 @@ export default function PinnedLinks({ pinned }: { pinned: PinItem[] }) {
               key={pin.id}
               parentId={pin.id}
               viewContext="LINK"
+              setSelectedItems={setSelectedItems}
+              isSelected={isSelected}
             />
           ))}
       </div>

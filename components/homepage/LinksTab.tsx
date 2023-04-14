@@ -1,13 +1,23 @@
+import { useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useApiQuery } from "../../utils/renderUtils";
-import { Links } from "../../utils/types";
+import { Link, LinkOrSessionArray, Links, Session } from "../../utils/types";
 import Fallback from "../common/Fallback";
+import ItemsActionBar from "../common/ItemsActionBar";
 import PinnedLinks from "../links/PinnedLinks";
 import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 
 export default function LinksTab() {
+  const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
+
+  const isSelected = (item: Link | Session) => {
+    return Boolean(
+      selectedItems.find((selectedItem) => selectedItem.id === item.id)
+    );
+  };
+
   const { isLoading, error, data } = useApiQuery<Links>(
     ["links", "homepage"],
     "/links/homepage?count=50&offset=0"
@@ -26,7 +36,11 @@ export default function LinksTab() {
       {data && (
         <div className="mt-8 mb-32 flex flex-col space-y-8">
           <ErrorBoundary FallbackComponent={Fallback}>
-            <PinnedLinks pinned={data.pinned} />
+            <PinnedLinks
+              pinned={data.pinned}
+              setSelectedItems={setSelectedItems}
+              isSelected={isSelected}
+            />
           </ErrorBoundary>
 
           {data.timeGroupedLinks && (
@@ -35,21 +49,35 @@ export default function LinksTab() {
                 <TimeGroupedLinks
                   links={data.timeGroupedLinks.today}
                   heading="Today"
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
                 />
                 <TimeGroupedLinks
                   links={data.timeGroupedLinks.yesterday}
                   heading="Yesterday"
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
                 />
                 <TimeGroupedLinks
                   links={data.timeGroupedLinks.earlierThisWeek}
                   heading="Earlier This Week"
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
                 />
                 <TimeGroupedLinks
                   links={data.timeGroupedLinks.earlierThisMonth}
                   heading="Earlier This Month"
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
                 />
               </ErrorBoundary>
             </>
+          )}
+          {selectedItems.length > 1 && (
+            <ItemsActionBar
+              items={selectedItems}
+              setSelectedItems={setSelectedItems}
+            />
           )}
         </div>
       )}

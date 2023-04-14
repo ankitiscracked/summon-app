@@ -1,14 +1,22 @@
+import { useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { LINK } from "../../utils/constants";
 import { useApiQuery } from "../../utils/renderUtils";
 import { InboxItem } from "../../utils/types";
 import Fallback from "../common/Fallback";
+import InboxItemsActionBar from "../common/InboxItemsActionBar";
 import InboxLinkItem from "../links/InboxLinkItem";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import InboxSessionItem from "../sessions/InboxSessionItem";
 
 export default function InboxTab() {
+  const [selectedItems, setSelectedItems] = useState<InboxItem[]>([]);
+
+  const isSelected = (inboxItem: InboxItem) => {
+    return Boolean(selectedItems.find((item) => item.id === inboxItem.id));
+  };
+
   const { isLoading, error, data } = useApiQuery<Array<InboxItem>>(
     "inbox",
     "/inbox?offset=0&count=25"
@@ -29,9 +37,19 @@ export default function InboxTab() {
           <div className="mt-8 flex flex-col divide-y">
             {data.map((inboxItem) =>
               inboxItem.itemType === LINK ? (
-                <InboxLinkItem inboxItem={inboxItem} key={inboxItem.id} />
+                <InboxLinkItem
+                  inboxItem={inboxItem}
+                  key={inboxItem.id}
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
+                />
               ) : (
-                <InboxSessionItem inboxItem={inboxItem} key={inboxItem.id} />
+                <InboxSessionItem
+                  inboxItem={inboxItem}
+                  key={inboxItem.id}
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
+                />
               )
             )}
           </div>
@@ -46,6 +64,12 @@ export default function InboxTab() {
           </div>
         )}
       </ErrorBoundary>
+      {selectedItems.length > 1 && (
+        <InboxItemsActionBar
+          items={selectedItems}
+          setSelectedItems={setSelectedItems}
+        />
+      )}
     </>
   );
 }

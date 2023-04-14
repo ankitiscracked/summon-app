@@ -13,6 +13,8 @@ export default function SessionItem({
   padding,
   parentId,
   viewContext,
+  setSelectedItems,
+  isSelected,
 }: SessionItemData) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -62,7 +64,16 @@ export default function SessionItem({
       <div className={`flex space-x-4 py-${padding}`}>
         <div className="flex items-center">
           <Checkbox.Root
-            onCheckedChange={() => console.log(session.id)}
+            checked={isSelected(session)}
+            onCheckedChange={() => {
+              if (!isSelected(session)) {
+                setSelectedItems((items) => [...items, session]);
+              } else {
+                setSelectedItems((items) =>
+                  items.filter((item) => item.id !== session.id)
+                );
+              }
+            }}
             className="flex h-3 w-3 items-center justify-center rounded-sm border-2 border-gray-600"
           >
             <Checkbox.Indicator>

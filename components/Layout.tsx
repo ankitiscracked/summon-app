@@ -9,7 +9,7 @@ import Sidebar from "./Sidebar";
 export default function Layout({ children }) {
   const [openCommandPallette, setOpenCommandPallette] = useState(false);
 
-  const { data } = useApiQuery<Record<string, any>>(
+  const { data } = useApiQuery<Record<string, unknown>>(
     "userPreferences",
     "/user/preferences"
   );

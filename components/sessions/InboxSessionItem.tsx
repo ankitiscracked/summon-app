@@ -1,6 +1,12 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
-import { useContext, useEffect, useState } from "react";
+import {
+  Dispatch,
+  SetStateAction,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { createPortal } from "react-dom";
 import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
@@ -10,8 +16,12 @@ import SessionResumeProgress from "./SessionResumeProgress";
 
 export default function InboxSessionItem({
   inboxItem,
+  setSelectedItems,
+  isSelected,
 }: {
   inboxItem: InboxItem;
+  setSelectedItems: Dispatch<SetStateAction<InboxItem[]>>;
+  isSelected: (item: InboxItem) => boolean;
 }) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -62,7 +72,16 @@ export default function InboxSessionItem({
       <div className={`flex space-x-4 py-3`}>
         <div className="flex items-center">
           <Checkbox.Root
-            onCheckedChange={() => console.log(inboxItem.item.id)}
+            checked={isSelected(inboxItem)}
+            onCheckedChange={() => {
+              if (!isSelected(inboxItem)) {
+                setSelectedItems((items) => [...items, inboxItem]);
+              } else {
+                setSelectedItems((items) =>
+                  items.filter((item) => item.id !== inboxItem.id)
+                );
+              }
+            }}
             className="flex h-3 w-3 items-center justify-center rounded-sm border-2 border-gray-600"
           >
             <Checkbox.Indicator>

@@ -1,9 +1,21 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon, TargetIcon } from "@radix-ui/react-icons";
-import { TopicItem } from "../../utils/types";
+import {
+  IsItemSelected,
+  SelectItemsAction,
+  TopicItem,
+} from "../../utils/types";
 import LinkItem from "../links/LinkItem";
 
-export default function RecentTopics({ topics }: { topics: TopicItem[] }) {
+export default function RecentTopics({
+  topics,
+  setSelectedItems,
+  isSelected,
+}: {
+  topics: TopicItem[];
+  setSelectedItems?: SelectItemsAction;
+  isSelected: IsItemSelected;
+}) {
   return (
     <Accordion.Root
       type="single"
@@ -35,7 +47,13 @@ export default function RecentTopics({ topics }: { topics: TopicItem[] }) {
             >
               <div className="mb-2 flex flex-col divide-y rounded-md bg-white px-2">
                 {topic.links.map((link) => (
-                  <LinkItem link={link} padding={2} key={link.id} />
+                  <LinkItem
+                    link={link}
+                    padding={2}
+                    key={link.id}
+                    setSelectedItems={setSelectedItems}
+                    isSelected={isSelected}
+                  />
                 ))}
               </div>
             </Accordion.Content>
