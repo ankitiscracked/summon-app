@@ -90,18 +90,23 @@ export interface TagItem extends Tag {
   links: Link[];
   sessions: Session[];
 }
-
+export interface SessionLink {
+  index: number;
+  muted: boolean;
+  title: string;
+  url: string;
+}
 export interface TabGroup {
   id: string;
   title: string;
   color: string;
   collapsed: boolean;
-  links: Pick<Link, "title" | "url">[];
+  links: SessionLink[];
 }
 
 export interface LinkBundle {
   hostname: string;
-  links: Pick<Link, "title" | "url">[];
+  links: SessionLink[];
 }
 
 export interface Session {
@@ -109,7 +114,7 @@ export interface Session {
   title: string;
   tags?: ColoredTag[];
   note?: string;
-  miscLinks?: Pick<Link, "title" | "url">[];
+  miscLinks?: SessionLink[];
   tabGroups: TabGroup[];
   linkBundles: LinkBundle[];
   createdOn: number;
@@ -117,6 +122,8 @@ export interface Session {
   openCount: number;
   itemType: ItemType;
   userId: string;
+  bgColor: string;
+  fgColor: string;
 }
 
 type FilterValue = {

@@ -18,44 +18,50 @@ export default function LinkItem({
   const userPreferences = useContext(UserPreferenceContext);
 
   return (
-    <div className={`group flex space-x-4 py-${padding} hover:bg-gray-50`}>
-      <div className="flex items-center group-hover:visible">
-        <Checkbox.Root
-          checked={isSelected(link)}
-          onCheckedChange={() => {
-            if (!isSelected(link)) {
-              setSelectedItems((items) => [...items, link]);
-            } else {
-              setSelectedItems((items) =>
-                items.filter((item) => item.id !== link.id)
-              );
-            }
-          }}
-          className="flex h-3 w-3 items-center justify-center rounded-sm border-2 border-gray-600"
-        >
-          <Checkbox.Indicator>
-            <CheckIcon />
-          </Checkbox.Indicator>
-        </Checkbox.Root>
-      </div>
+    <div className={`group flex space-x-4 py-${padding} px-2 hover:bg-gray-50`}>
       <div className="flex-1">
-        {userPreferences &&
-        userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW ? (
-          <a
-            className="flex items-center space-x-2"
-            href={link.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Favicon link={link} />
-            <p className="text-sm  text-gray-900">{link.title}</p>
-          </a>
-        ) : (
-          <div className="flex items-center space-x-2">
-            <Favicon link={link} />
-            <p className="text-sm font-semibold text-gray-900">{link.title}</p>
+        <div className="flex items-center space-x-4">
+          <div>
+            <div
+              className={`${
+                isSelected(link) ? "block" : "hidden group-hover:block"
+              }`}
+            >
+              <Checkbox.Root
+                checked={isSelected(link)}
+                onCheckedChange={(e) => {
+                  if (!isSelected(link)) {
+                    setSelectedItems((items) => [...items, link]);
+                  } else {
+                    setSelectedItems((items) =>
+                      items.filter((item) => item.id !== link.id)
+                    );
+                  }
+                }}
+                className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
+              >
+                <Checkbox.Indicator>
+                  <CheckIcon />
+                </Checkbox.Indicator>
+              </Checkbox.Root>
+            </div>
+            <div
+              className={`${
+                isSelected(link) ? "hidden" : "h-4 w-4 group-hover:hidden"
+              }`}
+            >
+              <Favicon link={link} />
+            </div>
           </div>
-        )}
+          {userPreferences &&
+          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW ? (
+            <a href={link.url} target="_blank" rel="noreferrer">
+              <p className="text-sm text-gray-900">{link.title}</p>
+            </a>
+          ) : (
+            <p className="text-sm text-gray-900">{link.title}</p>
+          )}
+        </div>
 
         {userPreferences &&
           userPreferences[HOMEPAGE_ITEM_VIEW] === CARD_VIEW && (
@@ -91,7 +97,7 @@ export default function LinkItem({
                 )}
                 {link.tags && (
                   <div className="flex space-x-2 text-xs">
-                    <p>Under:</p>
+                    <p className="text-xs">Under:</p>
                     <div className="flex space-x-1">
                       {link.tags.map((tag, i) => (
                         <span

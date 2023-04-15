@@ -2,10 +2,21 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
 import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import {
+  CARD_VIEW,
+  getTagColors,
+  HOMEPAGE_ITEM_VIEW,
+} from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
-import { SessionItemData } from "../../utils/types";
+import {
+  Link,
+  LinkBundle,
+  SessionItemData,
+  SessionLink,
+  TabGroup,
+} from "../../utils/types";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import Favicon from "../links/Favicon";
 import SessionResumeProgress from "./SessionResumeProgress";
 
 export default function SessionItem({
@@ -59,36 +70,59 @@ export default function SessionItem({
     );
   }
 
+  const { bg, fg } = getTagColors();
   return (
-    <div className="flex flex-col">
-      <div className={`flex space-x-4 py-${padding}`}>
-        <div className="flex items-center">
-          <Checkbox.Root
-            checked={isSelected(session)}
-            onCheckedChange={() => {
-              if (!isSelected(session)) {
-                setSelectedItems((items) => [...items, session]);
-              } else {
-                setSelectedItems((items) =>
-                  items.filter((item) => item.id !== session.id)
-                );
-              }
-            }}
-            className="flex h-3 w-3 items-center justify-center rounded-sm border-2 border-gray-600"
-          >
-            <Checkbox.Indicator>
-              <CheckIcon />
-            </Checkbox.Indicator>
-          </Checkbox.Root>
+    <div
+      className={`group flex flex-col hover:bg-gray-50 py-${padding} space-y-2 px-2`}
+    >
+      <div className="flex flex-1 justify-between">
+        <div className={`flex items-center space-x-4`}>
+          <div className="flex h-8 w-8 items-center justify-center">
+            <div
+              className={`${
+                isSelected(session) ? "block" : "hidden group-hover:block"
+              }`}
+            >
+              <Checkbox.Root
+                checked={isSelected(session)}
+                onCheckedChange={() => {
+                  if (!isSelected(session)) {
+                    setSelectedItems((items) => [...items, session]);
+                  } else {
+                    setSelectedItems((items) =>
+                      items.filter((item) => item.id !== session.id)
+                    );
+                  }
+                }}
+                className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
+              >
+                <Checkbox.Indicator>
+                  <CheckIcon />
+                </Checkbox.Indicator>
+              </Checkbox.Root>
+            </div>
+            <div
+              className={`${
+                isSelected(session)
+                  ? "hidden"
+                  : "flex h-8 w-8 items-center justify-center rounded-full group-hover:hidden"
+              }`}
+              style={{
+                backgroundColor: session.bgColor,
+                color: session.fgColor,
+              }}
+            >
+              <p>{session.title.split(" ")[0].charAt(0)}</p>
+            </div>
+          </div>
+          <p className="flex items-center text-sm">{session.title}</p>
         </div>
-        <div className="flex-1">
-          <p className="text-sm">{session.title}</p>
-        </div>
+
         <div className="flex items-center space-x-4">
-          <button className="group rounded-lg border border-blue-200 p-1 hover:bg-blue-500 ">
+          <button className="group/resume rounded-lg border border-blue-200 p-1 hover:bg-blue-500 ">
             <ResumeIcon
               onClick={() => resumeSession()}
-              className="text-blue-500 group-hover:text-white"
+              className="text-blue-500 group-hover/resume:text-white"
             />
           </button>
           <ItemDropdownMenu
@@ -100,16 +134,15 @@ export default function SessionItem({
         </div>
       </div>
 
-      <div>
-        {userPreferences &&
-          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW &&
-          session.tabGroups && (
-            <div>
-              <p className="text-xs">Tab Groups</p>
-              <div className="mt-1 space-x-2">
+      {userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW] === CARD_VIEW && (
+        <div className="flex flex-col space-y-1">
+          {session.tabGroups && (
+            <div className="flex items-center space-x-2">
+              <p className="text-xs font-semibold">Tab Groups:</p>
+              <div className="flex space-x-1">
                 {session.tabGroups.map((tabGroup) => (
                   <span
-                    className="rounded-sm border bg-slate-100 p-0.5 text-xs"
+                    className="rounded-sm bg-slate-100 px-1 font-mono text-xs"
                     key={tabGroup.id}
                   >
                     {tabGroup.title}
@@ -119,15 +152,13 @@ export default function SessionItem({
             </div>
           )}
 
-        {userPreferences &&
-          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW &&
-          session.linkBundles && (
-            <div>
-              <p className="text-xs">Link Bundles</p>
-              <div className="mt-1 space-x-2">
+          {session.linkBundles && (
+            <div className="flex items-center space-x-2">
+              <p className="text-xs font-semibold">Link Bundles</p>
+              <div className="flex space-x-1">
                 {session.linkBundles.map((linkBundle) => (
                   <span
-                    className="rounded-sm border bg-slate-100 p-0.5 text-xs"
+                    className="rounded-sm border bg-slate-100 px-1 font-mono text-xs"
                     key={linkBundle.hostname}
                   >
                     {linkBundle.hostname}
@@ -137,14 +168,31 @@ export default function SessionItem({
             </div>
           )}
 
-        {userPreferences &&
-          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW &&
-          session.miscLinks && (
-            <p className="font-mono text-xs italic">
-              and {session.miscLinks.length} other links
-            </p>
+          {session.miscLinks && (
+            <p className="text-xs">{session.miscLinks.length} other links</p>
           )}
-      </div>
+
+          {session.tags && (
+            <div className="flex space-x-2 text-xs">
+              <p className="text-xs font-semibold">Under:</p>
+              <div className="flex space-x-1">
+                {session.tags.map((tag, i) => (
+                  <span
+                    className="rounded-sm px-1 text-xs"
+                    style={{
+                      backgroundColor: tag.bgColor,
+                      color: tag.fgColor,
+                    }}
+                    key={i}
+                  >
+                    {tag.name}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {isSessionResuming &&
         createPortal(
