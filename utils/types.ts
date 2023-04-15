@@ -281,3 +281,34 @@ export interface LinkPayload {
 export type IsItemSelected = (item: Link | Session) => boolean;
 export type SelectItemsAction = Dispatch<SetStateAction<Array<Link | Session>>>;
 export type LinkOrSessionArray = Array<Link | Session>;
+
+export type ActionType =
+  | "OPENED"
+  | "UPDATED"
+  | "DELETED"
+  | "INBOXED"
+  | "PINNED";
+export type AppComponent =
+  | "COMMAD_BAR"
+  | "ADVANCED_SEARCH"
+  | "RECENTS_TAB"
+  | "INBOX_TAB"
+  | "LINKS_TAB";
+type TimeRange = "DAY" | "WEEK" | "MONTH" | "YEAR";
+
+export interface ItemAction {
+  itemId: string;
+  itemType: ItemType;
+  actionType: ActionType;
+  appComponent: AppComponent;
+}
+
+export interface ItemActionsQuery {
+  itemType: ItemType;
+  actionType: ActionType;
+  appComponent?: AppComponent;
+  timeRange?: TimeRange;
+  timeRanges?: TimeRange[];
+}
+
+export type ItemActionResult = Record<TimeRange, string>;

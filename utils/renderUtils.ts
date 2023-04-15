@@ -95,7 +95,8 @@ export const useFilter = (filter) => {
 export const useApiQuery = <Type>(
   cacheKey: QueryKey,
   urlPath: string,
-  misc?: OptionsAndPayload
+  misc?: OptionsAndPayload,
+  method?: "GET" | "POST"
 ) => {
   const { user } = useAuth();
   const { isLoading, error, data, refetch, remove } = useQuery(
@@ -103,13 +104,20 @@ export const useApiQuery = <Type>(
     async () => {
       let response: AxiosResponse<Type>;
       if (misc && misc.payload) {
-        response = await axios.post(
-          `${SUMMON_API_BASE}${urlPath}`,
-          misc.payload,
-          {
+        if (method === "GET") {
+          response = await axios.get(`${SUMMON_API_BASE}${urlPath}`, {
+            params: misc.payload,
             headers: { idToken: await user.getIdToken(true) },
-          }
-        );
+          });
+        } else {
+          response = await axios.post(
+            `${SUMMON_API_BASE}${urlPath}`,
+            misc.payload,
+            {
+              headers: { idToken: await user.getIdToken(true) },
+            }
+          );
+        }
       } else {
         response = await axios.get(`${SUMMON_API_BASE}${urlPath}`, {
           headers: { idToken: await user.getIdToken(true) },

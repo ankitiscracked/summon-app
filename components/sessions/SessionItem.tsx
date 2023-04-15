@@ -1,22 +1,19 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
+import axios from "axios";
 import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   CARD_VIEW,
   getTagColors,
   HOMEPAGE_ITEM_VIEW,
+  SESSION,
+  SUMMON_API_BASE,
 } from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
-import {
-  Link,
-  LinkBundle,
-  SessionItemData,
-  SessionLink,
-  TabGroup,
-} from "../../utils/types";
+import { ItemAction, SessionItemData } from "../../utils/types";
+import { useAuth } from "../../utils/useAuth";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
-import Favicon from "../links/Favicon";
 import SessionResumeProgress from "./SessionResumeProgress";
 
 export default function SessionItem({
@@ -30,7 +27,7 @@ export default function SessionItem({
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const [progress, setProgress] = useState(0);
   const userPreferences = useContext(UserPreferenceContext);
-
+  const { user } = useAuth();
   useEffect(() => {
     const timer = setTimeout(
       () => setProgress((progress) => progress + 10),
@@ -59,6 +56,27 @@ export default function SessionItem({
     };
   });
 
+  async function logSessionResumeAction() {
+    const itemActionPayload: ItemAction = {
+      itemId: session.id,
+      itemType: SESSION,
+      actionType: "OPENED",
+      appComponent: "RECENTS_TAB",
+    };
+
+    try {
+      await axios.post(
+        `${SUMMON_API_BASE}/analytics/actions`,
+        itemActionPayload,
+        {
+          headers: { idToken: await user.getIdToken(true) },
+        }
+      );
+    } catch (error) {
+      console.log("Error occured while logging the item action", error);
+    }
+  }
+
   function resumeSession() {
     setIsSessionResuming(true);
     window.postMessage(
@@ -68,6 +86,7 @@ export default function SessionItem({
       },
       "*"
     );
+    logSessionResumeAction();
   }
 
   const { bg, fg } = getTagColors();

@@ -1,9 +1,16 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
+import axios from "axios";
 import { useContext } from "react";
-import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import {
+  CARD_VIEW,
+  HOMEPAGE_ITEM_VIEW,
+  LINK,
+  SUMMON_API_BASE,
+} from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
-import { LinkItemData } from "../../utils/types";
+import { ItemAction, LinkItemData } from "../../utils/types";
+import { useAuth } from "../../utils/useAuth";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
 
@@ -15,7 +22,29 @@ export default function LinkItem({
   setSelectedItems,
   isSelected,
 }: LinkItemData) {
+  const { user } = useAuth();
   const userPreferences = useContext(UserPreferenceContext);
+
+  async function logLinkOpenAction() {
+    const itemActionPayload: ItemAction = {
+      itemId: link.id,
+      itemType: LINK,
+      actionType: "OPENED",
+      appComponent: "RECENTS_TAB",
+    };
+
+    try {
+      await axios.post(
+        `${SUMMON_API_BASE}/analytics/actions`,
+        itemActionPayload,
+        {
+          headers: { idToken: await user.getIdToken(true) },
+        }
+      );
+    } catch (error) {
+      console.log("Error occured while logging the item action", error);
+    }
+  }
 
   return (
     <div className={`group flex space-x-4 py-${padding} px-2 hover:bg-gray-50`}>
@@ -55,7 +84,12 @@ export default function LinkItem({
           </div>
           {userPreferences &&
           userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW ? (
-            <a href={link.url} target="_blank" rel="noreferrer">
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              onClick={logLinkOpenAction}
+            >
               <p className="text-sm text-gray-900">{link.title}</p>
             </a>
           ) : (
