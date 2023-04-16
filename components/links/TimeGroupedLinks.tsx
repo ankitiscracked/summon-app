@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { IsItemSelected, Link, SelectItemsAction } from "../../utils/types";
 import LinkItem from "./LinkItem";
 
@@ -12,6 +13,7 @@ export default function TimeGroupedLinks({
   setSelectedItems?: SelectItemsAction;
   isSelected: IsItemSelected;
 }) {
+  const [editedLink, setEditedLink] = useState<Link>();
   return (
     <>
       {links && (
@@ -26,6 +28,7 @@ export default function TimeGroupedLinks({
                 viewContext="LINK"
                 setSelectedItems={setSelectedItems}
                 isSelected={isSelected}
+                setEditedLink={setEditedLink}
               />
             ))}
           </div>

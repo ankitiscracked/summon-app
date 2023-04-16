@@ -3,6 +3,7 @@ import { ErrorBoundary } from "react-error-boundary";
 import { useApiQuery, UserPreferenceContext } from "../utils/renderUtils";
 import CommandPallete from "./command/CommandPallette";
 import Fallback from "./common/Fallback";
+import HelpDropdown from "./common/HelpDropdown";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 
@@ -34,6 +35,9 @@ export default function Layout({ children }) {
           </ErrorBoundary>
 
           {children}
+          <div className="fixed bottom-0 right-0 mr-4 mb-4 flex">
+            <HelpDropdown />
+          </div>
         </div>
       </div>
     </UserPreferenceContext.Provider>

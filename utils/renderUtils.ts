@@ -10,6 +10,8 @@ import {
   Link,
   LinkPayload,
   Session,
+  UpdateLinkPayload,
+  UpdateSessionPayload,
 } from "./types";
 import { useAuth } from "./useAuth";
 
@@ -303,5 +305,32 @@ export const useLinkMutation = (queryClient: QueryClient) => {
     },
   });
 
-  return { saveLink };
+  const updateLink = useMutation({
+    mutationFn: async (link: UpdateLinkPayload) => {
+      axios.put(`${SUMMON_API_BASE}/links`, link, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: "recentItems" });
+    },
+  });
+
+  return { saveLink, updateLink };
+};
+
+export const useSessionMutation = (queryClient: QueryClient) => {
+  const { user } = useAuth();
+  const updateSession = useMutation({
+    mutationFn: async (session: UpdateSessionPayload) => {
+      axios.put(`${SUMMON_API_BASE}/sess`, session, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: "recentItems" });
+    },
+  });
+
+  return { updateSession };
 };

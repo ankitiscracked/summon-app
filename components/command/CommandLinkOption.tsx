@@ -13,7 +13,9 @@ export default function CommandLinkOption({ link }: { link: Link }) {
         >
           <div className="flex justify-between">
             <div className="flex flex-1 items-center space-x-4">
-              <Favicon link={link} />
+              <div className="h-4 w-4">
+                <Favicon link={link} />
+              </div>
               <p className="font-sm">{link.title}</p>
             </div>
           </div>

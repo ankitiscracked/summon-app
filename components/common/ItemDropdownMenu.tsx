@@ -3,8 +3,6 @@ import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { useQueryClient } from "react-query";
 import { useInboxMutation, usePinMutation } from "../../utils/renderUtils";
 import { ActionItem, ItemDropdown } from "../../utils/types";
-import LinkDialogTrigger from "../links/LinkDialogTrigger";
-import LinkDialog from "./LinkDialog";
 
 export default function ItemDropdownMenu({
   renderDirection = "left",
@@ -73,32 +71,21 @@ export default function ItemDropdownMenu({
   }
 
   return (
-    <>
-      <DropdownMenu.Root>
-        <DropdownMenu.Trigger className="rounded-md bg-white">
-          <DotsHorizontalIcon aria-label="Link actions"></DotsHorizontalIcon>
-        </DropdownMenu.Trigger>
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger className="invisible rounded-md bg-white group-hover:visible">
+        <DotsHorizontalIcon aria-label="Link actions"></DotsHorizontalIcon>
+      </DropdownMenu.Trigger>
 
-        <DropdownMenu.Portal>
-          <DropdownMenu.Content
-            side={renderDirection}
-            className="flex flex-col rounded-md bg-white p-1 opacity-100 shadow-lg shadow-gray-300"
-          >
-            <InboxActionItem />
-            <ActionItem title="Add a reminder" action={addReminder} />
-            <PinActionItem />
-            <DropdownMenu.Item>
-              <LinkDialog
-                trigger={
-                  <LinkDialogTrigger>
-                    <button>Edit link</button>
-                  </LinkDialogTrigger>
-                }
-              ></LinkDialog>
-            </DropdownMenu.Item>
-          </DropdownMenu.Content>
-        </DropdownMenu.Portal>
-      </DropdownMenu.Root>
-    </>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          side={renderDirection}
+          className="flex flex-col rounded-md bg-white p-1 opacity-100 shadow-lg shadow-gray-300"
+        >
+          <InboxActionItem />
+          <ActionItem title="Add a reminder" action={addReminder} />
+          <PinActionItem />
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 }

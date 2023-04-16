@@ -11,6 +11,9 @@ import {
 } from "../../utils/types";
 import Fallback from "../common/Fallback";
 import ItemsActionBar from "../common/ItemsActionBar";
+import LinkDialog from "../common/LinkDialog";
+import SessionDialog from "../common/SessionDialog";
+import LinkDialogTrigger from "../links/LinkDialogTrigger";
 import LinkItem from "../links/LinkItem";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
@@ -20,6 +23,8 @@ import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
 
 export default function RecentsTab() {
+  const [editedLink, setEditedLink] = useState<Link>();
+  const [editedSession, setEditedSession] = useState<Session>();
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
   const { isLoading, error, data } = useApiQuery<RecentItems>(
     "recentItems",
@@ -57,6 +62,7 @@ export default function RecentsTab() {
                       key={l.id}
                       setSelectedItems={setSelectedItems}
                       isSelected={isSelected}
+                      setEditedLink={setEditedLink}
                     />
                   ))
                 }
@@ -75,6 +81,7 @@ export default function RecentsTab() {
                       key={s.id}
                       setSelectedItems={setSelectedItems}
                       isSelected={isSelected}
+                      setEditedSession={setEditedSession}
                     />
                   ))
                 }
@@ -108,6 +115,16 @@ export default function RecentsTab() {
                 )}
               />
             </ErrorBoundary>
+
+            <LinkDialog
+              link={editedLink}
+              setEditedLink={setEditedLink}
+            ></LinkDialog>
+
+            <SessionDialog
+              session={editedSession}
+              setEditedSession={setEditedSession}
+            />
 
             {selectedItems.length > 1 && (
               <ItemsActionBar

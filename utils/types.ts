@@ -198,6 +198,7 @@ export type LinkItemData = {
   viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
   isSelected?: IsItemSelected;
+  setEditedLink?: EditedLinkAction;
 };
 
 export type SessionItemData = {
@@ -207,6 +208,7 @@ export type SessionItemData = {
   viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
   isSelected?: IsItemSelected;
+  setEditedSession?: EditedSessionAction;
 };
 
 export type ItemDropdown = {
@@ -251,10 +253,12 @@ export type RecentItemsData =
 
 export type ItemsArray = Array<Link | Session | TagItem | TopicItem>;
 
-const TopicSchema = z.object({
+export const TopicSchema = z.object({
   label: z.string(),
   value: z.string(),
 });
+
+export type TopicOption = z.infer<typeof TopicSchema>;
 
 export const LinkFormSchema = z.object({
   title: z
@@ -278,8 +282,35 @@ export interface LinkPayload {
   tags?: string[];
 }
 
+export interface UpdateLinkPayload {
+  id: string;
+  title: string;
+  topic?: string;
+  tags?: string[];
+}
+
+export const UpdateSessionFormSchema = z.object({
+  title: z
+    .string()
+    .min(3, { message: "Session title must be atleast 3 characters." }),
+  tags: z
+    .array(TopicSchema)
+    .max(5, { message: "Maximum of 5 tags are allowed." })
+    .optional(),
+});
+
+export type UpdateSessionFormData = z.infer<typeof UpdateSessionFormSchema>;
+
+export interface UpdateSessionPayload {
+  id: string;
+  title: string;
+  tags?: string[];
+}
+
 export type IsItemSelected = (item: Link | Session) => boolean;
 export type SelectItemsAction = Dispatch<SetStateAction<Array<Link | Session>>>;
+export type EditedLinkAction = Dispatch<SetStateAction<Link>>;
+export type EditedSessionAction = Dispatch<SetStateAction<Session>>;
 export type LinkOrSessionArray = Array<Link | Session>;
 
 export type ActionType =

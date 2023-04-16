@@ -1,3 +1,4 @@
+import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import axios from "axios";
@@ -21,6 +22,7 @@ export default function LinkItem({
   viewContext,
   setSelectedItems,
   isSelected,
+  setEditedLink,
 }: LinkItemData) {
   const { user } = useAuth();
   const userPreferences = useContext(UserPreferenceContext);
@@ -48,7 +50,13 @@ export default function LinkItem({
 
   return (
     <div className={`group flex space-x-4 py-${padding} px-2 hover:bg-gray-50`}>
-      <div className="flex-1">
+      <div
+        className={`${
+          userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW
+            ? "flex flex-1 items-center"
+            : "flex-1"
+        } `}
+      >
         <div className="flex items-center space-x-4">
           <div>
             <div
@@ -90,7 +98,9 @@ export default function LinkItem({
               rel="noreferrer"
               onClick={logLinkOpenAction}
             >
-              <p className="text-sm text-gray-900">{link.title}</p>
+              <p className="flex items-center text-sm text-gray-900">
+                {link.title}
+              </p>
             </a>
           ) : (
             <p className="text-sm text-gray-900">{link.title}</p>
@@ -152,12 +162,18 @@ export default function LinkItem({
             </>
           )}
       </div>
-      <div className="flex items-center">
+      <div className="flex flex-col items-center justify-between space-y-2">
         <ItemDropdownMenu
           itemId={parentId ?? link.id}
           itemType="LINK"
           viewContext={viewContext}
         ></ItemDropdownMenu>
+        <button
+          onClick={() => setEditedLink(link)}
+          className="invisible group-hover:visible"
+        >
+          <PencilSquareIcon className="h-3.5 w-3.5" />
+        </button>
       </div>
     </div>
   );

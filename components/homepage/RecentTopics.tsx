@@ -1,7 +1,9 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon, TargetIcon } from "@radix-ui/react-icons";
+import { useState } from "react";
 import {
   IsItemSelected,
+  Link,
   SelectItemsAction,
   TopicItem,
 } from "../../utils/types";
@@ -16,6 +18,7 @@ export default function RecentTopics({
   setSelectedItems?: SelectItemsAction;
   isSelected: IsItemSelected;
 }) {
+  const [editedLink, setEditedLink] = useState<Link>();
   return (
     <Accordion.Root
       type="single"
@@ -53,6 +56,7 @@ export default function RecentTopics({
                     key={link.id}
                     setSelectedItems={setSelectedItems}
                     isSelected={isSelected}
+                    setEditedLink={setEditedLink}
                   />
                 ))}
               </div>

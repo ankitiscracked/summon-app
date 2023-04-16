@@ -1,4 +1,5 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
+import { useState } from "react";
 import {
   IsItemSelected,
   Link,
@@ -16,6 +17,8 @@ export default function PinnedLinks({
   setSelectedItems?: SelectItemsAction;
   isSelected: IsItemSelected;
 }) {
+  const [editedLink, setEditedLink] = useState<Link>();
+
   return (
     <>
       <div className="flex items-center space-x-3">
@@ -33,6 +36,7 @@ export default function PinnedLinks({
               viewContext="LINK"
               setSelectedItems={setSelectedItems}
               isSelected={isSelected}
+              setEditedLink={setEditedLink}
             />
           ))}
       </div>

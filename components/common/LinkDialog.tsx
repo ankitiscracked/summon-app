@@ -11,59 +11,66 @@ import { getAllTags, getAllTopics, getLinkPayload } from "../../utils/apiUtils";
 import { checkHttpUrl } from "../../utils/appUtils";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { useLinkMutation } from "../../utils/renderUtils";
-import { LinkFormData, LinkFormSchema, LinkMetadata } from "../../utils/types";
+import {
+  EditedLinkAction,
+  Link,
+  LinkFormData,
+  LinkFormSchema,
+  LinkMetadata,
+} from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
 import LoadingSpinner from "../messages/LoadingSpinner";
 
 import isEmpty from "lodash/isEmpty";
 
-function SubmitButton({
-  success,
-  isSaving,
-}: {
-  success: boolean;
-  isSaving: boolean;
-}) {
+function SubmitButton({ isSaving }: { isSaving: boolean }) {
   return (
     <div className="flex items-center space-x-2">
       <button
-        disabled={!!success}
+        disabled={isSaving}
         type="submit"
-        className="w-20 rounded-md border bg-slate-600
+        className="max-w-max rounded-md border bg-slate-600
           py-1 px-4 text-white outline-none
       hover:bg-slate-700 focus:ring-1 focus:ring-slate-400 focus:ring-offset-2
       disabled:opacity-25"
       >
-        Save
+        Submit
       </button>
       {isSaving && <LoadingSpinner display={true} />}
     </div>
   );
 }
 
-export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
+export default function LinkDialog({
+  trigger,
+  link,
+  setEditedLink,
+}: {
+  trigger?: ReactElement;
+  link?: Link;
+  setEditedLink?: EditedLinkAction;
+}) {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const { saveLink } = useLinkMutation(queryClient);
+  const { saveLink, updateLink } = useLinkMutation(queryClient);
   const [urlFromClipboard, setUrlFromClipboard] = useState("");
   const [isGettingTitle, setIsGettingTitle] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   const {
     register,
     control,
     handleSubmit,
-    reset,
     setValue,
     watch,
-    formState: { errors, isSubmitSuccessful },
+    reset,
+    formState: { errors },
   } = useForm<LinkFormData>({
+    defaultValues: {
+      title: "",
+      url: "",
+    },
     resolver: zodResolver(LinkFormSchema),
-  });
-
-  useEffect(() => {
-    if (isSubmitSuccessful) {
-      reset();
-    }
   });
 
   useEffect(() => {
@@ -75,15 +82,37 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
     };
 
     getClipboardText();
-  });
+  }, []);
+
+  useEffect(() => {
+    if (link) {
+      setValue("title", link.title);
+      setValue("url", link.url);
+      if (link.topic) {
+        setValue("topic", { label: link.topic.name, value: link.topic.name });
+      }
+      if (link.tags) {
+        setValue(
+          "tags",
+          link.tags.map((tag) => ({ label: tag.name, value: tag.name }))
+        );
+      }
+    } else {
+      reset();
+    }
+  }, [link]);
 
   const topicLoadOptions = (inputValue: string) =>
     getAllTopics(inputValue, user);
   const tagLoadOptions = (inputValue: string) => getAllTags(inputValue, user);
 
   const submitLink = handleSubmit(async (data) => {
-    const payload = await getLinkPayload(data);
-    saveLink.mutate(payload);
+    const payload = await getLinkPayload(data, true);
+    if (link) {
+      updateLink.mutate({ ...payload, id: link.id });
+    } else {
+      saveLink.mutate(payload);
+    }
   });
 
   async function populateLinkData() {
@@ -106,8 +135,25 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
     setValue("url", urlFromClipboard);
     setIsGettingTitle(false);
   }
+
+  function toggeleDialogDisplay(opened: boolean) {
+    if (opened) {
+      saveLink.reset();
+      setOpened(true);
+    } else {
+      if (link) {
+        setEditedLink(null);
+      } else {
+        setOpened(false);
+      }
+    }
+  }
+
   return (
-    <Dialog.Root onOpenChange={() => saveLink.reset()}>
+    <Dialog.Root
+      open={Boolean(link) || opened}
+      onOpenChange={toggeleDialogDisplay}
+    >
       {trigger}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black opacity-80" />
@@ -115,7 +161,7 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
           <div className="flex flex-col">
             <div className="flex flex-row justify-between">
               <Dialog.Title className="text-lg font-semibold text-gray-600">
-                Save a new link
+                {link ? "Update link" : "Save a new link"}
               </Dialog.Title>
               <Dialog.Close>
                 <button
@@ -134,18 +180,31 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
               placeholder="Enter the link title"
               {...register("title")}
               className="rounded-md border border-gray-400 p-2 text-sm"
+              value={!watch("title") ? link && link.title : watch("title")}
             />
             {errors.title && (
               <p className="rounded-md bg-red-50 p-1 text-xs text-red-500">
                 {errors.title.message}
               </p>
             )}
-            <input
-              type="url"
-              placeholder="Enter the link URL"
-              {...register("url")}
-              className="rounded-md border border-gray-400 p-2 text-sm"
-            />
+            {link ? (
+              <input
+                type="url"
+                placeholder="Enter the link URL"
+                {...register("url")}
+                className="rounded-md border border-gray-400 p-2 text-sm disabled:bg-gray-200"
+                value={link.url}
+                disabled
+              />
+            ) : (
+              <input
+                type="url"
+                placeholder="Enter the link URL"
+                {...register("url")}
+                className="rounded-md border border-gray-400 p-2 text-sm"
+                value={!watch("url") ? link && link.url : watch("url")}
+              />
+            )}
             {errors.url && (
               <p className="rounded-md bg-red-50 p-1 text-xs text-red-500">
                 {errors.url.message}
@@ -154,13 +213,24 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
             <Controller
               name="topic"
               control={control}
-              render={({ field }) => (
+              render={({ field: { onChange, onBlur, value, ref } }) => (
                 <AsyncCreatableSelect
-                  {...field}
+                  value={
+                    !value
+                      ? link &&
+                        link.topic && {
+                          label: link.topic.name,
+                          value: link.topic.name,
+                        }
+                      : value
+                  }
                   loadOptions={topicLoadOptions}
                   placeholder="Enter topic"
                   className="flex-1 text-sm"
                   name="topic"
+                  onChange={onChange}
+                  onBlur={onBlur}
+                  ref={ref}
                 />
               )}
             />
@@ -168,13 +238,25 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
             <Controller
               name="tags"
               control={control}
-              render={({ field }) => (
+              render={({ field: { onChange, onBlur, value, ref } }) => (
                 <AsyncCreatableSelect
-                  {...field}
+                  value={
+                    !value
+                      ? link &&
+                        link.tags &&
+                        link.tags.map((tag) => ({
+                          label: tag.name,
+                          value: tag.name,
+                        }))
+                      : value
+                  }
                   placeholder="Enter tags"
                   loadOptions={tagLoadOptions}
                   className="flex-1 text-sm"
                   name="tag"
+                  onChange={onChange}
+                  onBlur={onBlur}
+                  ref={ref}
                   isMulti
                 />
               )}
@@ -186,8 +268,7 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
             )}
             <div className="mt-4 flex items-center justify-between">
               <SubmitButton
-                success={saveLink.isSuccess}
-                isSaving={saveLink.isLoading}
+                isSaving={saveLink.isLoading || updateLink.isLoading}
               />
               {isGettingTitle && (
                 <div className="flex items-center space-x-2 rounded-md bg-blue-50">
@@ -206,9 +287,19 @@ export default function LinkDialog({ trigger }: { trigger: ReactElement }) {
                 Link had been saved.
               </p>
             )}
+            {updateLink.isSuccess && (
+              <p className="rounded-md bg-green-50 p-2 text-xs font-semibold text-green-700">
+                Link had been updated.
+              </p>
+            )}
             {saveLink.isError && (
               <p className="rounded-md bg-red-50 p-2 text-xs font-semibold text-red-700">
                 Link could not be saved due to an error.
+              </p>
+            )}
+            {updateLink.isError && (
+              <p className="rounded-md bg-red-50 p-2 text-xs font-semibold text-red-700">
+                Link could not be updated due to an error.
               </p>
             )}
           </div>

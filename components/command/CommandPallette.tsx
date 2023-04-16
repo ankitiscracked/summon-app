@@ -21,7 +21,7 @@ export default function CommandPallete({
 
   const { data, refetch, remove } = useApiQuery<FuzzyMultiSearchResult>(
     "command_search",
-    `/search/commandbar?q=${debouncedQuery}`,
+    `/search/commandbar?query=${debouncedQuery}`,
     {
       options: {
         enabled: !!debouncedQuery,

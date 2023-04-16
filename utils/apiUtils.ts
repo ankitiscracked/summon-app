@@ -41,11 +41,16 @@ export const getAllTags = async (inputValue: string, user: User) => {
   return options;
 };
 
-export const getLinkPayload = async (formData: LinkFormData) => {
+export const getLinkPayload = async (
+  formData: LinkFormData,
+  update: boolean
+) => {
   const payload = <LinkPayload>{};
 
   payload.title = formData.title;
-  payload.url = formData.url;
+  if (!update) {
+    payload.url = formData.url;
+  }
   if (formData.topic) payload.topic = formData.topic.value;
   if (formData.tags) payload.tags = formData.tags.map((tag) => tag.value);
 
