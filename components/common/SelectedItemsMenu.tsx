@@ -1,7 +1,31 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { CopyIcon, DotsHorizontalIcon, TrashIcon } from "@radix-ui/react-icons";
+import axios from "axios";
+import { SUMMON_API_BASE } from "../../utils/constants";
+import { Link, Session } from "../../utils/types";
+import { useAuth } from "../../utils/useAuth";
 
-export default function SelectedItemsMenu() {
+export default function SelectedItemsMenu({
+  items,
+}: {
+  items: Array<Link | Session>;
+}) {
+  const { user } = useAuth();
+
+  const links = items.filter((item) => item.itemType === "LINK") as Link[];
+
+  async function copyLinksToClipboard() {
+    navigator.clipboard.writeText(links.map((link) => link.url).join("\n"));
+    await axios.post(
+      `${SUMMON_API_BASE}/links/copied`,
+      { linkIds: links.map((link) => link.id) },
+      {
+        headers: { idToken: await user.getIdToken(true) },
+      }
+    );
+    alert("Links copied to the clipboard");
+  }
+
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger className="rounded-md px-2 py-1 outline-none hover:bg-gray-100 focus:outline-none">
@@ -21,7 +45,10 @@ export default function SelectedItemsMenu() {
             </button>
           </DropdownMenu.Item>
           <DropdownMenu.Item className="w-full outline-none hover:outline-none focus:outline-none">
-            <button className="flex w-full items-center space-x-2 rounded-md px-2 py-1 text-[13px] hover:bg-gray-100">
+            <button
+              className="flex w-full items-center space-x-2 rounded-md px-2 py-1 text-[13px] hover:bg-gray-100"
+              onClick={copyLinksToClipboard}
+            >
               <CopyIcon />
               <p>Copy link URLs</p>
             </button>

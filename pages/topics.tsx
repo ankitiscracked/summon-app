@@ -11,7 +11,7 @@ export default function Topics() {
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data } = useQuery(
-    "recentObjects",
+    "topics",
     async () => {
       const response = await axios.get(`${url}/topics/grouped`, {
         headers: {
@@ -53,6 +53,10 @@ export default function Topics() {
                           })
                         )}`}
                         className="inline-block rounded-sm bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
+                        style={{
+                          backgroundColor: topic.bgColor,
+                          color: topic.fgColor,
+                        }}
                       >
                         {topic.title}
                       </Link>

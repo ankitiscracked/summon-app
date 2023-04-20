@@ -17,12 +17,12 @@ export default function Layout({ children }) {
 
   return (
     <UserPreferenceContext.Provider value={data}>
-      <div className="flex justify-start">
+      <div className="flex">
         <ErrorBoundary FallbackComponent={Fallback}>
           <Sidebar />
         </ErrorBoundary>
 
-        <div className="flex w-full flex-col justify-start">
+        <div className="flex-1">
           <ErrorBoundary FallbackComponent={Fallback}>
             <Header setOpenCommandPallette={setOpenCommandPallette} />
           </ErrorBoundary>

@@ -3,7 +3,6 @@ import { ErrorBoundary } from "react-error-boundary";
 import { SIDEBAR_VISIBLE } from "../utils/constants";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import Fallback from "./common/Fallback";
-import HelpDropdown from "./common/HelpDropdown";
 import HomePageTabs from "./homepage/HomePageTabs";
 import TimeSaved from "./homepage/TimeSaved";
 

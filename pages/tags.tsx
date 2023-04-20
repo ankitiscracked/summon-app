@@ -49,6 +49,10 @@ export default function Tags() {
                           })
                         )}`}
                         className="inline-block rounded-sm bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
+                        style={{
+                          backgroundColor: tag.bgColor,
+                          color: tag.fgColor,
+                        }}
                       >
                         {tag.title}
                       </Link>

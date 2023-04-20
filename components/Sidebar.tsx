@@ -1,4 +1,5 @@
 import {
+  ClipboardCopyIcon,
   DoubleArrowLeftIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
@@ -22,38 +23,56 @@ export default function Sidebar() {
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
   return (
     <div
-      className={`w-1/5 bg-[#F8F8FA] p-4 font-sans text-sm ${
+      className={`fixed left-0 top-0 h-screen w-1/5 bg-[#F8F8FA] p-4 font-sans text-sm ${
         userPreferences && userPreferences[SIDEBAR_VISIBLE]
           ? "visible"
           : "hidden"
       }`}
     >
-      <div className="flex items-center justify-between">
-        <p className="text-base font-semibold text-gray-700">
-          {auth.user.displayName}
-        </p>
-        <button
-          className="rounded-md p-2 hover:bg-slate-200"
-          onClick={() =>
-            updateUserPreference.mutate({ name: SIDEBAR_VISIBLE, value: false })
-          }
-        >
-          <DoubleArrowLeftIcon />
-        </button>
-      </div>
-      <div className="mt-4 flex flex-col space-y-2">
-        <ErrorBoundary FallbackComponent={Fallback}>
-          <TopTags />
-        </ErrorBoundary>
+      <div className="flex-1">
+        <div className="flex items-center justify-between">
+          <p className="text-base font-semibold text-gray-700">
+            {auth.user.displayName}
+          </p>
+          <button
+            className="rounded-md p-2 hover:bg-slate-200"
+            onClick={() =>
+              updateUserPreference.mutate({
+                name: SIDEBAR_VISIBLE,
+                value: false,
+              })
+            }
+          >
+            <DoubleArrowLeftIcon />
+          </button>
+        </div>
+        <div className="mt-4 flex flex-col space-y-2">
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <TopTags />
+          </ErrorBoundary>
 
-        <ErrorBoundary FallbackComponent={Fallback}>
-          <TopTopics />
-        </ErrorBoundary>
-        <div className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200">
-          <MagnifyingGlassIcon className="h-4 w-4" />
-          <Link href="/searches">Saved Searches</Link>
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <TopTopics />
+          </ErrorBoundary>
+          <Link
+            href="/searches"
+            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
+          >
+            <MagnifyingGlassIcon className="h-4 w-4" />
+
+            <p>Saved Searches</p>
+          </Link>
+          <Link
+            href="/copiedLinks"
+            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
+          >
+            <ClipboardCopyIcon className="h-4 w-4" />
+
+            <p>Copied Links</p>
+          </Link>
         </div>
       </div>
+      <div></div>
     </div>
   );
 }

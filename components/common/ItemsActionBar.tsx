@@ -34,7 +34,7 @@ function Actions({
         <button className=" rounded-sm border px-2 py-1 text-sm font-semibold text-slate-600">
           Delete
         </button>
-        <SelectedItemsMenu />
+        <SelectedItemsMenu items={items} />
       </div>
     </div>
   );

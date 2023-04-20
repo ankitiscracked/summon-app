@@ -5,13 +5,14 @@ import { InboxItem } from "../../utils/types";
 import SelectedItemsMenu from "./SelectedItemsMenu";
 
 function Actions({
-  items,
+  inboxItems,
   setSelectedItems,
 }: {
-  items: InboxItem[];
+  inboxItems: InboxItem[];
   setSelectedItems: Dispatch<SetStateAction<InboxItem[]>>;
 }) {
   const { bulkRemoveFromInbox } = useBulkAddToInboxMutation();
+  const items = inboxItems.map((inboxItem) => inboxItem.item);
 
   return (
     <div
@@ -24,7 +25,7 @@ function Actions({
       <div className="ml-auto flex items-center space-x-2">
         <button
           onClick={() => {
-            bulkRemoveFromInbox.mutate(items);
+            bulkRemoveFromInbox.mutate(inboxItems);
             setSelectedItems([]);
           }}
           className=" rounded-sm border px-2 py-1 text-sm font-semibold text-slate-600"
@@ -34,7 +35,7 @@ function Actions({
         <button className=" rounded-sm border px-2 py-1 text-sm font-semibold text-slate-600">
           Add reminders
         </button>
-        <SelectedItemsMenu />
+        <SelectedItemsMenu items={items} />
       </div>
     </div>
   );
@@ -50,7 +51,7 @@ export default function InboxItemsActionBar({
   return (
     <>
       {createPortal(
-        <Actions items={items} setSelectedItems={setSelectedItems} />,
+        <Actions inboxItems={items} setSelectedItems={setSelectedItems} />,
         document.body
       )}
     </>

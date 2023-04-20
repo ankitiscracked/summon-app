@@ -20,12 +20,7 @@ export default function RecentTopics({
 }) {
   const [editedLink, setEditedLink] = useState<Link>();
   return (
-    <Accordion.Root
-      type="single"
-      defaultValue="item-0"
-      collapsible
-      className="mt-6"
-    >
+    <Accordion.Root type="multiple" className="mt-6">
       <div className="divide-y">
         {topics.map((topic, index) => (
           <Accordion.Item

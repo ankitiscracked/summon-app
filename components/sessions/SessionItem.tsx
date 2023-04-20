@@ -14,7 +14,7 @@ import { UserPreferenceContext } from "../../utils/renderUtils";
 import { ItemAction, SessionItemData } from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
-import LoadingSpinner from "../messages/LoadingSpinner";
+import SessionResumingMessage from "./SessionResumingMessage";
 
 export default function SessionItem({
   session,
@@ -26,27 +26,15 @@ export default function SessionItem({
   setEditedSession,
 }: SessionItemData) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
-  const [progress, setProgress] = useState(0);
   const userPreferences = useContext(UserPreferenceContext);
   const { user } = useAuth();
 
   useEffect(() => {
-    const timer = setTimeout(
-      () => setProgress((progress) => progress + 10),
-      50
-    );
-    return () => clearTimeout(timer);
-  }, [progress]);
-
-  useEffect(() => {
-    let timer;
     function onResumeSessionResponse(event) {
       if (
         event.data.type === "SUMMON_RESPONSE" &&
         event.data.status === "SUCCESS"
       ) {
-        console.log("session resumed successfully");
-        timer = setTimeout(() => setProgress(100), 2000);
         setIsSessionResuming(false);
       }
     }
@@ -54,7 +42,6 @@ export default function SessionItem({
 
     return () => {
       window.removeEventListener("message", onResumeSessionResponse);
-      clearTimeout(timer);
     };
   });
 
@@ -232,16 +219,7 @@ export default function SessionItem({
       </div>
 
       {isSessionResuming &&
-        createPortal(
-          <div
-            className="fixed bottom-0 right-0 mb-4 mr-16 flex 
-          justify-between space-x-4 rounded-md bg-blue-50 p-2 font-sans shadow-md"
-          >
-            <p className="font-semibold text-blue-700">Resuming session...</p>
-            <LoadingSpinner display={true} />
-          </div>,
-          document.body
-        )}
+        createPortal(<SessionResumingMessage />, document.body)}
     </div>
   );
 }

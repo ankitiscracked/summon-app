@@ -23,12 +23,7 @@ export default function RecentTags({
   const [editedLink, setEditedLink] = useState<Link>();
 
   return (
-    <Accordion.Root
-      className="mt-6"
-      type="single"
-      defaultValue="item-0"
-      collapsible
-    >
+    <Accordion.Root className="mt-6" type="multiple">
       <div className="divide-y">
         {tags.map((tag, index) => (
           <Accordion.Item value={`item-${index}`} key={tag.id}>

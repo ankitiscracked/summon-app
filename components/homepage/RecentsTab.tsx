@@ -45,94 +45,94 @@ export default function RecentsTab() {
     return <ErrorMessage itemTitle="recent" />;
   }
 
+  console.log("recent items: ", data);
+
   return (
     <>
       {data && (
-        <div>
-          <div className="mt-6 grid grid-cols-2 gap-16">
-            <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentItemsWidget
-                items={data.links}
-                itemTitle="Recent Links"
-                render={(links) =>
-                  links.map((l) => (
-                    <LinkItem
-                      link={l as Link}
-                      padding={3}
-                      key={l.id}
-                      setSelectedItems={setSelectedItems}
-                      isSelected={isSelected}
-                      setEditedLink={setEditedLink}
-                    />
-                  ))
-                }
-              />
-            </ErrorBoundary>
-
-            <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentItemsWidget
-                items={data.sessions}
-                itemTitle="Recent Sessions"
-                render={(sessions) =>
-                  sessions.map((s) => (
-                    <SessionItem
-                      session={s as Session}
-                      padding={3}
-                      key={s.id}
-                      setSelectedItems={setSelectedItems}
-                      isSelected={isSelected}
-                      setEditedSession={setEditedSession}
-                    />
-                  ))
-                }
-              />
-            </ErrorBoundary>
-
-            <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentItemsWidget
-                items={data.topics}
-                itemTitle="Recent Topics"
-                render={(topics) => (
-                  <RecentTopics
-                    topics={topics as TopicItem[]}
+        <div className="mt-6 mb-16 grid grid-cols-2 gap-16">
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <RecentItemsWidget
+              items={data.links}
+              itemTitle="Recent Links"
+              render={(links) =>
+                links.map((l) => (
+                  <LinkItem
+                    link={l as Link}
+                    padding={3}
+                    key={l.id}
                     setSelectedItems={setSelectedItems}
                     isSelected={isSelected}
+                    setEditedLink={setEditedLink}
                   />
-                )}
-              />
-            </ErrorBoundary>
-
-            <ErrorBoundary FallbackComponent={Fallback}>
-              <RecentItemsWidget
-                items={data.tags}
-                itemTitle="Recent Tags"
-                render={(tags) => (
-                  <RecentTags
-                    tags={tags as TagItem[]}
-                    setSelectedItems={setSelectedItems}
-                    isSelected={isSelected}
-                  />
-                )}
-              />
-            </ErrorBoundary>
-
-            <LinkDialog
-              link={editedLink}
-              setEditedLink={setEditedLink}
-            ></LinkDialog>
-
-            <SessionDialog
-              session={editedSession}
-              setEditedSession={setEditedSession}
+                ))
+              }
             />
+          </ErrorBoundary>
 
-            {selectedItems.length > 1 && (
-              <ItemsActionBar
-                items={selectedItems}
-                setSelectedItems={setSelectedItems}
-              />
-            )}
-          </div>
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <RecentItemsWidget
+              items={data.sessions}
+              itemTitle="Recent Sessions"
+              render={(sessions) =>
+                sessions.map((s) => (
+                  <SessionItem
+                    session={s as Session}
+                    padding={3}
+                    key={s.id}
+                    setSelectedItems={setSelectedItems}
+                    isSelected={isSelected}
+                    setEditedSession={setEditedSession}
+                  />
+                ))
+              }
+            />
+          </ErrorBoundary>
+
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <RecentItemsWidget
+              items={data.topics}
+              itemTitle="Recent Topics"
+              render={(topics) => (
+                <RecentTopics
+                  topics={topics as TopicItem[]}
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
+                />
+              )}
+            />
+          </ErrorBoundary>
+
+          <ErrorBoundary FallbackComponent={Fallback}>
+            <RecentItemsWidget
+              items={data.tags}
+              itemTitle="Recent Tags"
+              render={(tags) => (
+                <RecentTags
+                  tags={tags as TagItem[]}
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
+                />
+              )}
+            />
+          </ErrorBoundary>
+
+          <LinkDialog
+            link={editedLink}
+            setEditedLink={setEditedLink}
+          ></LinkDialog>
+
+          <SessionDialog
+            session={editedSession}
+            setEditedSession={setEditedSession}
+          />
+
+          {selectedItems.length > 1 && (
+            <ItemsActionBar
+              items={selectedItems}
+              setSelectedItems={setSelectedItems}
+            />
+          )}
         </div>
       )}
     </>
