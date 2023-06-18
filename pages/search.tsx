@@ -12,7 +12,7 @@ export default function Search() {
   const { data } = useApiQuery<SearchResult>(
     ["search", router.query],
     "/search",
-    { payload: filters }
+    { payload: { filters: filters } }
   );
 
   return (

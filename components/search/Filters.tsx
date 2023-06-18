@@ -14,7 +14,7 @@ export default function Filters({
     let top: Filter;
     let related: Filter[];
     if (filters && filters.length) top = filters[0];
-    if (filters.length > 1) related = filters.slice(1);
+    if (filters && filters.length > 1) related = filters.slice(1);
     return { top, related };
   }
 

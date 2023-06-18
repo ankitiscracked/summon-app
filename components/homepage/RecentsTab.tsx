@@ -28,7 +28,7 @@ export default function RecentsTab() {
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
   const { isLoading, error, data } = useApiQuery<RecentItems>(
     "recentItems",
-    "/recent/objects"
+    "/recent/items"
   );
 
   const isSelected = (item: Link | Session) => {
