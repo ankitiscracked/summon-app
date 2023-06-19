@@ -22,7 +22,7 @@ export default function Layout({ children }) {
           <Sidebar />
         </ErrorBoundary>
 
-        <div className="flex-1">
+        <div className="flex-1 transition-all duration-300 ease-in-out">
           <ErrorBoundary FallbackComponent={Fallback}>
             <Header setOpenCommandPallette={setOpenCommandPallette} />
           </ErrorBoundary>

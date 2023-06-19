@@ -13,7 +13,7 @@ export default function HomePage() {
     <div
       className={`${
         userPreferences && userPreferences[SIDEBAR_VISIBLE]
-          ? "ml-8 mr-8"
+          ? "ml-[260px] mr-8"
           : "mr-16 ml-24"
       } mt-16 flex flex-row space-x-8 font-sans`}
     >
