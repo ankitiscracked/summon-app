@@ -20,7 +20,7 @@ export default function RecentTopics({
 }) {
   const [editedLink, setEditedLink] = useState<Link>();
   return (
-    <Accordion.Root type="multiple" className="mt-6">
+    <Accordion.Root type="multiple" className="mt-2">
       <div className="divide-y">
         {topics.map((topic, index) => (
           <Accordion.Item
@@ -29,7 +29,7 @@ export default function RecentTopics({
             className="group"
           >
             <Accordion.Trigger
-              className="flex w-full items-center rounded-t-md py-3 px-2 text-sm
+              className="flex w-full items-center rounded-t-md py-3 px-4 text-sm
                   font-semibold text-gray-900 data-[state=open]:bg-gray-50"
             >
               <div className="flex flex-1 items-center justify-start space-x-4">

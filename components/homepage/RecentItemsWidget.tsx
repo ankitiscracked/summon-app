@@ -11,9 +11,9 @@ export default function RecentItemsWidget({
   itemTitle: string;
 }) {
   return (
-    <div>
-      <p className="text-base font-bold text-gray-700">{itemTitle}</p>
-      <div className="mt-6 flex flex-col divide-y">
+    <div className="rounded-md border border-orange-200 pt-4 shadow-sm">
+      <p className="pl-4 text-base font-bold text-gray-700">{itemTitle}</p>
+      <div className="mt-4 flex flex-col divide-y">
         {items.data && items.data.length > 0 ? (
           render(items.data)
         ) : (

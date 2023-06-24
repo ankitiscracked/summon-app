@@ -23,11 +23,14 @@ export default function RecentTags({
   const [editedLink, setEditedLink] = useState<Link>();
 
   return (
-    <Accordion.Root className="mt-6" type="multiple">
+    <Accordion.Root className="mt-2" type="multiple">
       <div className="divide-y">
         {tags.map((tag, index) => (
           <Accordion.Item value={`item-${index}`} key={tag.id}>
-            <Accordion.Trigger className="group flex w-full items-center py-3 text-sm font-semibold text-gray-900">
+            <Accordion.Trigger
+              className="group flex w-full items-center rounded-t-md py-3 px-4 text-sm
+                  font-semibold text-gray-900 data-[state=open]:bg-gray-50"
+            >
               <div className="flex flex-1 items-center justify-start space-x-4">
                 <HashtagIcon className="h-4 w-4" />
                 <p>{tag.title}</p>

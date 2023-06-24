@@ -7,8 +7,8 @@ export default function SettingsMenu() {
   const { user, logOut } = useAuth();
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        <Avatar.Root className="">
+      <DropdownMenu.Trigger className="rounded-full border border-orange-50">
+        <Avatar.Root>
           {user && (
             <>
               <Avatar.Image

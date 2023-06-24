@@ -50,7 +50,7 @@ export default function RecentsTab() {
   return (
     <>
       {data && (
-        <div className="mt-6 mb-16 grid grid-cols-2 gap-16">
+        <div className="mt-6 mb-16 grid grid-cols-2 gap-8">
           <ErrorBoundary FallbackComponent={Fallback}>
             <RecentItemsWidget
               items={data.links}

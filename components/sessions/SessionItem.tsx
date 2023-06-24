@@ -79,7 +79,7 @@ export default function SessionItem({
   }
 
   return (
-    <div className={`group flex hover:bg-gray-50 py-${padding} space-x-4 px-2`}>
+    <div className={`group flex hover:bg-gray-50 py-${padding} space-x-4 px-4`}>
       <div className="flex-1">
         <div className="flex flex-1 justify-between">
           <div className={`flex items-center space-x-4`}>

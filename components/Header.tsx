@@ -2,12 +2,9 @@ import {
   DoubleArrowRightIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
-import Image from "next/image";
-import Link from "next/link";
 import { useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useQueryClient } from "react-query";
-import summonLogo from "../public/Summon.png";
 import { SIDEBAR_VISIBLE } from "../utils/constants";
 import {
   UserPreferenceContext,
@@ -23,9 +20,9 @@ export default function Header({ setOpenCommandPallette }) {
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
 
   return (
-    <div className="mt-4 flex justify-between">
+    <div className="flex justify-between bg-amber-800 py-2">
       {userPreferences && !userPreferences[SIDEBAR_VISIBLE] && (
-        <div className="ml-24 flex items-center justify-end">
+        <div className="ml-8 flex items-center justify-end ">
           <button
             onClick={() =>
               updateUserPreference.mutate({
@@ -35,29 +32,29 @@ export default function Header({ setOpenCommandPallette }) {
             }
             className="flex items-center justify-center rounded-md p-2 text-center hover:bg-slate-200"
           >
-            <DoubleArrowRightIcon className="h-4 w-4 text-gray-800" />
+            <DoubleArrowRightIcon className="h-4 w-4 text-white" />
           </button>
         </div>
       )}
       <div className="mr-16 flex flex-1 items-center justify-center font-sans">
-        <Link href="/" className="text-2xl font-extrabold italic text-blue-600">
+        {/* <Link href="/">
           <Image src={summonLogo} alt="Summon Logo" width={36} height={36} />
-        </Link>
+        </Link> */}
         <button
           onClick={() => setOpenCommandPallette(true)}
-          className="ml-4 flex w-[40%] items-center justify-between rounded-lg bg-[#F3F3F3] p-2 focus:outline-none"
+          className="ml-4 flex w-[40%] items-center justify-between rounded-lg bg-white bg-opacity-30 p-1 focus:outline-none"
         >
-          <div className="ml-2 flex items-center ">
-            <MagnifyingGlassIcon className="h-5 w-5 text-slate-500" />
-            <p className="ml-2 text-base text-slate-500">
+          <div className="ml-2 flex items-center">
+            <MagnifyingGlassIcon className="h-5 w-5 text-white" />
+            <p className="ml-2 text-sm text-white">
               Search links, sessions, topics and tags
             </p>
           </div>
-          <div className="mx-0-2 space-x-2 text-xs font-semibold text-slate-500">
+          <div className="mx-0-2 space-x-2 text-xs font-semibold text-white">
             <span className="rounded-md border border-slate-300 px-1 py-0.5">
               Ctrl
             </span>
-            <span className="rounded-md border border-slate-300 px-1 py-0.5   ">
+            <span className="rounded-md border border-white px-1 py-0.5   ">
               K
             </span>
           </div>
@@ -65,7 +62,7 @@ export default function Header({ setOpenCommandPallette }) {
         <LinkDialog
           trigger={
             <LinkDialogTrigger>
-              <button className="ml-4 rounded-2xl bg-slate-600 px-4 py-1 text-sm text-white focus:outline-none">
+              <button className="ml-4 flex h-6 items-center rounded-2xl bg-orange-100 px-4 py-1 text-sm text-amber-700 focus:outline-none">
                 Add Link
               </button>
             </LinkDialogTrigger>

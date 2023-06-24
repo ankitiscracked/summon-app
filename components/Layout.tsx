@@ -33,7 +33,6 @@ export default function Layout({ children }) {
               setOpenCommandPallette={setOpenCommandPallette}
             />
           </ErrorBoundary>
-
           {children}
           <div className="fixed bottom-0 right-0 mr-4 mb-4 flex">
             <HelpDropdown />

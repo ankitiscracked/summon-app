@@ -22,4 +22,6 @@ export const featureCopy = [
 ];
 
 export const purpose =
-  "Curent curation tools are optimized for saving content but they are very bad at quickly accessing what you are looking for. Summon grew out of that pain point. Every feature is optimized to find any web resource that you've ever saved as quickly as possible.";
+  "Most curation tools only foucs on the curation part but not enough on the searching part. \
+  We end up collecting a lot of things only to be overwhelmed by it but resorting back to uncurated browsing. \
+  Summon is painstakingly desing to solve the search problem.";

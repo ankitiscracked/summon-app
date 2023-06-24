@@ -13,11 +13,11 @@ export default function HomePage() {
     <div
       className={`${
         userPreferences && userPreferences[SIDEBAR_VISIBLE]
-          ? "ml-[260px] mr-8"
-          : "mr-16 ml-24"
+          ? "ml-[260px] mr-4"
+          : "mr-8 ml-8"
       } mt-16 flex flex-row space-x-8 font-sans`}
     >
-      <div className=" flex h-screen w-[70%] flex-col">
+      <div className=" flex h-screen w-[72%] flex-col">
         <HomePageTabs />
       </div>
       <div className="flex flex-col">

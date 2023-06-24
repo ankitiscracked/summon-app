@@ -23,7 +23,7 @@ export default function Sidebar() {
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
   return (
     <div
-      className={`fixed left-0 top-0 h-screen w-[240px] bg-[#F8F8FA] p-4 font-sans text-sm transition-all duration-300 ease-in-out ${
+      className={`fixed left-0 top-0 h-screen w-[240px] bg-orange-50 p-4 font-sans text-sm transition-all duration-300 ease-in-out ${
         userPreferences && userPreferences[SIDEBAR_VISIBLE]
           ? "visible"
           : "hidden"

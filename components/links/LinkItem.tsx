@@ -49,7 +49,7 @@ export default function LinkItem({
   }
 
   return (
-    <div className={`group flex space-x-4 py-${padding} px-2 hover:bg-gray-50`}>
+    <div className={`group flex space-x-4 py-${padding} px-4 hover:bg-gray-50`}>
       <div
         className={`${
           userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW
