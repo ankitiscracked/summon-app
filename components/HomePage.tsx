@@ -2,12 +2,14 @@ import { useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { SIDEBAR_VISIBLE } from "../utils/constants";
 import { UserPreferenceContext } from "../utils/renderUtils";
+import { useLoadSearchIndexes } from "../utils/searchUtils";
 import Fallback from "./common/Fallback";
 import HomePageTabs from "./homepage/HomePageTabs";
 import TimeSaved from "./homepage/TimeSaved";
 
 export default function HomePage() {
   const userPreferences = useContext(UserPreferenceContext);
+  useLoadSearchIndexes();
 
   return (
     <div

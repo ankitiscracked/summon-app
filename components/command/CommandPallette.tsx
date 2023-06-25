@@ -9,6 +9,7 @@ import {
   Link,
 } from "../../utils/types";
 import CommandResults from "./CommandResults";
+import { searchIndex } from "../../utils/searchUtils";
 
 export default function CommandPallete({
   openCommandPallette,
@@ -18,6 +19,7 @@ export default function CommandPallete({
 
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 300);
+  const [results, setResults] = useState<FuzzyMultiSearchResult>({});
 
   const { data, refetch, remove } = useApiQuery<FuzzyMultiSearchResult>(
     "command_search",
@@ -47,8 +49,14 @@ export default function CommandPallete({
 
   useEffect(
     () => {
+      async function getSearchResults() {
+        const searchResults = await searchIndex(debouncedQuery);
+        console.log("search results: ", searchResults);
+        setResults(searchResults);
+      }
+
       if (debouncedQuery) {
-        refetch();
+        getSearchResults();
       }
     },
     [debouncedQuery] // Only call effect if debounced search term changes
@@ -103,7 +111,7 @@ export default function CommandPallete({
           placeholder="Search links, sessions, topics and tags"
           onChange={(event) => setQuery(event.target.value)}
         />
-        {data && <CommandResults commandResults={data} />}
+        {results && <CommandResults commandResults={results} />}
       </Combobox>
     </Dialog>
   );

@@ -40,7 +40,7 @@ export default function TopTopics() {
                         href={`/search?filter=${encodeURIComponent(
                           JSON.stringify({
                             type: "Topic",
-                            value: { title: `${topic.id}` },
+                            value: { title: `${topic.title}` },
                           })
                         )}`}
                         className="rounded-md bg-blue-200 px-2 py-0.5 text-xs font-semibold"

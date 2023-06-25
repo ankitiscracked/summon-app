@@ -40,8 +40,6 @@ export default function CopiedLinks() {
     return <ErrorMessage itemTitle="copied links" />;
   }
 
-  console.log("data:", data);
-
   return (
     <>
       {user && (

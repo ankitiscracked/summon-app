@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { featureCopy } from "../../data/homepage";
+import { featureShowcase, moreFeatures } from "../../data/homepage";
 import Home from "../../pages";
 import { useAuth } from "../../utils/useAuth";
 import PublicFooter from "../common/PublicFooter";
@@ -32,7 +32,7 @@ function WhySummon() {
   );
 }
 
-function FeatureCard({ direction, content }) {
+function FeatureCard({ direction, feature }) {
   return (
     <div className="mt-32 flex h-96 w-full space-x-16 rounded-lg border border-orange-200 shadow-md">
       {direction === "left" ? (
@@ -43,24 +43,18 @@ function FeatureCard({ direction, content }) {
 
           <div className="flex flex-1 flex-col space-y-2 pt-8">
             <p className="text-3xl font-semibold text-amber-800">
-              Dashboard for your fav links
+              {feature.header}
             </p>
-            <p className="text-gray-500">
-              You fav links should be neat, organized and should be there when
-              you open the app
-            </p>
+            <p className="text-gray-500">{feature.description}</p>
           </div>
         </>
       ) : (
         <>
           <div className="flex flex-1 flex-col space-y-2 pl-16 pt-8">
             <p className="text-3xl font-semibold text-amber-800">
-              Dashboard for your fav links
+              {feature.header}
             </p>
-            <p className="text-gray-500">
-              You fav links should be neat, organized and should be there when
-              you open the app
-            </p>
+            <p className="text-gray-500">{feature.description}</p>
           </div>
           <div className="relative flex-1">
             <Image src={summonDashboardImage} alt="Feature image" fill />
@@ -107,65 +101,36 @@ export default function LandingPage() {
         </div>
         <WhySummon />
 
-        {featureCopy.map((copy, i) => (
+        {featureShowcase.map((feature, i) => (
           <FeatureCard
             direction={i % 2 === 0 ? "left" : "right"}
-            content={copy}
+            feature={feature}
             key={i}
           />
         ))}
 
-        <div className="mx-auto mt-24 flex flex-wrap space-x-8">
-          <div className="w-64 bg-amber-100 p-2">
-            <p className="text-lg font-semibold text-amber-800">
-              another feature
-            </p>
-            <p>smol feature description</p>
-          </div>
-
-          <div className="w-64 bg-amber-100 p-2">
-            <p className="text-lg font-semibold text-amber-800">
-              another feature
-            </p>
-            <p>smol feature description</p>
-          </div>
-
-          <div className="w-64 bg-amber-100 p-2">
-            <p className="text-lg font-semibold text-amber-800">
-              another feature
-            </p>
-            <p>smol feature description</p>
-          </div>
-
-          <div className="w-64 bg-amber-100 p-2">
-            <p className="text-lg font-semibold text-amber-800">
-              another feature
-            </p>
-            <p>smol feature description</p>
-          </div>
+        <div className="mx-auto mt-24 flex space-x-8">
+          {moreFeatures.slice(0, 4).map((feature, i) => (
+            <div
+              className="w-64 rounded-md border border-orange-200 bg-amber-100 p-2 text-center"
+              key={i}
+            >
+              <p className="font-semibold text-amber-800">another feature</p>
+              <p className="text-sm text-gray-600">smol feature description</p>
+            </div>
+          ))}
         </div>
 
-        <div className="mx-auto mt-8 flex flex-wrap space-x-8">
-          <div className="w-64 bg-amber-100 p-2">
-            <p className="text-lg font-semibold text-amber-800">
-              another feature
-            </p>
-            <p>smol feature description</p>
-          </div>
-
-          <div className="w-64 bg-amber-100 p-2">
-            <p className="text-lg font-semibold text-amber-800">
-              another feature
-            </p>
-            <p>smol feature description</p>
-          </div>
-
-          <div className="w-64 bg-amber-100 p-2">
-            <p className="text-lg font-semibold text-amber-800">
-              another feature
-            </p>
-            <p>smol feature description</p>
-          </div>
+        <div className="mx-auto mt-16 flex flex-wrap space-x-8">
+          {moreFeatures.slice(5, 8).map((feature, i) => (
+            <div
+              className="w-64 rounded-md border border-orange-200 bg-amber-100 p-2 text-center"
+              key={i}
+            >
+              <p className="font-semibold text-amber-800">another feature</p>
+              <p className="text-sm text-gray-600">smol feature description</p>
+            </div>
+          ))}
         </div>
 
         <div className="mt-24 mb-16 flex flex-col items-center space-y-8 ">

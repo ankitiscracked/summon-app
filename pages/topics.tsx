@@ -32,7 +32,6 @@ export default function Topics() {
   if (error) {
     return <ErrorMessage itemTitle="topics" />;
   }
-  console.log("data: ", data);
   return (
     <>
       {user && (

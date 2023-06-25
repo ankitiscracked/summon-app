@@ -45,8 +45,6 @@ export default function RecentsTab() {
     return <ErrorMessage itemTitle="recent" />;
   }
 
-  console.log("recent items: ", data);
-
   return (
     <>
       {data && (
