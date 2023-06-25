@@ -14,7 +14,7 @@ export default function CommandResults({
     <div className="flex flex-col">
       <Combobox.Options
         static
-        className="max-h-96 overflow-y-auto scroll-smooth py-4 text-sm"
+        className="max-h-[500px] overflow-y-auto scroll-smooth py-4 text-sm"
       >
         {commandResults.links &&
           commandResults.links.map((link) => (
