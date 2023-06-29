@@ -2,14 +2,8 @@ import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import axios from "axios";
-import { useContext } from "react";
-import {
-  CARD_VIEW,
-  HOMEPAGE_ITEM_VIEW,
-  LINK,
-  SUMMON_API_BASE,
-} from "../../utils/constants";
-import { UserPreferenceContext } from "../../utils/renderUtils";
+import Link from "next/link";
+import { CARD_VIEW, LINK, SUMMON_API_BASE } from "../../utils/constants";
 import { ItemAction, LinkItemData } from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
@@ -23,9 +17,9 @@ export default function LinkItem({
   setSelectedItems,
   isSelected,
   setEditedLink,
+  viewType,
 }: LinkItemData) {
   const { user } = useAuth();
-  const userPreferences = useContext(UserPreferenceContext);
 
   async function logLinkOpenAction() {
     const itemActionPayload: ItemAction = {
@@ -52,9 +46,7 @@ export default function LinkItem({
     <div className={`group flex space-x-4 py-${padding} px-4 hover:bg-gray-50`}>
       <div
         className={`${
-          userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW
-            ? "flex flex-1 items-center"
-            : "flex-1"
+          viewType !== CARD_VIEW ? "flex flex-1 items-center" : "flex-1"
         } `}
       >
         <div className="flex items-center space-x-4">
@@ -90,8 +82,7 @@ export default function LinkItem({
               <Favicon link={link} />
             </div>
           </div>
-          {userPreferences &&
-          userPreferences[HOMEPAGE_ITEM_VIEW] !== CARD_VIEW ? (
+          {viewType !== CARD_VIEW ? (
             <a
               href={link.url}
               target="_blank"
@@ -107,60 +98,71 @@ export default function LinkItem({
           )}
         </div>
 
-        {userPreferences &&
-          userPreferences[HOMEPAGE_ITEM_VIEW] === CARD_VIEW && (
-            <>
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noreferrer"
-                className="m-0 overflow-hidden text-clip text-xs text-gray-600"
-              >
-                {link.url}
-              </a>
-              <div
-                className={`flex ${
-                  viewContext === "LINK"
-                    ? "flex-row items-center space-x-2"
-                    : "flex-col space-y-2"
-                } pt-2`}
-              >
-                {link.topic && (
-                  <p className="text-xs">
-                    In:{" "}
-                    <span
-                      className="ml-2 rounded-sm px-1 text-xs"
-                      style={{
-                        backgroundColor: link.topic.bgColor,
-                        color: link.topic.fgColor,
-                      }}
-                    >
-                      {link.topic.name}
-                    </span>
-                  </p>
-                )}
-                {link.tags && (
-                  <div className="flex space-x-2 text-xs">
-                    <p className="text-xs">Under:</p>
-                    <div className="flex space-x-1">
-                      {link.tags.map((tag, i) => (
-                        <span
-                          className="rounded-sm px-1 text-xs"
-                          style={{
-                            backgroundColor: tag.bgColor,
-                            color: tag.fgColor,
-                          }}
-                          key={i}
-                        >
-                          {tag.name}
-                        </span>
-                      ))}
-                    </div>
+        {viewType === CARD_VIEW && (
+          <>
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noreferrer"
+              className="m-0 overflow-hidden text-clip text-xs text-gray-600"
+            >
+              {link.url}
+            </a>
+            <div
+              className={`flex ${
+                viewContext === "LINK"
+                  ? "flex-row items-center space-x-2"
+                  : "flex-col space-y-2"
+              } pt-2`}
+            >
+              {link.topic && (
+                <p className="text-xs">
+                  In:{" "}
+                  <Link
+                    className="ml-2 rounded-sm px-1 text-xs"
+                    style={{
+                      backgroundColor: link.topic.bgColor,
+                      color: link.topic.fgColor,
+                    }}
+                    href={`/search?filter=${encodeURIComponent(
+                      JSON.stringify({
+                        type: "Topic",
+                        value: { title: `${link.topic.name}` },
+                      })
+                    )}`}
+                  >
+                    {link.topic.name}
+                  </Link>
+                </p>
+              )}
+              {link.tags && (
+                <div className="flex space-x-2 text-xs">
+                  <p className="text-xs">Under:</p>
+                  <div className="flex space-x-1">
+                    {link.tags.map((tag, i) => (
+                      <Link
+                        className="rounded-sm px-1 text-xs"
+                        style={{
+                          backgroundColor: tag.bgColor,
+                          color: tag.fgColor,
+                        }}
+                        key={i}
+                        href={`/search?filter=${encodeURIComponent(
+                          JSON.stringify({
+                            type: "Tag",
+                            value: { title: `${tag.name}` },
+                          })
+                        )}`}
+                      >
+                        {tag.name}
+                      </Link>
+                    ))}
                   </div>
-                )}
-              </div>
-            </>
-          )}
+                </div>
+              )}
+            </div>
+          </>
+        )}
       </div>
       <div className="flex flex-col items-center justify-between space-y-2">
         <ItemDropdownMenu

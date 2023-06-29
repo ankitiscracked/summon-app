@@ -199,6 +199,7 @@ export type LinkItemData = {
   setSelectedItems?: SelectItemsAction;
   isSelected?: IsItemSelected;
   setEditedLink?: EditedLinkAction;
+  viewType: string;
 };
 
 export type SessionItemData = {
@@ -209,6 +210,7 @@ export type SessionItemData = {
   setSelectedItems?: SelectItemsAction;
   isSelected?: IsItemSelected;
   setEditedSession?: EditedSessionAction;
+  viewType: string;
 };
 
 export type ItemDropdown = {
@@ -343,3 +345,12 @@ export interface ItemActionsQuery {
 }
 
 export type ItemActionResult = Record<TimeRange, string>;
+
+export type NoteType = "LINK" | "SESSION" | "LINK_BUNDLE";
+
+export interface Note {
+  content: string;
+  createdOn: string;
+  updatedOn: string;
+  type: NoteType;
+}

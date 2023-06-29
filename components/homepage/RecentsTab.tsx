@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { useApiQuery } from "../../utils/renderUtils";
+import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 import {
   Link,
   LinkOrSessionArray,
@@ -21,6 +21,7 @@ import SessionItem from "../sessions/SessionItem";
 import RecentItemsWidget from "./RecentItemsWidget";
 import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
+import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 
 export default function RecentsTab() {
   const [editedLink, setEditedLink] = useState<Link>();
@@ -30,6 +31,8 @@ export default function RecentsTab() {
     "recentItems",
     "/recent/items"
   );
+
+  const userPreferences = useContext(UserPreferenceContext);
 
   const isSelected = (item: Link | Session) => {
     return Boolean(
@@ -62,6 +65,7 @@ export default function RecentsTab() {
                     setSelectedItems={setSelectedItems}
                     isSelected={isSelected}
                     setEditedLink={setEditedLink}
+                    viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
                   />
                 ))
               }
@@ -81,6 +85,7 @@ export default function RecentsTab() {
                     setSelectedItems={setSelectedItems}
                     isSelected={isSelected}
                     setEditedSession={setEditedSession}
+                    viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
                   />
                 ))
               }

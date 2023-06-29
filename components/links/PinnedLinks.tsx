@@ -1,5 +1,5 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   IsItemSelected,
   Link,
@@ -7,6 +7,8 @@ import {
   SelectItemsAction,
 } from "../../utils/types";
 import LinkItem from "./LinkItem";
+import { UserPreferenceContext } from "../../utils/renderUtils";
+import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 
 export default function PinnedLinks({
   pinned,
@@ -18,6 +20,7 @@ export default function PinnedLinks({
   isSelected: IsItemSelected;
 }) {
   const [editedLink, setEditedLink] = useState<Link>();
+  const userPreferences = useContext(UserPreferenceContext);
 
   return (
     <>
@@ -37,6 +40,7 @@ export default function PinnedLinks({
               setSelectedItems={setSelectedItems}
               isSelected={isSelected}
               setEditedLink={setEditedLink}
+              viewType={userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW]}
             />
           ))}
       </div>

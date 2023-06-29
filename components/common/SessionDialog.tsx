@@ -78,7 +78,6 @@ export default function SessionDialog({
 
   function toggeleDialogDisplay(opened: boolean) {
     if (opened) {
-      console.log(updateSession.status);
       updateSession.reset();
     } else {
       if (session) {

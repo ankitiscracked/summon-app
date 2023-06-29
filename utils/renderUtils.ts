@@ -20,7 +20,9 @@ type OptionsAndPayload = {
   payload?: any;
 };
 
-export const UserPreferenceContext = createContext<Record<string, any>>(null);
+export const UserPreferenceContext = createContext<Record<string, any>>({
+  searchResultItemView: "LIST",
+});
 
 export const useDebounce = (value: string, delay: number) => {
   const [debouncedValue, setDebouncedValue] = useState(value);

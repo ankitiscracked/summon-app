@@ -129,7 +129,7 @@ export default function LinkDialog({
         const metadata = result.data as LinkMetadata;
         setValue("title", metadata.title);
       } catch (error) {
-        console.log("error fetching link metadata");
+        console.log(error);
       }
     }
     setValue("url", urlFromClipboard);

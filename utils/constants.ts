@@ -11,6 +11,7 @@ export const SESSIONS_CONTEXT = "Sessions";
 export const SUMMON_API_BASE = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
 
 export const HOMEPAGE_ITEM_VIEW = "homepageItemView";
+export const SEARCH_RESULT_ITEM_VIEW = "searchResultItemView";
 export const SIDEBAR_VISIBLE = "sidebarVisible";
 export const LIST_VIEW = "LIST";
 export const CARD_VIEW = "CARD";

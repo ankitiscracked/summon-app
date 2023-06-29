@@ -1,17 +1,19 @@
 import axios from "axios";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { useQuery } from "react-query";
 import Layout from "../components/Layout";
 import LinkItem from "../components/links/LinkItem";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
-import { SUMMON_API_BASE } from "../utils/constants";
+import { HOMEPAGE_ITEM_VIEW, SUMMON_API_BASE } from "../utils/constants";
 import { Link, LinkOrSessionArray, Session } from "../utils/types";
 import { useAuth } from "../utils/useAuth";
+import { UserPreferenceContext } from "../utils/renderUtils";
 
 export default function CopiedLinks() {
   const { user } = useAuth();
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
+  const userPreferences = useContext(UserPreferenceContext);
 
   const { isLoading, error, data } = useQuery(
     "copiedLinks",
@@ -60,6 +62,9 @@ export default function CopiedLinks() {
                         padding={1}
                         setSelectedItems={setSelectedItems}
                         isSelected={isSelected}
+                        viewType={
+                          userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW]
+                        }
                       />
                     ))}
                   </div>

@@ -9,6 +9,7 @@ import TimeSaved from "./homepage/TimeSaved";
 
 export default function HomePage() {
   const userPreferences = useContext(UserPreferenceContext);
+  console.log("preferences: ", userPreferences);
   useLoadSearchIndexes();
 
   return (

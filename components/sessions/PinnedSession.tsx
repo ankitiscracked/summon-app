@@ -6,6 +6,9 @@ import {
   Session,
 } from "../../utils/types";
 import SessionItem from "./SessionItem";
+import { useContext } from "react";
+import { UserPreferenceContext } from "../../utils/renderUtils";
+import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 
 export default function PinnedSessions({
   pinned,
@@ -16,6 +19,8 @@ export default function PinnedSessions({
   setSelectedItems?: SelectItemsAction;
   isSelected: IsItemSelected;
 }) {
+  const userPreferences = useContext(UserPreferenceContext);
+
   return (
     <>
       <div className="flex items-center space-x-3">
@@ -33,6 +38,7 @@ export default function PinnedSessions({
               viewContext="SESSION"
               setSelectedItems={setSelectedItems}
               isSelected={isSelected}
+              viewType={userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW]}
             />
           ))}
       </div>

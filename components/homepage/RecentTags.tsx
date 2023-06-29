@@ -1,7 +1,7 @@
 import { HashtagIcon } from "@heroicons/react/24/solid";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   IsItemSelected,
   Link,
@@ -10,6 +10,8 @@ import {
 } from "../../utils/types";
 import LinkItem from "../links/LinkItem";
 import SessionItem from "../sessions/SessionItem";
+import { UserPreferenceContext } from "../../utils/renderUtils";
+import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 
 export default function RecentTags({
   tags,
@@ -21,6 +23,7 @@ export default function RecentTags({
   isSelected: IsItemSelected;
 }) {
   const [editedLink, setEditedLink] = useState<Link>();
+  const userPreferences = useContext(UserPreferenceContext);
 
   return (
     <Accordion.Root className="mt-2" type="multiple">
@@ -50,6 +53,7 @@ export default function RecentTags({
                         setSelectedItems={setSelectedItems}
                         isSelected={isSelected}
                         setEditedLink={setEditedLink}
+                        viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
                       />
                     ))}
                   </div>
@@ -66,6 +70,7 @@ export default function RecentTags({
                         key={session.id}
                         setSelectedItems={setSelectedItems}
                         isSelected={isSelected}
+                        viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
                       />
                     ))}
                   </div>

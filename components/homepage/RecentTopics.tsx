@@ -1,6 +1,6 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon, TargetIcon } from "@radix-ui/react-icons";
-import { useState } from "react";
+import { useContext, useState } from "react";
 import {
   IsItemSelected,
   Link,
@@ -8,6 +8,8 @@ import {
   TopicItem,
 } from "../../utils/types";
 import LinkItem from "../links/LinkItem";
+import { UserPreferenceContext } from "../../utils/renderUtils";
+import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 
 export default function RecentTopics({
   topics,
@@ -18,6 +20,7 @@ export default function RecentTopics({
   setSelectedItems?: SelectItemsAction;
   isSelected: IsItemSelected;
 }) {
+  const userPreferences = useContext(UserPreferenceContext);
   const [editedLink, setEditedLink] = useState<Link>();
   return (
     <Accordion.Root type="multiple" className="mt-2">
@@ -52,6 +55,7 @@ export default function RecentTopics({
                     setSelectedItems={setSelectedItems}
                     isSelected={isSelected}
                     setEditedLink={setEditedLink}
+                    viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
                   />
                 ))}
               </div>
