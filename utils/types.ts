@@ -200,6 +200,7 @@ export type LinkItemData = {
   isSelected?: IsItemSelected;
   setEditedLink?: EditedLinkAction;
   viewType: string;
+  setLinkForNotes?: Dispatch<SetStateAction<Link>>;
 };
 
 export type SessionItemData = {

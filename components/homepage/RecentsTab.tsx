@@ -22,8 +22,10 @@ import RecentItemsWidget from "./RecentItemsWidget";
 import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
 import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import NotesDialog from "../common/NotesDialog";
 
 export default function RecentsTab() {
+  const [linkForNotes, setLinkForNotes] = useState<Link>();
   const [editedLink, setEditedLink] = useState<Link>();
   const [editedSession, setEditedSession] = useState<Session>();
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
@@ -66,6 +68,7 @@ export default function RecentsTab() {
                     isSelected={isSelected}
                     setEditedLink={setEditedLink}
                     viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
+                    setLinkForNotes={setLinkForNotes}
                   />
                 ))
               }
@@ -129,6 +132,8 @@ export default function RecentsTab() {
             session={editedSession}
             setEditedSession={setEditedSession}
           />
+
+          {linkForNotes && <NotesDialog link={linkForNotes} />}
 
           {selectedItems.length > 1 && (
             <ItemsActionBar

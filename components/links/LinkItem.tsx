@@ -1,6 +1,6 @@
 import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import * as Checkbox from "@radix-ui/react-checkbox";
-import { CheckIcon } from "@radix-ui/react-icons";
+import { CheckIcon, FileTextIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
 import { CARD_VIEW, LINK, SUMMON_API_BASE } from "../../utils/constants";
@@ -18,6 +18,7 @@ export default function LinkItem({
   isSelected,
   setEditedLink,
   viewType,
+  setLinkForNotes,
 }: LinkItemData) {
   const { user } = useAuth();
 
@@ -170,11 +171,18 @@ export default function LinkItem({
           itemType="LINK"
           viewContext={viewContext}
         ></ItemDropdownMenu>
-        <button
+        {/* <button
           onClick={() => setEditedLink(link)}
           className="invisible group-hover:visible"
         >
           <PencilSquareIcon className="h-3.5 w-3.5" />
+        </button> */}
+
+        <button
+          onClick={() => setLinkForNotes(link)}
+          className="invisible group-hover:visible"
+        >
+          <FileTextIcon className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

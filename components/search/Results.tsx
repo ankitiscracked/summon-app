@@ -75,3 +75,4 @@ export default function Results({
 // add annotation functionality
 // add themes functionality
 // themes can have a collection of annotated links. an annotation can link to another annotation.
+// use the radix aspect ratio primitive to display images in variable aspect ratios when the image only filter is selected.
