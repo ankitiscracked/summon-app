@@ -1,23 +1,20 @@
-import { Cross1Icon } from "@radix-ui/react-icons";
-import { Link } from "../../utils/types";
 import * as Dialog from "@radix-ui/react-dialog";
+import { Cross1Icon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
-import Editor from "../notes/NotesEditor";
+import { Link } from "../../utils/types";
 import NotesEditor from "../notes/NotesEditor";
+import { EditedLinkAction } from "../../utils/types";
 
-export default function NotesDialog({ link }: { link: Link }) {
-  const [open, setOpen] = useState(false);
-  const [selectedContent, setSelectedContent] = useState("");
+export default function NotesDialog({
+  link,
+  setEditedLink,
+}: {
+  link: Link;
+  setEditedLink: EditedLinkAction;
+}) {
+  const [opened, setOpened] = useState(false);
 
   const iframeRef = useRef();
-
-  useEffect(() => {
-    setOpen(true);
-  }, [link]);
-
-  function closeDialog() {
-    setOpen(false);
-  }
 
   function handleSelection() {
     const iframeDocument = this.iframeRef.current.contentDocument;
@@ -26,14 +23,26 @@ export default function NotesDialog({ link }: { link: Link }) {
   }
 
   return (
-    <Dialog.Root open={open}>
+    <Dialog.Root
+      open={Boolean(link) || opened}
+      onOpenChange={(open) => {
+        if (open) {
+          setOpened(true);
+        } else {
+          setEditedLink(null);
+          setOpened(false);
+        }
+      }}
+    >
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black opacity-50"></Dialog.Overlay>
         <Dialog.Content className="fixed top-[50%] left-[50%] flex h-[90%] w-[95%] translate-x-[-50%] translate-y-[-50%] flex-col rounded-md bg-white font-sans focus:outline-none">
           <div className="flex justify-end p-2">
-            <button onClick={closeDialog}>
-              <Cross1Icon />
-            </button>
+            <Dialog.Close>
+              <button>
+                <Cross1Icon />
+              </button>
+            </Dialog.Close>
           </div>
           <div className="flex flex-1 rounded-md">
             <div className="w-1/2 rounded-md border-y">
@@ -45,7 +54,7 @@ export default function NotesDialog({ link }: { link: Link }) {
                 onMouseUp={handleSelection}
               ></iframe>
             </div>
-            <NotesEditor />
+            <NotesEditor linkId={link.id} />
           </div>
         </Dialog.Content>
       </Dialog.Portal>

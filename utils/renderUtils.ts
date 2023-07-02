@@ -336,3 +336,14 @@ export const useSessionMutation = (queryClient: QueryClient) => {
 
   return { updateSession };
 };
+
+export const useNoteMutation = () => {
+  const { user } = useAuth();
+  const addNote = useMutation({
+    mutationFn: async (note: any) => {
+      axios.put(`${SUMMON_API_BASE}/notes`, note, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+  });
+};

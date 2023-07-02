@@ -13,14 +13,19 @@ declare module "slate" {
   }
 }
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Element, Editor, Transforms, createEditor } from "slate";
 import { Editable, Slate, withReact } from "slate-react";
+import { useApiQuery, useNoteMutation } from "../../utils/renderUtils";
+import axios from "axios";
+import { SUMMON_API_BASE } from "../../utils/constants";
+import { useAuth } from "../../utils/useAuth";
+import LoadingSpinner from "../messages/LoadingSpinner";
 
 const initialValue: Descendant[] = [
   {
     type: "paragraph",
-    children: [{ text: "A line of text in a paragraph.\n\n" }],
+    children: [{ text: "" }],
   },
 ];
 
@@ -55,8 +60,24 @@ function toggleCodeBlock(editor: BaseEditor & ReactEditor) {
   );
 }
 
-export default function NotesEditor() {
+export default function NotesEditor({ linkId }: { linkId: string }) {
   const [editor] = useState(() => withReact(createEditor()));
+  const { user } = useAuth();
+  const [isNoteSaving, setIsNoteSaving] = useState(false);
+
+  const { data } = useApiQuery<{ note: Array<Descendant> }>(
+    ["notes", linkId],
+    `/notes/${linkId}`
+  );
+
+  useEffect(() => {
+    if (data) {
+      // Update the editor value with the received content
+      Transforms.select(editor, []);
+      Transforms.delete(editor);
+      Transforms.insertNodes(editor, data.note, { at: [0, 0] });
+    }
+  }, [data]);
 
   const renderElement = useCallback((props) => {
     switch (props.element.type) {
@@ -71,9 +92,25 @@ export default function NotesEditor() {
     return <Leaf {...props} />;
   }, []);
 
+  async function saveNote(value: any) {
+    try {
+      setIsNoteSaving(true);
+      const note = { note: value, linkId: linkId };
+      console.log("notes payload: ", note);
+      await axios.post(`${SUMMON_API_BASE}/notes`, note, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+      setIsNoteSaving(false);
+      alert("Note saved");
+    } catch (error) {
+      setIsNoteSaving(false);
+      alert("Couldn't saved note");
+    }
+  }
+
   return (
     <div className="flex h-full w-1/2 flex-col font-serif">
-      <Slate editor={editor} initialValue={initialValue}>
+      <Slate editor={editor} initialValue={(data && data.note) || initialValue}>
         <Editable
           className="flex-1 border p-3 text-gray-700 outline-none"
           renderElement={renderElement}
@@ -97,9 +134,13 @@ export default function NotesEditor() {
         />
       </Slate>
       <div className="flex justify-end p-2">
-        <button className="rounded-full border bg-orange-50 px-2 text-amber-800 hover:bg-amber-800 hover:text-orange-50">
+        <button
+          onClick={() => saveNote(editor.children)}
+          className="rounded-full border bg-orange-50 px-2 text-amber-800 hover:bg-amber-800 hover:text-orange-50"
+        >
           Save note
         </button>
+        <LoadingSpinner display={isNoteSaving} />
       </div>
     </div>
   );

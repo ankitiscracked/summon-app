@@ -133,7 +133,9 @@ export default function RecentsTab() {
             setEditedSession={setEditedSession}
           />
 
-          {linkForNotes && <NotesDialog link={linkForNotes} />}
+          {linkForNotes && (
+            <NotesDialog link={linkForNotes} setEditedLink={setLinkForNotes} />
+          )}
 
           {selectedItems.length > 1 && (
             <ItemsActionBar
