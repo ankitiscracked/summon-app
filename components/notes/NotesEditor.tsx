@@ -1,9 +1,9 @@
-import { BaseEditor, Descendant } from "slate";
+import { BaseEditor, Descendant, Text } from "slate";
 import { ReactEditor } from "slate-react";
 
 type ParagraphElement = { type: "paragraph"; children: CustomText[] };
 type CodeElement = { type: "code"; children: CustomText[] };
-type CustomText = { text: string };
+type CustomText = { text: string; bold?: boolean };
 
 declare module "slate" {
   interface CustomTypes {
@@ -23,6 +23,37 @@ const initialValue: Descendant[] = [
     children: [{ text: "A line of text in a paragraph.\n\n" }],
   },
 ];
+
+function isBoldMarkActive(editor: BaseEditor & ReactEditor) {
+  const marks = Editor.marks(editor);
+  return marks ? marks.bold === true : false;
+}
+
+function isCodeBlockActive(editor: BaseEditor & ReactEditor) {
+  const [match] = Editor.nodes(editor, {
+    match: (n) => Element.isElement(n) && n.type === "code",
+  });
+
+  return !!match;
+}
+
+function toggleBoldMark(editor: BaseEditor & ReactEditor) {
+  const isActive = isBoldMarkActive(editor);
+  if (isActive) {
+    Editor.removeMark(editor, "bold");
+  } else {
+    Editor.addMark(editor, "bold", true);
+  }
+}
+
+function toggleCodeBlock(editor: BaseEditor & ReactEditor) {
+  const isActive = isCodeBlockActive(editor);
+  Transforms.setNodes(
+    editor,
+    { type: isActive ? null : "code" },
+    { match: (n) => Element.isElement(n) && Editor.isBlock(editor, n) }
+  );
+}
 
 export default function NotesEditor() {
   const [editor] = useState(() => withReact(createEditor()));
@@ -44,7 +75,7 @@ export default function NotesEditor() {
     <div className="flex h-full w-1/2 flex-col font-serif">
       <Slate editor={editor} initialValue={initialValue}>
         <Editable
-          className="flex flex-1 flex-wrap whitespace-normal border p-3 text-gray-700 outline-none"
+          className="flex-1 border p-3 text-gray-700 outline-none"
           renderElement={renderElement}
           renderLeaf={renderLeaf}
           onKeyDown={(event) => {
@@ -52,28 +83,13 @@ export default function NotesEditor() {
 
             switch (event.key) {
               case "`": {
-                console.log("running in `");
                 event.preventDefault();
-                // Determine whether any of the currently selected blocks are code blocks.
-                const [match] = Editor.nodes(editor, {
-                  match: (n) => Element.isElement(n) && n.type === "code",
-                });
-                // Toggle the block type depending on whether there's already a match.
-                Transforms.setNodes(
-                  editor,
-                  { type: match ? "paragraph" : "code" },
-                  {
-                    match: (n) =>
-                      Element.isElement(n) && Editor.isBlock(editor, n),
-                  }
-                );
+                toggleCodeBlock(editor);
                 break;
               }
               case "b": {
-                console.log("running in b");
-
                 event.preventDefault();
-                Editor.addMark(editor, "bold", true);
+                toggleBoldMark(editor);
                 break;
               }
             }
@@ -91,14 +107,21 @@ export default function NotesEditor() {
 
 const CodeElement = (props) => {
   return (
-    <pre {...props.attributes}>
+    <pre
+      {...props.attributes}
+      className="h-fit whitespace-pre-line rounded-md border bg-gray-50 p-2"
+    >
       <code>{props.children}</code>
     </pre>
   );
 };
 
 const DefaultElement = (props) => {
-  return <p {...props.attributes}>{props.children}</p>;
+  return (
+    <p className="h-fit whitespace-pre-wrap" {...props.attributes}>
+      {props.children}
+    </p>
+  );
 };
 
 const Leaf = (props) => {
