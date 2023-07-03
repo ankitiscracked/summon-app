@@ -1,7 +1,17 @@
+import * as Checkbox from "@radix-ui/react-checkbox";
+import { CheckIcon } from "@radix-ui/react-icons";
 import { TwitterTweetEmbed } from "react-twitter-embed";
-import { Link, Session } from "../../utils/types";
+import { Link, SelectItemsAction, Session } from "../../utils/types";
 
-export default function GridItem({ item }: { item: Link | Session }) {
+export default function GridItem({
+  item,
+  setSelectedItems,
+  isSelected,
+}: {
+  item: Link | Session;
+  setSelectedItems: SelectItemsAction;
+  isSelected: Function;
+}) {
   if (item.itemType === "LINK") {
     const link = item as Link;
     if (link.url.includes("twitter")) {
@@ -19,18 +29,50 @@ export default function GridItem({ item }: { item: Link | Session }) {
           href={link.url}
           target="_blank"
           rel="noreferrer"
-          className="max-h-min"
+          className="group max-h-min"
+          onClick={(e) => {
+            const target = e.target as HTMLElement;
+            if (target.getAttribute("role") === "checkbox") {
+              e.preventDefault();
+            }
+          }}
         >
           <img
             src={link.metadata?.image}
             alt="Link image"
             className="rounded-t-lg"
           />
-          <div className="mb-8 rounded-b-lg border p-2">
-            <p className="text-base">{link.title}</p>
-            {/* <p className="text-sm text-gray-400">
+          <div>
+            <div className="mb-8 flex items-end justify-between rounded-b-lg border p-2">
+              <p className="text-base">{link.title}</p>
+              {/* <p className="text-sm text-gray-400">
                     {link.metadata?.description}
                   </p> */}
+              <div
+                className={`${
+                  isSelected(link) ? "block" : "hidden group-hover:block"
+                }`}
+              >
+                <Checkbox.Root
+                  onChange={(e) => e.stopPropagation()}
+                  checked={isSelected(link)}
+                  onCheckedChange={(e) => {
+                    if (!isSelected(link)) {
+                      setSelectedItems((items) => [...items, link]);
+                    } else {
+                      setSelectedItems((items) =>
+                        items.filter((item) => item.id !== link.id)
+                      );
+                    }
+                  }}
+                  className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
+                >
+                  <Checkbox.Indicator>
+                    <CheckIcon />
+                  </Checkbox.Indicator>
+                </Checkbox.Root>
+              </div>
+            </div>
           </div>
         </a>
       );

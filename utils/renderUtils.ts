@@ -1,6 +1,12 @@
 import axios, { AxiosResponse } from "axios";
 import { useRouter } from "next/router";
-import { createContext, useEffect, useState } from "react";
+import {
+  Dispatch,
+  SetStateAction,
+  createContext,
+  useEffect,
+  useState,
+} from "react";
 import { QueryClient, QueryKey, useMutation, useQuery } from "react-query";
 import { LINK, SUMMON_API_BASE } from "./constants";
 import {
@@ -20,9 +26,15 @@ type OptionsAndPayload = {
   payload?: any;
 };
 
+type CommonAppActions = {
+  dispatches?: Dispatch<SetStateAction<any>>[];
+  functions?: Function[];
+};
 export const UserPreferenceContext = createContext<Record<string, any>>({
   searchResultItemView: "LIST",
 });
+
+export const CommonActionsContext = createContext<CommonAppActions>({});
 
 export const useDebounce = (value: string, delay: number) => {
   const [debouncedValue, setDebouncedValue] = useState(value);

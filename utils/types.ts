@@ -197,7 +197,7 @@ export type LinkItemData = {
   parentId?: string;
   viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
-  isSelected?: IsItemSelected;
+  isSelected?: Function;
   setEditedLink?: EditedLinkAction;
   viewType: string;
   setLinkForNotes?: Dispatch<SetStateAction<Link>>;
@@ -209,7 +209,7 @@ export type SessionItemData = {
   parentId?: string;
   viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
-  isSelected?: IsItemSelected;
+  isSelected?: Function;
   setEditedSession?: EditedSessionAction;
   viewType: string;
 };

@@ -1,15 +1,10 @@
 import { useRouter } from "next/router";
 import Layout from "../components/Layout";
+import LoadingMessage from "../components/messages/LoadingMessage";
 import ResultHeader from "../components/search/ResultHeader";
 import Results from "../components/search/Results";
-import {
-  UserPreferenceContext,
-  useApiQuery,
-  useAppliedFilters,
-} from "../utils/renderUtils";
+import { useApiQuery, useAppliedFilters } from "../utils/renderUtils";
 import { Link, Session } from "../utils/types";
-import { useContext } from "react";
-import { GRID_VIEW, SEARCH_RESULT_ITEM_VIEW } from "../utils/constants";
 
 export default function Search() {
   const router = useRouter();
@@ -20,8 +15,6 @@ export default function Search() {
     "/search",
     { payload: { filters: filters } }
   );
-
-  const userPreferences = useContext(UserPreferenceContext);
 
   return (
     <>
@@ -37,7 +30,7 @@ export default function Search() {
       ) : (
         <div className="flex h-screen items-center justify-center">
           <p className="text-2xl font-bold italic text-slate-700">
-            Summoning results ...
+            <LoadingMessage itemTitle="search results" />
           </p>
         </div>
       )}

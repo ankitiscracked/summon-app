@@ -1,7 +1,10 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { GRID_VIEW, SEARCH_RESULT_ITEM_VIEW } from "../../utils/constants";
-import { UserPreferenceContext } from "../../utils/renderUtils";
-import { Link, LinkOrSessionArray, Session } from "../../utils/types";
+import {
+  CommonActionsContext,
+  UserPreferenceContext,
+} from "../../utils/renderUtils";
+import { Link, Session } from "../../utils/types";
 import LinkItem from "../links/LinkItem";
 import SessionItem from "../sessions/SessionItem";
 import GridItem from "./GridItem";
@@ -11,19 +14,12 @@ export default function Results({
 }: {
   results: Array<Link | Session>;
 }) {
-  const [editedLink, setEditedLink] = useState<Link>();
-  const [editedSession, setEditedSession] = useState<Session>();
-  const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
+  const { dispatches, functions } = useContext(CommonActionsContext);
+  const [setLinkForNotes, setEditedLink, setEditedSession, setSelectedItems] =
+    dispatches;
+  const [isSelected] = functions;
 
   const userPreferences = useContext(UserPreferenceContext);
-  console.log("user preferences: ", userPreferences);
-  console.log("results: ", results);
-
-  const isSelected = (item: Link | Session) => {
-    return Boolean(
-      selectedItems.find((selectedItem) => selectedItem.id === item.id)
-    );
-  };
 
   return (
     <div>
@@ -31,7 +27,14 @@ export default function Results({
       userPreferences[SEARCH_RESULT_ITEM_VIEW] === GRID_VIEW ? (
         <div className="mt-8 columns-4 gap-8 2xl:columns-5">
           {results &&
-            results.map((item) => <GridItem item={item} key={item.id} />)}
+            results.map((item) => (
+              <GridItem
+                item={item}
+                key={item.id}
+                setSelectedItems={setSelectedItems}
+                isSelected={isSelected}
+              />
+            ))}
         </div>
       ) : (
         <div className="mt-8">
@@ -48,6 +51,7 @@ export default function Results({
                   viewType={
                     userPreferences && userPreferences[SEARCH_RESULT_ITEM_VIEW]
                   }
+                  setLinkForNotes={setLinkForNotes}
                 />
               ) : (
                 <SessionItem

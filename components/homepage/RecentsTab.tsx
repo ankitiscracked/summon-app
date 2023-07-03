@@ -1,19 +1,19 @@
-import { useContext, useState } from "react";
+import { useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
+import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import {
+  CommonActionsContext,
+  UserPreferenceContext,
+  useApiQuery,
+} from "../../utils/renderUtils";
 import {
   Link,
-  LinkOrSessionArray,
   RecentItems,
   Session,
   TagItem,
   TopicItem,
 } from "../../utils/types";
 import Fallback from "../common/Fallback";
-import ItemsActionBar from "../common/ItemsActionBar";
-import LinkDialog from "../common/LinkDialog";
-import SessionDialog from "../common/SessionDialog";
-import LinkDialogTrigger from "../links/LinkDialogTrigger";
 import LinkItem from "../links/LinkItem";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
@@ -21,26 +21,18 @@ import SessionItem from "../sessions/SessionItem";
 import RecentItemsWidget from "./RecentItemsWidget";
 import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
-import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
-import NotesDialog from "../common/NotesDialog";
 
 export default function RecentsTab() {
-  const [linkForNotes, setLinkForNotes] = useState<Link>();
-  const [editedLink, setEditedLink] = useState<Link>();
-  const [editedSession, setEditedSession] = useState<Session>();
-  const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
+  const { dispatches, functions } = useContext(CommonActionsContext);
+  const [setLinkForNotes, setEditedLink, setEditedSession, setSelectedItems] =
+    dispatches;
+  const [isSelected] = functions;
   const { isLoading, error, data } = useApiQuery<RecentItems>(
     "recentItems",
     "/recent/items"
   );
 
   const userPreferences = useContext(UserPreferenceContext);
-
-  const isSelected = (item: Link | Session) => {
-    return Boolean(
-      selectedItems.find((selectedItem) => selectedItem.id === item.id)
-    );
-  };
 
   if (isLoading) {
     return <LoadingMessage itemTitle="recent" />;
@@ -122,27 +114,6 @@ export default function RecentsTab() {
               )}
             />
           </ErrorBoundary>
-
-          <LinkDialog
-            link={editedLink}
-            setEditedLink={setEditedLink}
-          ></LinkDialog>
-
-          <SessionDialog
-            session={editedSession}
-            setEditedSession={setEditedSession}
-          />
-
-          {linkForNotes && (
-            <NotesDialog link={linkForNotes} setEditedLink={setLinkForNotes} />
-          )}
-
-          {selectedItems.length > 1 && (
-            <ItemsActionBar
-              items={selectedItems}
-              setSelectedItems={setSelectedItems}
-            />
-          )}
         </div>
       )}
     </>

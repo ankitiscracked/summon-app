@@ -18,7 +18,7 @@ export default function RecentTopics({
 }: {
   topics: TopicItem[];
   setSelectedItems?: SelectItemsAction;
-  isSelected: IsItemSelected;
+  isSelected: Function;
 }) {
   const userPreferences = useContext(UserPreferenceContext);
   const [editedLink, setEditedLink] = useState<Link>();

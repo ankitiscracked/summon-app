@@ -20,7 +20,7 @@ export default function RecentTags({
 }: {
   tags: TagItem[];
   setSelectedItems?: SelectItemsAction;
-  isSelected: IsItemSelected;
+  isSelected: Function;
 }) {
   const [editedLink, setEditedLink] = useState<Link>();
   const userPreferences = useContext(UserPreferenceContext);
