@@ -16,6 +16,7 @@ import { useAuth } from "../utils/useAuth";
 import Fallback from "./common/Fallback";
 import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
+import { MusicalNoteIcon } from "@heroicons/react/24/outline";
 
 export default function Sidebar() {
   const auth = useAuth();
@@ -69,6 +70,14 @@ export default function Sidebar() {
             <ClipboardCopyIcon className="h-4 w-4" />
 
             <p>Copied Links</p>
+          </Link>
+          <Link
+            href="/linkMixes"
+            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
+          >
+            <MusicalNoteIcon className="h-4 w-4" />
+
+            <p>Link Mixes</p>
           </Link>
         </div>
       </div>

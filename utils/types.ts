@@ -355,3 +355,20 @@ export interface Note {
   updatedOn: string;
   type: NoteType;
 }
+
+export interface LinkMix {
+  title: string;
+  description: string;
+  links: Link[];
+  createdOn: number;
+  updatedOn: number;
+  released: boolean;
+  releasedOn: number;
+  views: number;
+  hearts: number;
+}
+
+export type LinkMixesResult = {
+  recent: LinkMix[];
+  rest: LinkMix[];
+};
