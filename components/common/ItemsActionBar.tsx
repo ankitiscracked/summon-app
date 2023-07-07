@@ -1,12 +1,9 @@
 import { Dispatch, SetStateAction, useState } from "react";
 import { createPortal } from "react-dom";
 import { useBulkAddToInboxMutation } from "../../utils/renderUtils";
-import { Link, LinkMix, Session } from "../../utils/types";
+import { Link, Session } from "../../utils/types";
 import SelectedItemsMenu from "./SelectedItemsMenu";
-import LoadingSpinner from "../messages/LoadingSpinner";
-import axios from "axios";
-import { SUMMON_API_BASE } from "../../utils/constants";
-import { useAuth } from "../../utils/useAuth";
+import LinkMixDialog from "./LinkMixDialog";
 
 function Actions({
   items,
@@ -16,21 +13,7 @@ function Actions({
   setSelectedItems: Dispatch<SetStateAction<Array<Link | Session>>>;
 }) {
   const { bulkAddToInbox } = useBulkAddToInboxMutation();
-  const [linkMixCreating, setLinkMixCreating] = useState(false);
-  const {user} = useAuth();
-
-  function createLinkMix() {
-    setLinkMixCreating(true);
-    const payload: LinkMix = {};
-    try {
-      await axios.post(`${SUMMON_API_BASE}/linkmixes`, payload, {headers: {idToekn: await user.getIdToken(true)}})
-      alert('Link mix has been created')
-setLinkMixCreating(false);
-    } catch() {
-      alert('Failed to create link mix')
-       setLinkMixCreating(false);
-    }
-  }
+  const [linkMixDialogOpened, setLinkMixDialogOpened] = useState(false);
 
   return (
     <div
@@ -50,13 +33,19 @@ setLinkMixCreating(false);
         >
           Add to inbox
         </button>
-        <button className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white">
-          <span>
-            {linkMixCreating ? "Creating Link Mix ..." : "Create Link Mix"}
-          </span>
-          {linkMixCreating && <LoadingSpinner display={true} />}
+        <button
+          onClick={() => setLinkMixDialogOpened(true)}
+          className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+        >
+          Create Link Mix
         </button>
         <SelectedItemsMenu items={items} />
+
+        <LinkMixDialog
+          links={items as Link[]}
+          linkMixDialogOpened={linkMixDialogOpened}
+          setLinkMixDialogOpened={setLinkMixDialogOpened}
+        />
       </div>
     </div>
   );

@@ -92,7 +92,7 @@ export default function NotesEditor({ linkId }: { linkId: string }) {
     return <Leaf {...props} />;
   }, []);
 
-  async function saveNote(value: any) {
+  async function saveNote(value) {
     try {
       setIsNoteSaving(true);
       const note = { note: value, linkId: linkId };

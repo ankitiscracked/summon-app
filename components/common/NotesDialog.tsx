@@ -13,14 +13,37 @@ export default function NotesDialog({
   setEditedLink: EditedLinkAction;
 }) {
   const [opened, setOpened] = useState(false);
+  const iframeRef = useRef(null);
 
-  const iframeRef = useRef();
+  useEffect(() => {
+    const handleSelection = () => {
+      const iframeDocument =
+        iframeRef.current.contentDocument ||
+        iframeRef.current.contentWindow.document;
+      const selectedText = iframeDocument.getSelection().toString();
+      // Do something with the selected text
+      console.log("Selected text:", selectedText);
+    };
 
-  function handleSelection() {
-    const iframeDocument = this.iframeRef.current.contentDocument;
-    const selectedContent = iframeDocument.getSelection().toString();
-    this.setState({ selectedContent });
-  }
+    const iframe = iframeRef.current;
+
+    const handleIframeLoad = () => {
+      iframe.removeEventListener("load", handleIframeLoad);
+      const frame = iframe as HTMLIFrameElement;
+      console.log(frame);
+      // iframe.contentWindow.document.addEventListener(
+      //   "mouseup",
+      //   handleSelection
+      // );
+    };
+
+    iframe.addEventListener("load", handleIframeLoad);
+
+    return () => {
+      iframe.removeEventListener("load", handleIframeLoad);
+      // iframe.contentDocument.removeEventListener("mouseup", handleSelection);
+    };
+  }, []);
 
   return (
     <Dialog.Root
@@ -51,7 +74,6 @@ export default function NotesDialog({
                 src={link.url}
                 style={{ width: "100%", height: "100%" }}
                 ref={iframeRef}
-                onMouseUp={handleSelection}
               ></iframe>
             </div>
             <NotesEditor linkId={link.id} />

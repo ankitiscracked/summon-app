@@ -7,7 +7,13 @@ import {
   useEffect,
   useState,
 } from "react";
-import { QueryClient, QueryKey, useMutation, useQuery } from "react-query";
+import {
+  QueryClient,
+  QueryKey,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "react-query";
 import { LINK, SUMMON_API_BASE } from "./constants";
 import {
   ApiQueryState,
@@ -28,7 +34,7 @@ type OptionsAndPayload = {
 
 type CommonAppActions = {
   dispatches?: Dispatch<SetStateAction<any>>[];
-  functions?: Function[];
+  functions?: [(item: Link | Session) => boolean];
 };
 export const UserPreferenceContext = createContext<Record<string, any>>({
   searchResultItemView: "LIST",
@@ -331,6 +337,34 @@ export const useLinkMutation = (queryClient: QueryClient) => {
   });
 
   return { saveLink, updateLink };
+};
+
+export const useLinkMixMutation = () => {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+  const saveLinkMix = useMutation({
+    mutationFn: async (linkMix: any) => {
+      axios.post(`${SUMMON_API_BASE}/linkMixes`, linkMix, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: "linkMixes" });
+    },
+  });
+
+  const updateLinkMix = useMutation({
+    mutationFn: async (linkMix: any) => {
+      axios.put(`${SUMMON_API_BASE}/linkMixes`, linkMix, {
+        headers: { idToken: await user.getIdToken(true) },
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: "linkMixes" });
+    },
+  });
+
+  return { saveLinkMix, updateLinkMix };
 };
 
 export const useSessionMutation = (queryClient: QueryClient) => {

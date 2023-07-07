@@ -10,7 +10,7 @@ export default function GridItem({
 }: {
   item: Link | Session;
   setSelectedItems: SelectItemsAction;
-  isSelected: Function;
+  isSelected: (item: Link | Session) => boolean;
 }) {
   if (item.itemType === "LINK") {
     const link = item as Link;

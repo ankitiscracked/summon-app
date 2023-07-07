@@ -2,9 +2,12 @@ import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { useApiQuery } from "../utils/renderUtils";
-import { LinkMix, LinkMixesResult } from "../utils/types";
+import { LinkMixesResult } from "../utils/types";
+import { useAuth } from "../utils/useAuth";
+import _ from "lodash";
 
 export default function LinkMixes() {
+  const { user } = useAuth();
   const { data, error, isLoading } = useApiQuery<LinkMixesResult>(
     ["linkMixes"],
     "/linkmixes"
@@ -17,46 +20,74 @@ export default function LinkMixes() {
   if (error) {
     <ErrorMessage itemTitle="link mixes" />;
   }
-  return (
-    <Layout>
-      <div>
-        <h1 className="text-2xl text-gray-800">You link mixes!</h1>
-        <div className="mt-5">
-          <h3>Recent mixes</h3>
-          <div className="flex space-x-5">
-            {data &&
-              data.recent &&
-              data.recent.map((mix) => (
-                <div>
-                  <p className="text-xl font-bold">{mix.title}</p>
-                  <p className="text-gray-600">{mix.description}</p>
-                  <p className="text-sm text-gray-500">
-                    {mix.links.length} links
-                  </p>
-                </div>
-              ))}
-          </div>
-        </div>
 
-        <div className="mt-5">
-          <h3>Lest frequently used</h3>
-          <div className="grid grid-cols-5">
-            {data &&
-              data.rest &&
-              data.rest.map((mix) => (
-                <div>
-                  <div>
-                    <p className="text-xl font-bold">{mix.title}</p>
-                    <p className="text-gray-600">{mix.description}</p>
-                    <p className="text-sm text-gray-500">
-                      {mix.links.length} links
-                    </p>
-                  </div>
-                </div>
-              ))}
+  return (
+    <>
+      {user && (
+        <Layout>
+          <div className="h-screen bg-orange-50 px-32 py-16">
+            <h1 className="text-3xl font-bold text-amber-800">
+              Your link mixes
+            </h1>
+            <div className="mt-8">
+              <h3 className="text-2xl font-semibold text-gray-700">
+                Recent mixes
+              </h3>
+              <div className="mt-4 grid grid-cols-4 gap-4">
+                {data &&
+                  data.recent &&
+                  data.recent.map((mix) => {
+                    const mixImageUrl = _.sample(mix.links).metadata?.image;
+                    return (
+                      <div
+                        className="rounded-lg border bg-amber-50 shadow-sm"
+                        key={mix.id}
+                      >
+                        <img
+                          src={mixImageUrl}
+                          alt="Link image"
+                          className="rounded-t-lg"
+                        />
+                        <div className="px-4 py-2">
+                          <p className="text-xl font-bold text-amber-800">
+                            {mix.title}
+                          </p>
+                          <p className="text-sm text-gray-500">
+                            {mix.description}
+                          </p>
+                          <p className="text- mt-4 text-gray-500">
+                            {mix.links?.length} links
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+              </div>
+            </div>
+
+            <div className="mt-16">
+              <h3 className="text-2xl font-semibold text-gray-700">
+                Least frequently used
+              </h3>
+              <div className="grid grid-cols-5">
+                {data &&
+                  data.rest &&
+                  data.rest.map((mix) => (
+                    <div key={mix.id}>
+                      <div>
+                        <p className="text-xl font-bold">{mix.title}</p>
+                        <p className="text-gray-600">{mix.description}</p>
+                        <p className="text-sm text-gray-500">
+                          {mix.links.length} links
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
-    </Layout>
+        </Layout>
+      )}
+    </>
   );
 }

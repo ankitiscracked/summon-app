@@ -6,6 +6,7 @@ import {
   IsItemSelected,
   Link,
   SelectItemsAction,
+  Session,
   TagItem,
 } from "../../utils/types";
 import LinkItem from "../links/LinkItem";
@@ -20,7 +21,7 @@ export default function RecentTags({
 }: {
   tags: TagItem[];
   setSelectedItems?: SelectItemsAction;
-  isSelected: Function;
+  isSelected: (item: Link | Session) => boolean;
 }) {
   const [editedLink, setEditedLink] = useState<Link>();
   const userPreferences = useContext(UserPreferenceContext);

@@ -5,6 +5,7 @@ import {
   IsItemSelected,
   Link,
   SelectItemsAction,
+  Topic,
   TopicItem,
 } from "../../utils/types";
 import LinkItem from "../links/LinkItem";
@@ -18,7 +19,7 @@ export default function RecentTopics({
 }: {
   topics: TopicItem[];
   setSelectedItems?: SelectItemsAction;
-  isSelected: Function;
+  isSelected: (link: Link) => boolean;
 }) {
   const userPreferences = useContext(UserPreferenceContext);
   const [editedLink, setEditedLink] = useState<Link>();

@@ -197,7 +197,7 @@ export type LinkItemData = {
   parentId?: string;
   viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
-  isSelected?: Function;
+  isSelected?: (link: Link) => boolean;
   setEditedLink?: EditedLinkAction;
   viewType: string;
   setLinkForNotes?: Dispatch<SetStateAction<Link>>;
@@ -209,7 +209,7 @@ export type SessionItemData = {
   parentId?: string;
   viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
-  isSelected?: Function;
+  isSelected?: (session: Session) => boolean;
   setEditedSession?: EditedSessionAction;
   viewType: string;
 };
@@ -277,6 +277,18 @@ export const LinkFormSchema = z.object({
     .optional(),
 });
 export type LinkFormData = z.infer<typeof LinkFormSchema>;
+
+export const LinkMixFormSchema = z.object({
+  title: z.string().min(3, { message: "Title must be atleast 3 characters." }),
+  description: z
+    .string()
+    .min(10, { message: "Description must be more than 10 characters." })
+    .max(100, {
+      message: "Link mix description must be less than 100 characters.",
+    }),
+});
+
+export type LinkMixFormData = z.infer<typeof LinkMixFormSchema>;
 
 export interface LinkPayload {
   title: string;
@@ -357,17 +369,27 @@ export interface Note {
 }
 
 export interface LinkMix {
+  id: string;
   title: string;
   description: string;
-  links: Link[];
-  createdOn: number;
-  updatedOn: number;
+  linkIds: string[];
+  links?: Link[];
+  createdOn?: number;
+  updatedOn?: number;
   released: boolean;
-  releasedOn: number;
-  views: number;
-  hearts: number;
+  releasedOn?: number;
+  views?: number;
+  hearts?: number;
+  bgColor: string;
+  fgColor: string;
 }
 
+export interface LinkMixPayload {
+  title: string;
+  description: string;
+  linkIds: string[];
+  released: boolean;
+}
 export type LinkMixesResult = {
   recent: LinkMix[];
   rest: LinkMix[];
