@@ -42,36 +42,34 @@ export default function GridItem({
             alt="Link image"
             className="rounded-t-lg"
           />
-          <div>
-            <div className="mb-8 flex items-end justify-between rounded-b-lg border p-2">
-              <p className="text-base">{link.title}</p>
-              {/* <p className="text-sm text-gray-400">
+          <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2 ">
+            <p className="text-base">{link.title}</p>
+            {/* <p className="text-sm text-gray-400">
                     {link.metadata?.description}
                   </p> */}
-              <div
-                className={`${
-                  isSelected(link) ? "block" : "hidden group-hover:block"
-                }`}
+            <div
+              className={`${
+                isSelected(link) ? "block" : "hidden group-hover:block"
+              }`}
+            >
+              <Checkbox.Root
+                onChange={(e) => e.stopPropagation()}
+                checked={isSelected(link)}
+                onCheckedChange={(e) => {
+                  if (!isSelected(link)) {
+                    setSelectedItems((items) => [...items, link]);
+                  } else {
+                    setSelectedItems((items) =>
+                      items.filter((item) => item.id !== link.id)
+                    );
+                  }
+                }}
+                className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
               >
-                <Checkbox.Root
-                  onChange={(e) => e.stopPropagation()}
-                  checked={isSelected(link)}
-                  onCheckedChange={(e) => {
-                    if (!isSelected(link)) {
-                      setSelectedItems((items) => [...items, link]);
-                    } else {
-                      setSelectedItems((items) =>
-                        items.filter((item) => item.id !== link.id)
-                      );
-                    }
-                  }}
-                  className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
-                >
-                  <Checkbox.Indicator>
-                    <CheckIcon />
-                  </Checkbox.Indicator>
-                </Checkbox.Root>
-              </div>
+                <Checkbox.Indicator>
+                  <CheckIcon />
+                </Checkbox.Indicator>
+              </Checkbox.Root>
             </div>
           </div>
         </a>

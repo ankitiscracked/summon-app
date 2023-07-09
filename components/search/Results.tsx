@@ -25,7 +25,7 @@ export default function Results({
     <div>
       {userPreferences &&
       userPreferences[SEARCH_RESULT_ITEM_VIEW] === GRID_VIEW ? (
-        <div className="mt-8 columns-4 gap-8 2xl:columns-5">
+        <div className="mt-8 grid grid-cols-4 gap-8 2xl:grid-cols-5">
           {results &&
             results.map((item) => (
               <GridItem
