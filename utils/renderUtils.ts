@@ -4,6 +4,7 @@ import {
   Dispatch,
   SetStateAction,
   createContext,
+  useContext,
   useEffect,
   useState,
 } from "react";
@@ -392,4 +393,22 @@ export const useNoteMutation = () => {
       });
     },
   });
+};
+
+export const useContextItems = () => {
+  const { dispatches, functions } = useContext(CommonActionsContext);
+  const [setLinkForNotes, setEditedLink, setEditedSession, setSelectedItems] =
+    dispatches;
+  const [isSelected] = functions;
+
+  const userPreferences = useContext(UserPreferenceContext);
+
+  return {
+    setEditedLink,
+    setEditedSession,
+    setLinkForNotes,
+    setSelectedItems,
+    isSelected,
+    userPreferences,
+  };
 };

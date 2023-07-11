@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
@@ -10,7 +11,7 @@ export default function LinkMixes() {
   const { user } = useAuth();
   const { data, error, isLoading } = useApiQuery<LinkMixesResult>(
     ["linkMixes"],
-    "/linkmixes"
+    "/linkmixes/sections"
   );
 
   if (isLoading) {
@@ -39,9 +40,13 @@ export default function LinkMixes() {
                   data.recent.map((mix) => {
                     const mixImageUrl = _.sample(mix.links).metadata?.image;
                     return (
-                      <div
+                      <Link
                         className="rounded-lg border bg-amber-50 shadow-sm"
                         key={mix.id}
+                        href={{
+                          pathname: "/linkMixes/[mix]",
+                          query: { mix: mix.id },
+                        }}
                       >
                         <img
                           src={mixImageUrl}
@@ -59,7 +64,7 @@ export default function LinkMixes() {
                             {mix.links?.length} links
                           </p>
                         </div>
-                      </div>
+                      </Link>
                     );
                   })}
               </div>

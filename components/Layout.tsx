@@ -15,6 +15,7 @@ import LinkDialog from "./common/LinkDialog";
 import SessionDialog from "./common/SessionDialog";
 import NotesDialog from "./common/NotesDialog";
 import ItemsActionBar from "./common/ItemsActionBar";
+import { useLoadSearchIndexes } from "../utils/searchUtils";
 
 export default function Layout({ children }) {
   const [openCommandPallette, setOpenCommandPallette] = useState(false);
@@ -33,6 +34,8 @@ export default function Layout({ children }) {
       selectedItems.find((selectedItem) => selectedItem.id === item.id)
     );
   };
+
+  useLoadSearchIndexes();
 
   return (
     <UserPreferenceContext.Provider value={data}>

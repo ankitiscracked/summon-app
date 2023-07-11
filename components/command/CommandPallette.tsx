@@ -1,7 +1,7 @@
 import { Combobox, Dialog } from "@headlessui/react";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { LINK, TAG, TOPIC } from "../../utils/constants";
+import { LINK, LINKMIX, TAG, TOPIC } from "../../utils/constants";
 import { useApiQuery, useDebounce } from "../../utils/renderUtils";
 import {
   CommandResultItem,
@@ -96,6 +96,11 @@ export default function CommandPallete({
                 })
               )}`
             );
+          }
+
+          if (item.itemType === LINKMIX) {
+            setOpenCommandPallette(false);
+            router.push(`/linkMixes/${encodeURIComponent(item.id)}`);
           }
 
           if (item.itemType === LINK) {

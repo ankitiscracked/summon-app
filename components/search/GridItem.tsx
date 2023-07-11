@@ -2,16 +2,11 @@ import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { TwitterTweetEmbed } from "react-twitter-embed";
 import { Link, SelectItemsAction, Session } from "../../utils/types";
+import { useContextItems } from "../../utils/renderUtils";
 
-export default function GridItem({
-  item,
-  setSelectedItems,
-  isSelected,
-}: {
-  item: Link | Session;
-  setSelectedItems: SelectItemsAction;
-  isSelected: (item: Link | Session) => boolean;
-}) {
+export default function GridItem({ item }: { item: Link | Session }) {
+  const { isSelected, setSelectedItems } = useContextItems();
+
   if (item.itemType === "LINK") {
     const link = item as Link;
     if (link.url.includes("twitter")) {

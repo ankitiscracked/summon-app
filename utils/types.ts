@@ -2,7 +2,7 @@ import { User } from "firebase/auth";
 import { Dispatch, SetStateAction } from "react";
 import z from "zod";
 
-export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC";
+export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC" | "LINKMIX";
 export type FilterType = "Tag" | "Topic" | "Publisher" | "Author";
 type TimeGroup = "today" | "yesterday" | "earlierThisWeek" | "earlierThisMonth";
 type ViewContext = "GENERAL" | "LINK" | "SESSION" | "INBOX";
@@ -231,6 +231,7 @@ export interface FuzzyMultiSearchResult {
   sessions?: Session[];
   topics?: Topic[];
   tags?: Tag[];
+  linkMixes?: LinkMix[];
 }
 
 export type CommandResultItem = Link | Session | Topic | Tag;

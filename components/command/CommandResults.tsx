@@ -4,6 +4,7 @@ import CommandLinkOption from "./CommandLinkOption";
 import CommandSessionOption from "./CommandSessionOption";
 import CommandTagOption from "./CommandTagOption";
 import CommandTopicOption from "./CommandTopicOption";
+import CommandLinkMixOption from "./CommandLinkMixOption";
 
 export default function CommandResults({
   commandResults,
@@ -34,6 +35,11 @@ export default function CommandResults({
         {commandResults.topics &&
           commandResults.topics.map((topic) => (
             <CommandTopicOption topic={topic} key={topic.id} />
+          ))}
+
+        {commandResults.linkMixes &&
+          commandResults.linkMixes.map((linkMix) => (
+            <CommandLinkMixOption linkMix={linkMix} key={linkMix.id} />
           ))}
       </Combobox.Options>
     </div>

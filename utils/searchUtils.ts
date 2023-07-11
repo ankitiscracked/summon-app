@@ -2,13 +2,14 @@ import { Orama, create, insertMultiple, search } from "@orama/orama";
 import axios from "axios";
 import { User } from "firebase/auth";
 import { SUMMON_API_BASE } from "./constants";
-import { Link, Session, Tag, Topic } from "./types";
+import { Link, LinkMix, Session, Tag, Topic } from "./types";
 import { useAuth } from "./useAuth";
 
 let linksIndex: Orama;
 let sessionsIndex: Orama;
 let topicsIndex: Orama;
 let tagsIndex: Orama;
+let linkMixesIndex: Orama;
 
 const loadLinksIndex = async (user: User) => {
   linksIndex = await create({
@@ -63,12 +64,27 @@ const loadTagsIndex = async (user: User) => {
   await insertMultiple(tagsIndex, tags.data);
 };
 
+const loadLinkMixesIndex = async (user: User) => {
+  linkMixesIndex = await create({
+    schema: {
+      title: "string",
+    },
+    id: "summon-linkmixes-index",
+  });
+  const linkMixes = await axios.get(`${SUMMON_API_BASE}/linkmixes`, {
+    headers: { idToken: await user.getIdToken(true) },
+  });
+
+  await insertMultiple(linkMixesIndex, linkMixes.data);
+};
+
 export const searchIndex = async (query: string) => {
   const result = await Promise.all([
     search(linksIndex, { term: query }),
     search(sessionsIndex, { term: query }),
     search(topicsIndex, { term: query }),
     search(tagsIndex, { term: query }),
+    search(linkMixesIndex, { term: query }),
   ]);
 
   const links = result[0].hits.map((hit) => hit.document as unknown as Link);
@@ -77,7 +93,16 @@ export const searchIndex = async (query: string) => {
   );
   const topics = result[2].hits.map((hit) => hit.document as unknown as Topic);
   const tags = result[3].hits.map((hit) => hit.document as unknown as Tag);
-  return { links: links, sessions: sessions, topics: topics, tags: tags };
+  const linkMixes = result[4].hits.map(
+    (hit) => hit.document as unknown as LinkMix
+  );
+  return {
+    links: links,
+    sessions: sessions,
+    topics: topics,
+    tags: tags,
+    linkMixes: linkMixes,
+  };
 };
 
 export const useLoadSearchIndexes = async () => {
@@ -86,4 +111,5 @@ export const useLoadSearchIndexes = async () => {
   loadSessionsIndex(user);
   loadTopicsIndex(user);
   loadTagsIndex(user);
+  loadLinkMixesIndex(user);
 };
