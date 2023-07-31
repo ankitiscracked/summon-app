@@ -60,7 +60,7 @@ function toggleCodeBlock(editor: BaseEditor & ReactEditor) {
   );
 }
 
-export default function NotesEditor({ linkId }: { linkId: string }) {
+export default function NotesEditor({ linkId }: { linkId?: string }) {
   const [editor] = useState(() => withReact(createEditor()));
   const { user } = useAuth();
   const [isNoteSaving, setIsNoteSaving] = useState(false);
@@ -92,7 +92,7 @@ export default function NotesEditor({ linkId }: { linkId: string }) {
     return <Leaf {...props} />;
   }, []);
 
-  async function saveNote(value) {
+  async function saveNote(value: Descendant[]) {
     try {
       setIsNoteSaving(true);
       const note = { note: value, linkId: linkId };
@@ -109,7 +109,7 @@ export default function NotesEditor({ linkId }: { linkId: string }) {
   }
 
   return (
-    <div className="flex h-full w-1/2 flex-col font-serif">
+    <div className="flex h-full flex-col font-serif">
       <Slate editor={editor} initialValue={(data && data.note) || initialValue}>
         <Editable
           className="flex-1 border p-3 text-gray-700 outline-none"

@@ -23,7 +23,7 @@ export default function HomePageTabs() {
   const userPreferences = useContext(UserPreferenceContext);
 
   return (
-    <div className="px-4">
+    <div className="px-4 mt-8">
       <Tabs.Root defaultValue="Recent">
         <div className="flex justify-between">
           <Tabs.List className="flex flex-row space-x-8 rounded-md">

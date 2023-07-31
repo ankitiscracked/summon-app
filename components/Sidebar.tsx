@@ -1,6 +1,7 @@
 import {
   ClipboardCopyIcon,
   DoubleArrowLeftIcon,
+  FileTextIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
 import Link from "next/link";
@@ -78,6 +79,14 @@ export default function Sidebar() {
             <MusicalNoteIcon className="h-4 w-4" />
 
             <p>Link Mixes</p>
+          </Link>
+          <Link
+            href="/notes"
+            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
+          >
+            <FileTextIcon className="h-4 w-4" />
+
+            <p>Notes</p>
           </Link>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { User } from "firebase/auth";
 import { Dispatch, SetStateAction } from "react";
+import { Descendant } from "slate";
 import z from "zod";
 
 export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC" | "LINKMIX";
@@ -395,3 +396,9 @@ export type LinkMixesResult = {
   recent: LinkMix[];
   rest: LinkMix[];
 };
+
+export interface Note {
+  id: string
+  linkId?: string
+  note: Descendant[]
+}
