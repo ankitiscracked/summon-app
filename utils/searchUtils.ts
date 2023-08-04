@@ -4,6 +4,7 @@ import { User } from "firebase/auth";
 import { SUMMON_API_BASE } from "./constants";
 import { Link, LinkMix, Session, Tag, Topic } from "./types";
 import { useAuth } from "./useAuth";
+import { useEffect } from "react";
 
 let linksIndex: Orama;
 let sessionsIndex: Orama;
@@ -12,6 +13,8 @@ let tagsIndex: Orama;
 let linkMixesIndex: Orama;
 
 const loadLinksIndex = async (user: User) => {
+  if (linksIndex !== undefined) return;
+
   linksIndex = await create({
     schema: {
       title: "string",
@@ -23,9 +26,12 @@ const loadLinksIndex = async (user: User) => {
     headers: { idToken: await user.getIdToken(true) },
   });
   await insertMultiple(linksIndex, links.data);
+  console.log("links index: ", linksIndex);
 };
 
 const loadSessionsIndex = async (user: User) => {
+  if (sessionsIndex !== undefined) return;
+
   sessionsIndex = await create({
     schema: {
       title: "string",
@@ -39,6 +45,8 @@ const loadSessionsIndex = async (user: User) => {
 };
 
 const loadTopicsIndex = async (user: User) => {
+  if (topicsIndex !== undefined) return;
+
   topicsIndex = await create({
     schema: {
       title: "string",
@@ -52,6 +60,8 @@ const loadTopicsIndex = async (user: User) => {
 };
 
 const loadTagsIndex = async (user: User) => {
+  if (tagsIndex !== undefined) return;
+
   tagsIndex = await create({
     schema: {
       title: "string",
@@ -65,6 +75,8 @@ const loadTagsIndex = async (user: User) => {
 };
 
 const loadLinkMixesIndex = async (user: User) => {
+  if (linkMixesIndex !== undefined) return;
+
   linkMixesIndex = await create({
     schema: {
       title: "string",
@@ -107,9 +119,16 @@ export const searchIndex = async (query: string) => {
 
 export const useLoadSearchIndexes = async () => {
   const { user } = useAuth();
-  loadLinksIndex(user);
-  loadSessionsIndex(user);
-  loadTopicsIndex(user);
-  loadTagsIndex(user);
-  loadLinkMixesIndex(user);
+
+  useEffect(() => {
+    const load = async () => {
+      await loadLinksIndex(user);
+      await loadSessionsIndex(user);
+      await loadTopicsIndex(user);
+      await loadTagsIndex(user);
+      await loadLinkMixesIndex(user);
+    };
+
+    load();
+  }, []);
 };
