@@ -1,21 +1,43 @@
+import * as Switch from "@radix-ui/react-switch";
+import axios from "axios";
 import _ from "lodash";
 import { useRouter } from "next/router";
+import { useContext } from "react";
+import { useMutation, useQueryClient } from "react-query";
 import Layout from "../../components/Layout";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import GridItem from "../../components/search/GridItem";
+import { SUMMON_API_BASE } from "../../utils/constants";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types";
-import { useContext } from "react";
+import { useAuth } from "../../utils/useAuth";
 
 function SingleMixResult() {
+  const { user } = useAuth();
   const router = useRouter();
   const mixId = router.query.mix;
   const userPreferences = useContext(UserPreferenceContext);
+  const queryClient = useQueryClient();
 
   const { data, error, isLoading } = useApiQuery<LinkMix>(
     ["linkMix", mixId],
     `/linkMixes/${mixId}`
   );
+
+  const toggleReleaseMutation = useMutation({
+    mutationFn: async (state: boolean) => {
+      axios.put(
+        `${SUMMON_API_BASE}/linkMixes/${mixId}`,
+        {
+          released: state,
+        },
+        { headers: { idToken: await user.getIdToken(true) } }
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["linkMix", mixId] });
+    },
+  });
 
   const mixImageUrl = data && _.sample(data.links).metadata?.image;
 
@@ -29,7 +51,7 @@ function SingleMixResult() {
   return (
     <>
       {data && (
-        <div className="flex flex-col items-center py-32">
+        <div className="flex flex-col items-center py-16">
           <div
             className={`${
               userPreferences && userPreferences.sidebarVisible
@@ -39,11 +61,32 @@ function SingleMixResult() {
           >
             <div className="rounded-md border border-amber-600">
               <div className="flex rounded-lg bg-amber-50 shadow-sm">
-                <div className="w-1/2 p-4">
-                  <p className="text-3xl font-bold text-amber-800">
-                    {data.title}
-                  </p>
-                  <p className="mt-4 text-gray-500">{data.description}</p>
+                <div className="flex w-1/2 flex-col p-4">
+                  <div className="flex-1">
+                    <p className="text-3xl font-bold text-amber-800">
+                      {data.title}
+                    </p>
+                    <p className="mt-4 text-gray-500">{data.description}</p>
+                  </div>
+                  <div className="flex space-x-4">
+                    <Switch.Root
+                      checked={data.released}
+                      onCheckedChange={(checked) => {
+                        toggleReleaseMutation.mutate(checked);
+                      }}
+                      className="bg-blackA9 shadow-blackA7 relative h-[25px] w-[42px] cursor-default rounded-full border border-amber-700 bg-amber-800 outline-none"
+                      id="airplane-mode"
+                    >
+                      <Switch.Thumb className="block h-[21px] w-[21px] translate-x-0.5 rounded-full bg-white shadow-[0_2px_2px] shadow-amber-800 transition-transform duration-100 will-change-transform data-[state=checked]:translate-x-[19px]" />
+                    </Switch.Root>
+                    <span className="text-amber-800">
+                      {toggleReleaseMutation.isLoading
+                        ? "Publishing..."
+                        : data.released
+                        ? "Published"
+                        : "Publish"}
+                    </span>
+                  </div>
                 </div>
                 <img
                   src={mixImageUrl}
