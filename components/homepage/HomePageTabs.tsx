@@ -8,6 +8,7 @@ import {
   LIST_VIEW,
 } from "../../utils/constants";
 import {
+  CommonActionsContext,
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../../utils/renderUtils";
@@ -21,9 +22,10 @@ export default function HomePageTabs() {
   const queryClient = useQueryClient();
   const { updateUserPreference } = useUserPreferenceMutation(queryClient);
   const userPreferences = useContext(UserPreferenceContext);
+  const { setUserPreferencesAction } = useContext(CommonActionsContext);
 
   return (
-    <div className="px-4 mt-8">
+    <div className="mt-8 px-4">
       <Tabs.Root defaultValue="Recent">
         <div className="flex justify-between">
           <Tabs.List className="flex flex-row space-x-8 rounded-md">
@@ -43,39 +45,45 @@ export default function HomePageTabs() {
             <button
               tabIndex={0}
               className={`${
-                userPreferences &&
-                userPreferences[HOMEPAGE_ITEM_VIEW] === LIST_VIEW
+                userPreferences && userPreferences.homepageItemView === "LIST"
                   ? "bg-white p-1"
                   : ""
               }  rounded-md text-slate-500`}
             >
               <RowsIcon
                 className="h-3.5 w-3.5"
-                onClick={() =>
+                onClick={() => {
+                  setUserPreferencesAction({
+                    ...userPreferences,
+                    homepageItemView: "LIST",
+                  });
                   updateUserPreference.mutate({
                     name: HOMEPAGE_ITEM_VIEW,
                     value: LIST_VIEW,
-                  })
-                }
+                  });
+                }}
               />
             </button>
             <button
               tabIndex={0}
               className={`${
-                userPreferences &&
-                userPreferences[HOMEPAGE_ITEM_VIEW] === CARD_VIEW
+                userPreferences && userPreferences.homepageItemView === "CARD"
                   ? "bg-white p-1"
                   : ""
               } rounded-md text-slate-500`}
             >
               <ViewHorizontalIcon
                 className="h-3.5 w-3.5"
-                onClick={() =>
+                onClick={() => {
+                  setUserPreferencesAction({
+                    ...userPreferences,
+                    homepageItemView: "CARD",
+                  });
                   updateUserPreference.mutate({
                     name: HOMEPAGE_ITEM_VIEW,
                     value: CARD_VIEW,
-                  })
-                }
+                  });
+                }}
               />
             </button>
           </div>

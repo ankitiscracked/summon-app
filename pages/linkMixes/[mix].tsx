@@ -1,11 +1,10 @@
 import _ from "lodash";
 import { useRouter } from "next/router";
-import LoadingMessage from "../../components/messages/LoadingMessage";
-import { useApiQuery, useContextItems } from "../../utils/renderUtils";
-import { LinkMix } from "../../utils/types";
 import Layout from "../../components/Layout";
-import { GridIcon } from "@radix-ui/react-icons";
+import LoadingMessage from "../../components/messages/LoadingMessage";
 import GridItem from "../../components/search/GridItem";
+import { useApiQuery } from "../../utils/renderUtils";
+import { LinkMix } from "../../utils/types";
 
 export default function SingleLinkMix() {
   const router = useRouter();

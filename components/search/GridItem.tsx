@@ -1,11 +1,15 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
+import { useContext } from "react";
 import { TwitterTweetEmbed } from "react-twitter-embed";
-import { Link, SelectItemsAction, Session } from "../../utils/types";
-import { useContextItems } from "../../utils/renderUtils";
+import { CommonActionsContext } from "../../utils/renderUtils";
+import { Link, Session } from "../../utils/types";
 
 export default function GridItem({ item }: { item: Link | Session }) {
-  const { isSelected, setSelectedItems } = useContextItems();
+  const { setSelectedItemsActioin, functions } =
+    useContext(CommonActionsContext);
+
+  const [isSelected] = functions;
 
   if (item.itemType === "LINK") {
     const link = item as Link;
@@ -52,9 +56,9 @@ export default function GridItem({ item }: { item: Link | Session }) {
                 checked={isSelected(link)}
                 onCheckedChange={(e) => {
                   if (!isSelected(link)) {
-                    setSelectedItems((items) => [...items, link]);
+                    setSelectedItemsActioin((items) => [...items, link]);
                   } else {
-                    setSelectedItems((items) =>
+                    setSelectedItemsActioin((items) =>
                       items.filter((item) => item.id !== link.id)
                     );
                   }

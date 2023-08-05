@@ -2,7 +2,7 @@ import {
   DoubleArrowRightIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
-import { useContext } from "react";
+import { Dispatch, SetStateAction, useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useQueryClient } from "react-query";
 import { SIDEBAR_VISIBLE } from "../utils/constants";
@@ -15,22 +15,30 @@ import LinkDialog from "./common/LinkDialog";
 import SettingsMenu from "./common/SettingsMenu";
 import LinkDialogTrigger from "./links/LinkDialogTrigger";
 import Link from "next/link";
+import { UserPreference } from "../utils/types";
 
-export default function Header({ setOpenCommandPallette }) {
+export default function Header({
+  setOpenCommandPallette,
+  setUserPreferences,
+}: {
+  setOpenCommandPallette: Dispatch<SetStateAction<boolean>>;
+  setUserPreferences: Dispatch<SetStateAction<UserPreference>>;
+}) {
   const userPreferences = useContext(UserPreferenceContext);
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
 
   return (
     <div className="flex justify-between bg-amber-800 py-2">
-      {userPreferences && !userPreferences[SIDEBAR_VISIBLE] && (
+      {userPreferences && !userPreferences.sidebarVisible && (
         <div className="ml-8 flex items-center justify-end ">
           <button
-            onClick={() =>
+            onClick={() => {
+              setUserPreferences({ ...userPreferences, sidebarVisible: true });
               updateUserPreference.mutate({
                 name: SIDEBAR_VISIBLE,
                 value: true,
-              })
-            }
+              });
+            }}
             className="flex items-center justify-center rounded-md p-2 text-center hover:bg-slate-200"
           >
             <DoubleArrowRightIcon className="h-4 w-4 text-white" />

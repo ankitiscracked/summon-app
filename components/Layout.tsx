@@ -10,7 +10,12 @@ import Fallback from "./common/Fallback";
 import HelpDropdown from "./common/HelpDropdown";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
-import { Link, LinkOrSessionArray, Session } from "../utils/types";
+import {
+  Link,
+  LinkOrSessionArray,
+  Session,
+  UserPreference,
+} from "../utils/types";
 import LinkDialog from "./common/LinkDialog";
 import SessionDialog from "./common/SessionDialog";
 import NotesDialog from "./common/NotesDialog";
@@ -23,10 +28,12 @@ export default function Layout({ children }) {
   const [editedLink, setEditedLink] = useState<Link>();
   const [editedSession, setEditedSession] = useState<Session>();
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
+  const [userPreferences, setUserPreferences] = useState<UserPreference>();
 
-  const { data } = useApiQuery<Record<string, unknown>>(
+  const { data } = useApiQuery<UserPreference>(
     "userPreferences",
-    "/user/preferences"
+    "/user/preferences",
+    { options: { enable: !userPreferences } }
   );
 
   const isSelected = (item: Link | Session) => {
@@ -38,26 +45,28 @@ export default function Layout({ children }) {
   useLoadSearchIndexes();
 
   return (
-    <UserPreferenceContext.Provider value={data}>
+    <UserPreferenceContext.Provider value={userPreferences ?? data}>
       <div className="flex">
         <ErrorBoundary FallbackComponent={Fallback}>
-          <Sidebar />
+          <Sidebar setUserPreferences={setUserPreferences} />
         </ErrorBoundary>
 
         <CommonActionsContext.Provider
           value={{
-            dispatches: [
-              setLinkForNotes,
-              setLinkForNotes,
-              setEditedSession,
-              setSelectedItems,
-            ],
+            setLinkForNotesAction: setLinkForNotes,
+            setEditedSessionAction: setEditedSession,
+            setSelectedItemsActioin: setSelectedItems,
+            setUserPreferencesAction: setUserPreferences,
+            setEditedLinkAction: setEditedLink,
             functions: [isSelected],
           }}
         >
           <div className="flex-1 transition-all duration-300 ease-in-out">
             <ErrorBoundary FallbackComponent={Fallback}>
-              <Header setOpenCommandPallette={setOpenCommandPallette} />
+              <Header
+                setOpenCommandPallette={setOpenCommandPallette}
+                setUserPreferences={setUserPreferences}
+              />
             </ErrorBoundary>
 
             <ErrorBoundary FallbackComponent={Fallback}>

@@ -19,16 +19,14 @@ import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
 import { MusicalNoteIcon } from "@heroicons/react/24/outline";
 
-export default function Sidebar() {
+export default function Sidebar({ setUserPreferences }) {
   const auth = useAuth();
   const userPreferences = useContext(UserPreferenceContext);
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
   return (
     <div
       className={`fixed left-0 top-0 h-screen w-[240px] bg-orange-50 p-4 font-sans text-sm transition-all duration-300 ease-in-out ${
-        userPreferences && userPreferences[SIDEBAR_VISIBLE]
-          ? "visible"
-          : "hidden"
+        userPreferences && userPreferences.sidebarVisible ? "visible" : "hidden"
       }`}
     >
       <div className="flex-1">
@@ -38,12 +36,13 @@ export default function Sidebar() {
           </p>
           <button
             className="rounded-md p-2 hover:bg-slate-200"
-            onClick={() =>
+            onClick={() => {
+              setUserPreferences({ ...userPreferences, sidebarVisible: false });
               updateUserPreference.mutate({
                 name: SIDEBAR_VISIBLE,
                 value: false,
-              })
-            }
+              });
+            }}
           >
             <DoubleArrowLeftIcon />
           </button>

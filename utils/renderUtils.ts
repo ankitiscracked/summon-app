@@ -21,10 +21,12 @@ import {
   Filter,
   InboxItem,
   Link,
+  LinkOrSessionArray,
   LinkPayload,
   Session,
   UpdateLinkPayload,
   UpdateSessionPayload,
+  UserPreference,
 } from "./types";
 import { useAuth } from "./useAuth";
 
@@ -34,10 +36,14 @@ type OptionsAndPayload = {
 };
 
 type CommonAppActions = {
-  dispatches?: Dispatch<SetStateAction<any>>[];
+  setLinkForNotesAction?: Dispatch<SetStateAction<Link>>;
+  setEditedLinkAction?: Dispatch<SetStateAction<Link>>;
+  setEditedSessionAction?: Dispatch<SetStateAction<Session>>;
+  setSelectedItemsActioin?: Dispatch<SetStateAction<LinkOrSessionArray>>;
+  setUserPreferencesAction?: Dispatch<SetStateAction<UserPreference>>;
   functions?: [(item: Link | Session) => boolean];
 };
-export const UserPreferenceContext = createContext<Record<string, any>>({
+export const UserPreferenceContext = createContext<UserPreference>({
   searchResultItemView: "LIST",
 });
 
@@ -301,9 +307,6 @@ export const useUserPreferenceMutation = (queryClient: QueryClient) => {
         { headers: { idToken: await user.getIdToken(true) } }
       );
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: "userPreferences" });
-    },
     onError: (error) => {
       console.log("error while updating user preference: ", error);
     },
@@ -392,22 +395,4 @@ export const useNoteMutation = () => {
       });
     },
   });
-};
-
-export const useContextItems = () => {
-  const { dispatches, functions } = useContext(CommonActionsContext);
-  const [setLinkForNotes, setEditedLink, setEditedSession, setSelectedItems] =
-    dispatches;
-  const [isSelected] = functions;
-
-  const userPreferences = useContext(UserPreferenceContext);
-
-  return {
-    setEditedLink,
-    setEditedSession,
-    setLinkForNotes,
-    setSelectedItems,
-    isSelected,
-    userPreferences,
-  };
 };

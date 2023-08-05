@@ -1,6 +1,5 @@
 import { useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
-import { SIDEBAR_VISIBLE } from "../utils/constants";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
 import Fallback from "./common/Fallback";
@@ -15,7 +14,7 @@ export default function HomePage() {
   return (
     <div
       className={`${
-        userPreferences && userPreferences[SIDEBAR_VISIBLE]
+        userPreferences && userPreferences.sidebarVisible
           ? "ml-[260px] mr-4"
           : "ml-8 mr-8"
       } flex flex-row space-x-8 font-sans`}

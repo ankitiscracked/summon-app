@@ -1,4 +1,5 @@
 import { useRouter } from "next/router";
+import { useContext } from "react";
 import Layout from "../components/Layout";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import ResultHeader from "../components/search/ResultHeader";
@@ -9,8 +10,6 @@ import {
   useAppliedFilters,
 } from "../utils/renderUtils";
 import { Link, Session } from "../utils/types";
-import { useContext } from "react";
-import { SIDEBAR_VISIBLE } from "../utils/constants";
 
 export default function Search() {
   const router = useRouter();
@@ -29,7 +28,7 @@ export default function Search() {
         <Layout>
           <div
             className={`${
-              userPreferences && userPreferences[SIDEBAR_VISIBLE]
+              userPreferences && userPreferences.sidebarVisible
                 ? "ml-[260px] px-16"
                 : "ml-0 px-24"
             } mt-16 flex flex-col 2xl:px-48`}

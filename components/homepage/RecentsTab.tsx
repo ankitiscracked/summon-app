@@ -23,9 +23,13 @@ import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
 
 export default function RecentsTab() {
-  const { dispatches, functions } = useContext(CommonActionsContext);
-  const [setLinkForNotes, setEditedLink, setEditedSession, setSelectedItems] =
-    dispatches;
+  const {
+    setLinkForNotesAction,
+    setEditedSessionAction,
+    setSelectedItemsActioin,
+    setEditedLinkAction,
+    functions,
+  } = useContext(CommonActionsContext);
   const [isSelected] = functions;
   const { isLoading, error, data } = useApiQuery<RecentItems>(
     "recentItems",
@@ -56,11 +60,11 @@ export default function RecentsTab() {
                     link={l as Link}
                     padding={3}
                     key={l.id}
-                    setSelectedItems={setSelectedItems}
+                    setSelectedItems={setSelectedItemsActioin}
                     isSelected={isSelected}
-                    setEditedLink={setEditedLink}
+                    setEditedLink={setEditedLinkAction}
                     viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
-                    setLinkForNotes={setLinkForNotes}
+                    setLinkForNotes={setLinkForNotesAction}
                   />
                 ))
               }
@@ -77,9 +81,9 @@ export default function RecentsTab() {
                     session={s as Session}
                     padding={3}
                     key={s.id}
-                    setSelectedItems={setSelectedItems}
+                    setSelectedItems={setSelectedItemsActioin}
                     isSelected={isSelected}
-                    setEditedSession={setEditedSession}
+                    setEditedSession={setEditedSessionAction}
                     viewType={userPreferences[HOMEPAGE_ITEM_VIEW]}
                   />
                 ))
@@ -94,7 +98,7 @@ export default function RecentsTab() {
               render={(topics) => (
                 <RecentTopics
                   topics={topics as TopicItem[]}
-                  setSelectedItems={setSelectedItems}
+                  setSelectedItems={setSelectedItemsActioin}
                   isSelected={isSelected}
                 />
               )}
@@ -108,7 +112,7 @@ export default function RecentsTab() {
               render={(tags) => (
                 <RecentTags
                   tags={tags as TagItem[]}
-                  setSelectedItems={setSelectedItems}
+                  setSelectedItems={setSelectedItemsActioin}
                   isSelected={isSelected}
                 />
               )}

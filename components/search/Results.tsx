@@ -14,9 +14,13 @@ export default function Results({
 }: {
   results: Array<Link | Session>;
 }) {
-  const { dispatches, functions } = useContext(CommonActionsContext);
-  const [setLinkForNotes, setEditedLink, setEditedSession, setSelectedItems] =
-    dispatches;
+  const {
+    setLinkForNotesAction,
+    setEditedSessionAction,
+    setSelectedItemsActioin,
+    setEditedLinkAction,
+    functions,
+  } = useContext(CommonActionsContext);
   const [isSelected] = functions;
 
   const userPreferences = useContext(UserPreferenceContext);
@@ -38,22 +42,22 @@ export default function Results({
                   link={item as Link}
                   padding={3}
                   key={item.id}
-                  setSelectedItems={setSelectedItems}
+                  setSelectedItems={setSelectedItemsActioin}
                   isSelected={isSelected}
-                  setEditedLink={setEditedLink}
+                  setEditedLink={setEditedLinkAction}
                   viewType={
                     userPreferences && userPreferences[SEARCH_RESULT_ITEM_VIEW]
                   }
-                  setLinkForNotes={setLinkForNotes}
+                  setLinkForNotes={setLinkForNotesAction}
                 />
               ) : (
                 <SessionItem
                   session={item as Session}
                   padding={3}
                   key={item.id}
-                  setSelectedItems={setSelectedItems}
+                  setSelectedItems={setSelectedItemsActioin}
                   isSelected={isSelected}
-                  setEditedSession={setEditedSession}
+                  setEditedSession={setEditedSessionAction}
                   viewType={
                     userPreferences && userPreferences[SEARCH_RESULT_ITEM_VIEW]
                   }

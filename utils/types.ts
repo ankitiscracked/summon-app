@@ -398,7 +398,13 @@ export type LinkMixesResult = {
 };
 
 export interface Note {
-  id: string
-  linkId?: string
-  note: Descendant[]
+  id: string;
+  linkId?: string;
+  note: Descendant[];
+}
+
+export interface UserPreference {
+  searchResultItemView?: "LIST" | "CARD" | "GRID";
+  sidebarVisible?: boolean;
+  homepageItemView?: "LIST" | "CARD";
 }

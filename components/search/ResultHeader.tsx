@@ -14,6 +14,7 @@ import {
   SEARCH_RESULT_ITEM_VIEW,
 } from "../../utils/constants";
 import {
+  CommonActionsContext,
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../../utils/renderUtils";
@@ -22,6 +23,7 @@ import { Filter } from "../../utils/types";
 export default function ResultHeader({ filters }: { filters: Filter[] }) {
   const queryClient = useQueryClient();
   const { updateUserPreference } = useUserPreferenceMutation(queryClient);
+  const { setUserPreferencesAction } = useContext(CommonActionsContext);
 
   const userPreferences = useContext(UserPreferenceContext);
 
@@ -55,60 +57,69 @@ export default function ResultHeader({ filters }: { filters: Filter[] }) {
         <button
           tabIndex={0}
           className={`${
-            userPreferences &&
-            userPreferences[SEARCH_RESULT_ITEM_VIEW] === LIST_VIEW
+            userPreferences && userPreferences.searchResultItemView === "LIST"
               ? "bg-white p-1"
               : ""
           }  rounded-md text-slate-500`}
         >
           <RowsIcon
             className="h-3.5 w-3.5"
-            onClick={() =>
+            onClick={() => {
+              setUserPreferencesAction({
+                ...userPreferences,
+                searchResultItemView: "LIST",
+              });
               updateUserPreference.mutate({
                 name: SEARCH_RESULT_ITEM_VIEW,
                 value: LIST_VIEW,
-              })
-            }
+              });
+            }}
           />
         </button>
 
         <button
           tabIndex={0}
           className={`${
-            userPreferences &&
-            userPreferences[SEARCH_RESULT_ITEM_VIEW] === CARD_VIEW
+            userPreferences && userPreferences.searchResultItemView === "CARD"
               ? "bg-white p-1"
               : ""
           } rounded-md text-slate-500`}
         >
           <ViewHorizontalIcon
             className="h-3.5 w-3.5"
-            onClick={() =>
+            onClick={() => {
+              setUserPreferencesAction({
+                ...userPreferences,
+                searchResultItemView: "CARD",
+              });
               updateUserPreference.mutate({
                 name: SEARCH_RESULT_ITEM_VIEW,
                 value: CARD_VIEW,
-              })
-            }
+              });
+            }}
           />
         </button>
 
         <button
           tabIndex={0}
           className={`${
-            userPreferences &&
-            userPreferences[SEARCH_RESULT_ITEM_VIEW] === GRID_VIEW
+            userPreferences && userPreferences.searchResultItemView === "GRID"
               ? "bg-white p-1"
               : ""
           } rounded-md text-slate-500`}
         >
           <DashboardIcon
             className="h-3.5 w-3.5"
-            onClick={() =>
+            onClick={() => {
+              setUserPreferencesAction({
+                ...userPreferences,
+                searchResultItemView: "GRID",
+              });
               updateUserPreference.mutate({
                 name: SEARCH_RESULT_ITEM_VIEW,
                 value: GRID_VIEW,
-              })
-            }
+              });
+            }}
           />
         </button>
       </div>
