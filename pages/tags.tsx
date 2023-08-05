@@ -5,9 +5,12 @@ import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { useAuth } from "../utils/useAuth";
+import { useContext } from "react";
+import { UserPreferenceContext } from "../utils/renderUtils";
 
-export default function Tags() {
+function TagsResult() {
   const { user } = useAuth();
+  const userPreferences = useContext(UserPreferenceContext);
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data } = useQuery(
@@ -32,37 +35,49 @@ export default function Tags() {
   return (
     <>
       {user && (
-        <Layout>
-          <div className="grid grid-cols-5 gap-4 p-8">
-            {data &&
-              data.map((tagGroup, index) => (
-                <div key={index} className="rounded border py-2 px-4">
-                  <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
-                  <div className="mt-4 space-x-2">
-                    {tagGroup.tags.map((tag) => (
-                      <Link
-                        key={tag.title}
-                        href={`/search?filter=${encodeURIComponent(
-                          JSON.stringify({
-                            type: "Tag",
-                            value: { title: `${tag.title}` },
-                          })
-                        )}`}
-                        className="inline-block rounded-sm bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
-                        style={{
-                          backgroundColor: tag.bgColor,
-                          color: tag.fgColor,
-                        }}
-                      >
-                        {tag.title}
-                      </Link>
-                    ))}
-                  </div>
+        <div
+          className={`${
+            userPreferences && userPreferences.sidebarVisible
+              ? "ml-[240px]"
+              : "ml-0"
+          } grid grid-cols-5 gap-4 p-8`}
+        >
+          {data &&
+            data.map((tagGroup, index) => (
+              <div key={index} className="rounded border py-2 px-4">
+                <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
+                <div className="mt-4 space-x-2">
+                  {tagGroup.tags.map((tag) => (
+                    <Link
+                      key={tag.title}
+                      href={`/search?filter=${encodeURIComponent(
+                        JSON.stringify({
+                          type: "Tag",
+                          value: { title: `${tag.title}` },
+                        })
+                      )}`}
+                      className="inline-block rounded-sm bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
+                      style={{
+                        backgroundColor: tag.bgColor,
+                        color: tag.fgColor,
+                      }}
+                    >
+                      {tag.title}
+                    </Link>
+                  ))}
                 </div>
-              ))}
-          </div>
-        </Layout>
+              </div>
+            ))}
+        </div>
       )}
     </>
+  );
+}
+
+export default function Tags() {
+  return (
+    <Layout>
+      <TagsResult />
+    </Layout>
   );
 }

@@ -26,7 +26,6 @@ const loadLinksIndex = async (user: User) => {
     headers: { idToken: await user.getIdToken(true) },
   });
   await insertMultiple(linksIndex, links.data);
-  console.log("links index: ", linksIndex);
 };
 
 const loadSessionsIndex = async (user: User) => {

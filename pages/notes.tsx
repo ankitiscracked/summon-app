@@ -1,12 +1,12 @@
+import { useContext } from "react";
 import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
-import { useApiQuery } from "../utils/renderUtils";
+import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
 import { Note } from "../utils/types";
-import { useAuth } from "../utils/useAuth";
 
-export default function Notes() {
-  const { user } = useAuth();
+function NotesResult() {
+  const userPreferences = useContext(UserPreferenceContext);
   const { data, error, isLoading } = useApiQuery<Note[]>(["notes"], "/notes");
 
   if (isLoading) {
@@ -19,9 +19,15 @@ export default function Notes() {
 
   return (
     <>
-      {user && (
-        <Layout>
-          <div className="mx-auto mt-16 flex w-3/4 flex-col">
+      {data && (
+        <div className="flex flex-col items-center py-16">
+          <div
+            className={`${
+              userPreferences && userPreferences.sidebarVisible
+                ? "ml-[240px]"
+                : "ml-0"
+            } w-3/4`}
+          >
             <div>
               <h3 className="text-2xl font-semibold text-gray-700">
                 Your notes
@@ -44,8 +50,16 @@ export default function Notes() {
               )}
             </div>
           </div>
-        </Layout>
+        </div>
       )}
     </>
+  );
+}
+
+export default function Notes() {
+  return (
+    <Layout>
+      <NotesResult />
+    </Layout>
   );
 }

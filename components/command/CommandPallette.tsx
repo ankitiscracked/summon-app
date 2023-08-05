@@ -51,7 +51,6 @@ export default function CommandPallete({
     () => {
       async function getSearchResults() {
         const searchResults = await searchIndex(debouncedQuery);
-        console.log("search results: ", searchResults);
         setResults(searchResults);
       }
 

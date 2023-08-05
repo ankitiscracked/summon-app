@@ -22,7 +22,6 @@ export default function NotesDialog({
         iframeRef.current.contentWindow.document;
       const selectedText = iframeDocument.getSelection().toString();
       // Do something with the selected text
-      console.log("Selected text:", selectedText);
     };
 
     const iframe = iframeRef.current;
@@ -30,7 +29,6 @@ export default function NotesDialog({
     const handleIframeLoad = () => {
       iframe.removeEventListener("load", handleIframeLoad);
       const frame = iframe as HTMLIFrameElement;
-      console.log(frame);
       // iframe.contentWindow.document.addEventListener(
       //   "mouseup",
       //   handleSelection

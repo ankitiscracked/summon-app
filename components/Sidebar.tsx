@@ -20,7 +20,7 @@ import TopTopics from "./sidebar/TopTopics";
 import { MusicalNoteIcon } from "@heroicons/react/24/outline";
 
 export default function Sidebar({ setUserPreferences }) {
-  const auth = useAuth();
+  const { user } = useAuth();
   const userPreferences = useContext(UserPreferenceContext);
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
   return (
@@ -32,7 +32,7 @@ export default function Sidebar({ setUserPreferences }) {
       <div className="flex-1">
         <div className="flex items-center justify-between">
           <p className="text-base font-semibold text-gray-700">
-            {auth.user.displayName}
+            {user && user.displayName}
           </p>
           <button
             className="rounded-md p-2 hover:bg-slate-200"

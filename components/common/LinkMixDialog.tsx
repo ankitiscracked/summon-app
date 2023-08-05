@@ -65,8 +65,6 @@ export default function LinkMixDialog({
     saveLinkMix.mutate(payload);
   });
 
-  console.log(errors);
-
   return (
     <Dialog.Root open={linkMixDialogOpened}>
       <Dialog.Portal>

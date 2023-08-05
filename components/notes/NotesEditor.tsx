@@ -96,7 +96,6 @@ export default function NotesEditor({ linkId }: { linkId?: string }) {
     try {
       setIsNoteSaving(true);
       const note = { note: value, linkId: linkId };
-      console.log("notes payload: ", note);
       await axios.post(`${SUMMON_API_BASE}/notes`, note, {
         headers: { idToken: await user.getIdToken(true) },
       });
@@ -109,10 +108,10 @@ export default function NotesEditor({ linkId }: { linkId?: string }) {
   }
 
   return (
-    <div className="flex h-full flex-col font-serif">
+    <div className="flex h-full flex-col">
       <Slate editor={editor} initialValue={(data && data.note) || initialValue}>
         <Editable
-          className="flex-1 border p-3 text-gray-700 outline-none"
+          className="flex-1 break-all rounded-md border-2 p-3 font-serif text-gray-700 outline-none"
           renderElement={renderElement}
           renderLeaf={renderLeaf}
           onKeyDown={(event) => {
@@ -133,15 +132,13 @@ export default function NotesEditor({ linkId }: { linkId?: string }) {
           }}
         />
       </Slate>
-      <div className="flex justify-end p-2">
-        <button
-          onClick={() => saveNote(editor.children)}
-          className="rounded-full border bg-orange-50 px-2 text-amber-800 hover:bg-amber-800 hover:text-orange-50"
-        >
-          Save note
-        </button>
-        <LoadingSpinner display={isNoteSaving} />
-      </div>
+      <button
+        onClick={() => saveNote(editor.children)}
+        className="mt-4 w-28 rounded-full border bg-orange-50 px-2 text-amber-800 hover:bg-amber-800 hover:text-orange-50"
+      >
+        Save note
+      </button>
+      <LoadingSpinner display={isNoteSaving} />
     </div>
   );
 }

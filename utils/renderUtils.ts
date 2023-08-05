@@ -308,7 +308,7 @@ export const useUserPreferenceMutation = (queryClient: QueryClient) => {
       );
     },
     onError: (error) => {
-      console.log("error while updating user preference: ", error);
+      console.log("Error occured while updating user preference: ", error);
     },
   });
 

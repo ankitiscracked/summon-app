@@ -11,7 +11,7 @@ import {
 } from "../utils/renderUtils";
 import { Link, Session } from "../utils/types";
 
-export default function Search() {
+function SearchResults() {
   const router = useRouter();
   const filters = useAppliedFilters();
   const userPreferences = useContext(UserPreferenceContext);
@@ -25,18 +25,16 @@ export default function Search() {
   return (
     <>
       {data ? (
-        <Layout>
-          <div
-            className={`${
-              userPreferences && userPreferences.sidebarVisible
-                ? "ml-[260px] px-16"
-                : "ml-0 px-24"
-            } mt-16 flex flex-col 2xl:px-48`}
-          >
-            <ResultHeader filters={filters} />
-            {data && <Results results={data} />}
-          </div>
-        </Layout>
+        <div
+          className={`${
+            userPreferences && userPreferences.sidebarVisible
+              ? "ml-[240px] px-16"
+              : "ml-0 px-24"
+          } mt-16 flex flex-col 2xl:px-48`}
+        >
+          <ResultHeader filters={filters} />
+          {data && <Results results={data} />}
+        </div>
       ) : (
         <div className="flex h-screen items-center justify-center">
           <p className="text-2xl font-bold italic text-slate-700">
@@ -45,5 +43,13 @@ export default function Search() {
         </div>
       )}
     </>
+  );
+}
+
+export default function Search() {
+  return (
+    <Layout>
+      <SearchResults />
+    </Layout>
   );
 }

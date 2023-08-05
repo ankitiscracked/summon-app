@@ -30,12 +30,14 @@ export default function HomePage() {
         </div>
         <HomePageTabs />
       </div>
-      <div className="mt-28 flex flex-col">
+      <div className="mt-28 flex w-[28%] flex-col">
         <ErrorBoundary FallbackComponent={Fallback}>
           <TimeSaved />
         </ErrorBoundary>
         <div className="mt-8">
-          <h3 className="text-lg font-bold text-gray-700">Quick note</h3>
+          <h3 className="font-bold text-gray-700">
+            Enter your stream of consciousness
+          </h3>
           <div className="mt-2 h-64 w-full rounded-md">
             <NotesEditor />
           </div>
