@@ -258,12 +258,12 @@ export type RecentItemsData =
 
 export type ItemsArray = Array<Link | Session | TagItem | TopicItem>;
 
-export const TopicSchema = z.object({
+export const SelectSchema = z.object({
   label: z.string(),
   value: z.string(),
 });
 
-export type TopicOption = z.infer<typeof TopicSchema>;
+export type TopicOption = z.infer<typeof SelectSchema>;
 
 export const LinkFormSchema = z.object({
   title: z
@@ -272,9 +272,9 @@ export const LinkFormSchema = z.object({
   url: z
     .string()
     .min(14, { message: "A valid URL must contain more than 14 characters." }),
-  topic: TopicSchema.optional(),
+  topic: SelectSchema.optional(),
   tags: z
-    .array(TopicSchema)
+    .array(SelectSchema)
     .max(5, { message: "Maximum of 5 tags are allowed." })
     .optional(),
 });
@@ -291,6 +291,21 @@ export const LinkMixFormSchema = z.object({
 });
 
 export type LinkMixFormData = z.infer<typeof LinkMixFormSchema>;
+
+const StreamSchema = z.object({
+  label: z.string(),
+  value: z.string(),
+  id: z.string().optional(),
+});
+
+export type SelectStream = z.infer<typeof StreamSchema>;
+
+export const QuickNoteFormSchema = z.object({
+  note: z.string().min(10, { message: "Note must be atlease 10 characters" }),
+  stream: StreamSchema.optional(),
+});
+
+export type QuickNoteFormData = z.infer<typeof QuickNoteFormSchema>;
 
 export interface LinkPayload {
   title: string;
@@ -311,7 +326,7 @@ export const UpdateSessionFormSchema = z.object({
     .string()
     .min(3, { message: "Session title must be atleast 3 characters." }),
   tags: z
-    .array(TopicSchema)
+    .array(SelectSchema)
     .max(5, { message: "Maximum of 5 tags are allowed." })
     .optional(),
 });
@@ -407,4 +422,11 @@ export interface UserPreference {
   searchResultItemView?: "LIST" | "CARD" | "GRID";
   sidebarVisible?: boolean;
   homepageItemView?: "LIST" | "CARD";
+}
+
+export interface Stream {
+  id?: string;
+  title: string;
+  links?: Link[];
+  notes?: Note[];
 }

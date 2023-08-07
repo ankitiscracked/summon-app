@@ -40,7 +40,7 @@ export default function LinkMixDialog({
   linkMixDialogOpened: boolean;
   setLinkMixDialogOpened: Dispatch<SetStateAction<boolean>>;
 }) {
-  const { saveLinkMix, updateLinkMix } = useLinkMixMutation();
+  const { saveLinkMix } = useLinkMixMutation();
 
   const {
     register,

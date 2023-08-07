@@ -6,6 +6,7 @@ import Fallback from "./common/Fallback";
 import HomePageTabs from "./homepage/HomePageTabs";
 import TimeSaved from "./homepage/TimeSaved";
 import NotesEditor from "./notes/NotesEditor";
+import QuickNoteForm from "./homepage/QuickNoteForm";
 
 export default function HomePage() {
   const userPreferences = useContext(UserPreferenceContext);
@@ -38,9 +39,10 @@ export default function HomePage() {
           <h3 className="font-bold text-gray-700">
             Enter your stream of consciousness
           </h3>
-          <div className="mt-2 h-64 w-full rounded-md">
+          {/* <div className="mt-2 h-64 w-full rounded-md">
             <NotesEditor />
-          </div>
+          </div> */}
+          <QuickNoteForm />
         </div>
       </div>
     </div>

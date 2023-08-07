@@ -16,9 +16,10 @@ import InboxTab from "./InboxTab";
 import LinksTab from "./LinksTab";
 import RecentsTab from "./RecentsTab";
 import SessionsTab from "./SessionsTab";
+import StreamsTab from "./StreamsTab";
 
 export default function HomePageTabs() {
-  const tabHeaders = ["Recent", "Inbox", "Links", "Sessions"];
+  const tabHeaders = ["Links", "Streams", "Sessions", "Inbox"];
   const queryClient = useQueryClient();
   const { updateUserPreference } = useUserPreferenceMutation(queryClient);
   const userPreferences = useContext(UserPreferenceContext);
@@ -26,7 +27,7 @@ export default function HomePageTabs() {
 
   return (
     <div className="mt-8 px-4">
-      <Tabs.Root defaultValue="Recent">
+      <Tabs.Root defaultValue="Links">
         <div className="flex justify-between">
           <Tabs.List className="flex flex-row space-x-8 rounded-md">
             {tabHeaders.map((header) => (
@@ -89,17 +90,17 @@ export default function HomePageTabs() {
           </div>
         </div>
 
-        <Tabs.Content value="Recent">
-          <RecentsTab />
-        </Tabs.Content>
-        <Tabs.Content value="Inbox">
-          <InboxTab />
-        </Tabs.Content>
         <Tabs.Content value="Links">
           <LinksTab />
         </Tabs.Content>
+        <Tabs.Content value="Streams">
+          <StreamsTab />
+        </Tabs.Content>
         <Tabs.Content value="Sessions">
           <SessionsTab />
+        </Tabs.Content>
+        <Tabs.Content value="Inbox">
+          <InboxTab />
         </Tabs.Content>
       </Tabs.Root>
     </div>

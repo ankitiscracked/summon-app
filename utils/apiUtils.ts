@@ -1,7 +1,7 @@
 import axios from "axios";
 const SUMMON_API_BASE = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
 import type { User } from "firebase/auth";
-import { LinkFormData, LinkPayload } from "./types";
+import { LinkFormData, LinkPayload, SelectStream } from "./types";
 
 export const getAllTopics = async (inputValue: string, user: User) => {
   let options = [];
@@ -33,6 +33,24 @@ export const getAllTags = async (inputValue: string, user: User) => {
     if (response.status >= 200 && response.status <= 209) {
       const tags = response.data as string[];
       options = tags?.map((tag) => ({ label: tag, value: tag }));
+    }
+  } catch (error) {
+    console.log(error);
+  }
+
+  return options;
+};
+
+export const getAllStreams = async (inputValue: string, user: User) => {
+  let options = [];
+
+  try {
+    const response = await axios.get(
+      `${SUMMON_API_BASE}/streams?query=${inputValue}`,
+      { headers: { idToken: await user.getIdToken(true) } }
+    );
+    if (response.status >= 200 && response.status <= 209) {
+      options = response.data as SelectStream[];
     }
   } catch (error) {
     console.log(error);
