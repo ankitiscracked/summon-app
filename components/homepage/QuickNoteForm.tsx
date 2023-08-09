@@ -1,13 +1,14 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllStreams } from "../../utils/apiUtils";
+import { SUMMON_API_BASE } from "../../utils/constants";
 import { QuickNoteFormData, QuickNoteFormSchema } from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
 import LoadingSpinner from "../messages/LoadingSpinner";
-import axios from "axios";
-import { SUMMON_API_BASE } from "../../utils/constants";
+import { useQueryClient } from "react-query";
 
 function SubmitButton({ isSaving }: { isSaving: boolean }) {
   return (
@@ -15,8 +16,8 @@ function SubmitButton({ isSaving }: { isSaving: boolean }) {
       <button
         disabled={isSaving}
         type="submit"
-        className="max-w-max rounded-md border bg-amber-800
-              py-1 px-4 text-white outline-none
+        className="max-w-max rounded-full border bg-amber-800
+              py-1 px-4 text-xs text-white outline-none
           hover:bg-amber-900 focus:ring-1 focus:ring-slate-400 focus:ring-offset-2
           disabled:opacity-25"
       >
@@ -27,7 +28,11 @@ function SubmitButton({ isSaving }: { isSaving: boolean }) {
   );
 }
 
-export default function QuickNoteForm() {
+export default function QuickNoteForm({
+  showStreamSelect,
+}: {
+  showStreamSelect: boolean;
+}) {
   const { user } = useAuth();
   const [isSaving, setIsSaving] = useState(false);
   const {
@@ -35,6 +40,7 @@ export default function QuickNoteForm() {
     handleSubmit,
     watch,
     control,
+    reset,
     formState: { errors },
   } = useForm<QuickNoteFormData>({
     resolver: zodResolver(QuickNoteFormSchema),
@@ -74,6 +80,7 @@ export default function QuickNoteForm() {
           headers: { idToken: await user.getIdToken(true) },
         });
       }
+      reset();
     } catch (error) {
       console.log(error);
     } finally {
@@ -86,23 +93,32 @@ export default function QuickNoteForm() {
   return (
     <form onSubmit={submitNote}>
       <textarea
-        className="h-32 w-full rounded-md border p-2"
+        className="h-32 w-full rounded-md border p-2 text-sm text-gray-700 focus:outline-none"
+        placeholder="Enter your stream of consciousness"
         {...register("note")}
       ></textarea>
-      <Controller
-        name="stream"
-        control={control}
-        render={({ field }) => (
-          <AsyncCreatableSelect
-            {...field}
-            loadOptions={streamLoadOptions}
-            placeholder="Choose or create stream"
-            className="flex-1 text-sm"
-            name="stream"
-          />
-        )}
-      />
-      <div className="mt-4 flex items-center justify-between">
+      {showStreamSelect && (
+        <Controller
+          name="stream"
+          control={control}
+          render={({ field }) => (
+            <AsyncCreatableSelect
+              {...field}
+              loadOptions={streamLoadOptions}
+              placeholder="Choose or create stream"
+              className="flex-1 text-xs"
+              name="stream"
+            />
+          )}
+        />
+      )}
+      {!showStreamSelect && (
+        <input
+          placeholder="Add link"
+          className="w-full rounded-md border p-2 text-xs focus:outline-none "
+        />
+      )}
+      <div className="mt-2 flex items-center justify-between">
         <SubmitButton isSaving={isSaving} />
       </div>
     </form>

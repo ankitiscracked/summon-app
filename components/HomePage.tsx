@@ -36,13 +36,7 @@ export default function HomePage() {
           <TimeSaved />
         </ErrorBoundary>
         <div className="mt-8">
-          <h3 className="font-bold text-gray-700">
-            Enter your stream of consciousness
-          </h3>
-          {/* <div className="mt-2 h-64 w-full rounded-md">
-            <NotesEditor />
-          </div> */}
-          <QuickNoteForm />
+          <QuickNoteForm showStreamSelect={true} />
         </div>
       </div>
     </div>

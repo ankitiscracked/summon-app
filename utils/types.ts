@@ -378,13 +378,6 @@ export type ItemActionResult = Record<TimeRange, string>;
 
 export type NoteType = "LINK" | "SESSION" | "LINK_BUNDLE";
 
-export interface Note {
-  content: string;
-  createdOn: string;
-  updatedOn: string;
-  type: NoteType;
-}
-
 export interface LinkMix {
   id: string;
   title: string;
@@ -415,7 +408,9 @@ export type LinkMixesResult = {
 export interface Note {
   id: string;
   linkId?: string;
-  note: Descendant[];
+  chunks: string[];
+  bgColor: string;
+  fgColor: string;
 }
 
 export interface UserPreference {

@@ -48,6 +48,7 @@ function SingleMixResult() {
   if (error) {
     return <div>error</div>;
   }
+
   return (
     <>
       {data && (
@@ -81,7 +82,9 @@ function SingleMixResult() {
                     </Switch.Root>
                     <span className="text-amber-800">
                       {toggleReleaseMutation.isLoading
-                        ? "Publishing..."
+                        ? data.released
+                          ? "Unpublishing..."
+                          : "Publishing..."
                         : data.released
                         ? "Published"
                         : "Publish"}

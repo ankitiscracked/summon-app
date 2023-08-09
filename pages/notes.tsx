@@ -37,13 +37,18 @@ function NotesResult() {
                   {data.map((note) => (
                     <div
                       key={note.id}
-                      className="rounded-md border-2 border-orange-100 bg-amber-50 p-4"
+                      className="flex flex-col space-y-2 rounded-md border bg-amber-50 p-4 shadow-sm"
+                      style={{ backgroundColor: note.bgColor }}
                     >
-                      {note.note.map((node, i) => {
-                        const n = node as any;
-                        const children = n.children[0] as any;
-                        return <p key={i}>{children?.text}</p>;
-                      })}
+                      {note.chunks.map((chunk, i) => (
+                        <p
+                          key={i}
+                          className="text-[12px]"
+                          style={{ color: note.fgColor }}
+                        >
+                          {chunk}
+                        </p>
+                      ))}
                     </div>
                   ))}
                 </div>

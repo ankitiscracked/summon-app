@@ -1,0 +1,78 @@
+import { useRouter } from "next/router";
+import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
+import { Stream } from "../../utils/types";
+import LoadingMessage from "../../components/messages/LoadingMessage";
+import Layout from "../../components/Layout";
+import { useContext } from "react";
+import QuickNotePopover from "../../components/streams/QuickNotePopover";
+
+function SingleStreamResult() {
+  const router = useRouter();
+  const streamId = router.query.stream;
+  const userPreferences = useContext(UserPreferenceContext);
+
+  const { data, error, isLoading } = useApiQuery<Stream>(
+    ["stream", streamId],
+    `/streams/${streamId}`
+  );
+
+  if (isLoading) {
+    return <LoadingMessage itemTitle="your link mix" />;
+  }
+
+  if (error) {
+    return <div>error</div>;
+  }
+
+  return (
+    <>
+      {data && (
+        <div
+          className={`${
+            userPreferences && userPreferences.sidebarVisible
+              ? "ml-[240px]"
+              : "ml-0"
+          } py-4`}
+        >
+          <div className="flex items-center">
+            <span className="ml-8 p-2 text-2xl font-bold text-amber-900">
+              {data.title}
+            </span>
+            <span className="mt-1 rounded-md border px-1 py-0.5 text-[8px] text-gray-900">
+              STREAM OF CONSCIOUSNESS
+            </span>
+          </div>
+          <div className={`grid grid-cols-5 gap-8 px-8 py-4`}>
+            {data.notes.map((note, i) => (
+              <div
+                key={i}
+                className="flex flex-col space-y-2 rounded-md border p-4 shadow-sm"
+                style={{ backgroundColor: note.bgColor }}
+              >
+                {note.chunks.map((chunk, i) => (
+                  <p
+                    key={i}
+                    className="text-[12px]"
+                    style={{ color: note.fgColor }}
+                  >
+                    {chunk}
+                  </p>
+                ))}
+              </div>
+            ))}
+          </div>
+
+          <QuickNotePopover />
+        </div>
+      )}
+    </>
+  );
+}
+
+export default function SingleStream() {
+  return (
+    <Layout>
+      <SingleStreamResult />
+    </Layout>
+  );
+}
