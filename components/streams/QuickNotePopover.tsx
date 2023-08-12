@@ -1,8 +1,10 @@
 import { PlusCircledIcon } from "@radix-ui/react-icons";
 import * as Popover from "@radix-ui/react-popover";
+import * as Tabs from "@radix-ui/react-tabs";
 import QuickNoteForm from "../homepage/QuickNoteForm";
+import AddStreamLink from "./AddStreamLink";
 
-export default function QuickNotePopover() {
+export default function QuickNotePopover({ streamId }: { streamId: string }) {
   return (
     <>
       <Popover.Root>
@@ -12,14 +14,32 @@ export default function QuickNotePopover() {
 
         <Popover.Portal className="fixed bottom-0 right-0">
           <Popover.Content
-            className="mb-14 flex w-96 flex-col rounded-md border p-2 shadow-md"
+            className="mb-14 flex h-72 w-[460px] flex-col rounded-md border p-2 shadow-md"
             sideOffset={5}
             side="left"
           >
-            {/* <span className="text-sm">Enter your stream of consciosness</span>
-            <textarea className="mt-2 h-32 w-48 rounded-md border p-2"></textarea>
-            <button className="mt-2 w-16 rounded-full border">Submit</button> */}
-            <QuickNoteForm showStreamSelect={false} />
+            <Tabs.Root defaultValue="note">
+              <Tabs.List className="flex">
+                <Tabs.Trigger
+                  value="note"
+                  className=" flex flex-1 justify-center rounded-md py-1 text-sm text-amber-800 data-[state=active]:bg-orange-100"
+                >
+                  <span className="font-sm">Add Note</span>
+                </Tabs.Trigger>
+                <Tabs.Trigger
+                  value="link"
+                  className="flex flex-1 items-center justify-center rounded-md py-1 text-sm  text-amber-800 data-[state=active]:bg-orange-100"
+                >
+                  <span>Add Link</span>
+                </Tabs.Trigger>
+              </Tabs.List>
+              <Tabs.Content value="note" className="mt-4">
+                <QuickNoteForm showStreamSelect={false} streamId={streamId} />
+              </Tabs.Content>
+              <Tabs.Content value="link" className="mt-4">
+                <AddStreamLink streamId={streamId} />
+              </Tabs.Content>
+            </Tabs.Root>
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>

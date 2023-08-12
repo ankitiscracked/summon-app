@@ -8,7 +8,7 @@ import QuickNotePopover from "../../components/streams/QuickNotePopover";
 
 function SingleStreamResult() {
   const router = useRouter();
-  const streamId = router.query.stream;
+  const streamId = router.query.stream as string;
   const userPreferences = useContext(UserPreferenceContext);
 
   const { data, error, isLoading } = useApiQuery<Stream>(
@@ -62,7 +62,7 @@ function SingleStreamResult() {
             ))}
           </div>
 
-          <QuickNotePopover />
+          <QuickNotePopover streamId={streamId} />
         </div>
       )}
     </>

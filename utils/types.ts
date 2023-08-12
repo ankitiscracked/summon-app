@@ -1,6 +1,6 @@
 import { User } from "firebase/auth";
 import { Dispatch, SetStateAction } from "react";
-import { Descendant } from "slate";
+import { Descendant, string } from "slate";
 import z from "zod";
 
 export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC" | "LINKMIX";
@@ -298,11 +298,16 @@ const StreamSchema = z.object({
   id: z.string().optional(),
 });
 
+const NoteSchema = z.object({
+  chunks: z.string().array(),
+});
+
 export type SelectStream = z.infer<typeof StreamSchema>;
 
 export const QuickNoteFormSchema = z.object({
-  note: z.string().min(10, { message: "Note must be atlease 10 characters" }),
+  note: NoteSchema,
   stream: StreamSchema.optional(),
+  linkUrl: z.string().optional(),
 });
 
 export type QuickNoteFormData = z.infer<typeof QuickNoteFormSchema>;
@@ -424,4 +429,11 @@ export interface Stream {
   title: string;
   links?: Link[];
   notes?: Note[];
+}
+
+export interface UpdateStreamPayload {
+  id: string;
+  link?: { title?: string; url: string };
+  linkIds?: string[];
+  note?: string;
 }

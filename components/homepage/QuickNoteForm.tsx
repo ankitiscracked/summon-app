@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
+import { isEmpty } from "lodash";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import AsyncCreatableSelect from "react-select/async-creatable";
@@ -29,12 +30,17 @@ function SubmitButton({ isSaving }: { isSaving: boolean }) {
 }
 
 export default function QuickNoteForm({
+  streamId,
   showStreamSelect,
 }: {
+  streamId?: string;
   showStreamSelect: boolean;
 }) {
   const { user } = useAuth();
   const [isSaving, setIsSaving] = useState(false);
+  const [note, setNote] = useState("");
+  const queryClient = useQueryClient();
+
   const {
     register,
     handleSubmit,
@@ -50,7 +56,6 @@ export default function QuickNoteForm({
     getAllStreams(inputValue, user);
 
   const submitNote = handleSubmit(async (data) => {
-    console.log("data", data);
     setIsSaving(true);
     try {
       let paylaod;
@@ -60,18 +65,21 @@ export default function QuickNoteForm({
             id: data.stream.id,
             note: data.note,
           };
-          await axios.put(`${SUMMON_API_BASE}/streams`, paylaod, {
-            headers: { idToken: await user.getIdToken(true) },
-          });
         } else {
           paylaod = {
             title: data.stream.value,
             note: data.note,
           };
-          await axios.post(`${SUMMON_API_BASE}/streams`, paylaod, {
-            headers: { idToken: await user.getIdToken(true) },
-          });
         }
+        await axios.post(`${SUMMON_API_BASE}/streams`, paylaod, {
+          headers: { idToken: await user.getIdToken(true) },
+        });
+      } else if (streamId) {
+        paylaod = { id: streamId, note: data.note, linkUrl: data.linkUrl };
+        await axios.put(`${SUMMON_API_BASE}/streams/${streamId}`, paylaod, {
+          headers: { idToken: await user.getIdToken(true) },
+        });
+        queryClient.invalidateQueries(["stream", streamId]);
       } else {
         paylaod = {
           note: data.note,
@@ -88,19 +96,32 @@ export default function QuickNoteForm({
     }
   });
 
-  console.log(errors);
-
   return (
     <form onSubmit={submitNote}>
-      <textarea
-        className="h-32 w-full rounded-md border p-2 text-sm text-gray-700 focus:outline-none"
-        placeholder="Enter your stream of consciousness"
-        {...register("note")}
-      ></textarea>
+      <Controller
+        name="note"
+        control={control}
+        render={({ field: { onChange, value = [] } }) => (
+          <textarea
+            className="h-40 w-full rounded-md border p-2 text-sm text-gray-700 focus:outline-none"
+            placeholder="Enter your stream of consciousness"
+            onChange={(e) => {
+              const text = e.target.value;
+              setNote(text);
+              const chunks = text
+                .split("\n")
+                .filter((chunk) => !isEmpty(chunk));
+              onChange({ chunks: chunks });
+            }}
+            value={note}
+          ></textarea>
+        )}
+      />
       {showStreamSelect && (
         <Controller
           name="stream"
           control={control}
+          defaultValue={{ label: "", value: "", id: "" }}
           render={({ field }) => (
             <AsyncCreatableSelect
               {...field}
@@ -115,7 +136,8 @@ export default function QuickNoteForm({
       {!showStreamSelect && (
         <input
           placeholder="Add link"
-          className="w-full rounded-md border p-2 text-xs focus:outline-none "
+          className="w-full rounded-md border p-2 text-xs focus:outline-none"
+          {...register("linkUrl")}
         />
       )}
       <div className="mt-2 flex items-center justify-between">
