@@ -3,7 +3,13 @@ import { Dispatch, SetStateAction } from "react";
 import { Descendant, string } from "slate";
 import z from "zod";
 
-export type ItemType = "LINK" | "SESSION" | "TAG" | "TOPIC" | "LINKMIX";
+export type ItemType =
+  | "LINK"
+  | "SESSION"
+  | "TAG"
+  | "TOPIC"
+  | "LINKMIX"
+  | "NOTE";
 export type FilterType = "Tag" | "Topic" | "Publisher" | "Author";
 type TimeGroup = "today" | "yesterday" | "earlierThisWeek" | "earlierThisMonth";
 type ViewContext = "GENERAL" | "LINK" | "SESSION" | "INBOX";
@@ -416,6 +422,8 @@ export interface Note {
   chunks: string[];
   bgColor: string;
   fgColor: string;
+  createdOn: number;
+  itemType: ItemType;
 }
 
 export interface UserPreference {

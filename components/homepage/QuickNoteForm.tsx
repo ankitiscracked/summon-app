@@ -97,13 +97,13 @@ export default function QuickNoteForm({
   });
 
   return (
-    <form onSubmit={submitNote}>
+    <form onSubmit={submitNote} className="flex h-[80%] flex-col">
       <Controller
         name="note"
         control={control}
         render={({ field: { onChange, value = [] } }) => (
           <textarea
-            className="h-40 w-full rounded-md border p-2 text-sm text-gray-700 focus:outline-none"
+            className="h-full w-full flex-grow rounded-md border p-2 text-sm text-gray-700 focus:outline-none"
             placeholder="Enter your stream of consciousness"
             onChange={(e) => {
               const text = e.target.value;
@@ -127,17 +127,10 @@ export default function QuickNoteForm({
               {...field}
               loadOptions={streamLoadOptions}
               placeholder="Choose or create stream"
-              className="flex-1 text-xs"
+              className="text-xs"
               name="stream"
             />
           )}
-        />
-      )}
-      {!showStreamSelect && (
-        <input
-          placeholder="Add link"
-          className="w-full rounded-md border p-2 text-xs focus:outline-none"
-          {...register("linkUrl")}
         />
       )}
       <div className="mt-2 flex items-center justify-between">

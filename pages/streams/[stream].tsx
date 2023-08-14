@@ -1,10 +1,11 @@
 import { useRouter } from "next/router";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
-import { Stream } from "../../utils/types";
+import { Link, Note, Stream } from "../../utils/types";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import Layout from "../../components/Layout";
 import { useContext } from "react";
 import QuickNotePopover from "../../components/streams/QuickNotePopover";
+import { sortBy } from "lodash";
 
 function SingleStreamResult() {
   const router = useRouter();
@@ -15,6 +16,10 @@ function SingleStreamResult() {
     ["stream", streamId],
     `/streams/${streamId}`
   );
+
+  const notesAndLink: Array<Note | Link> = data
+    ? sortBy([...data.notes, ...data.links], "")
+    : [];
 
   if (isLoading) {
     return <LoadingMessage itemTitle="your link mix" />;
@@ -43,23 +48,40 @@ function SingleStreamResult() {
             </span>
           </div>
           <div className={`grid grid-cols-5 gap-8 px-8 py-4`}>
-            {data.notes.map((note, i) => (
-              <div
-                key={i}
-                className="flex flex-col space-y-2 rounded-md border p-4 shadow-sm"
-                style={{ backgroundColor: note.bgColor }}
-              >
-                {note.chunks.map((chunk, i) => (
-                  <p
+            {notesAndLink.map((item, i) => {
+              if (item.itemType === "NOTE") {
+                const note = item as Note;
+                return (
+                  <div
                     key={i}
-                    className="text-[12px]"
-                    style={{ color: note.fgColor }}
+                    className="flex flex-col space-y-2 rounded-md border p-4 shadow-sm"
+                    style={{ backgroundColor: note.bgColor }}
                   >
-                    {chunk}
-                  </p>
-                ))}
-              </div>
-            ))}
+                    {note.chunks.map((chunk, i) => (
+                      <p
+                        key={i}
+                        className="text-[12px]"
+                        style={{ color: note.fgColor }}
+                      >
+                        {chunk}
+                      </p>
+                    ))}
+                  </div>
+                );
+              }
+
+              if (item.itemType === "LINK") {
+                const link = item as Link;
+                return (
+                  <div key={item.id} className="rounded-md">
+                    <img src={link.metadata.image} className="rounded-t-md" />
+                    <div className="rounded-b-md border p-2 text-sm text-gray-700">
+                      <p>{link.title ?? link.url}</p>
+                    </div>
+                  </div>
+                );
+              }
+            })}
           </div>
 
           <QuickNotePopover streamId={streamId} />
