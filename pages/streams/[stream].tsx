@@ -72,13 +72,21 @@ function SingleStreamResult() {
 
               if (item.itemType === "LINK") {
                 const link = item as Link;
+                let src: string;
+                if (link.mediaType && link.mediaType === "IMAGE") {
+                  src = link.url;
+                } else {
+                  src = link.metadata.image;
+                }
                 return (
-                  <div key={item.id} className="rounded-md">
-                    <img src={link.metadata.image} className="rounded-t-md" />
-                    <div className="rounded-b-md border p-2 text-sm text-gray-700">
-                      <p>{link.title ?? link.url}</p>
+                  <a href={link.url} key={item.id} className="rounded-md">
+                    <img src={src} className="rounded-t-md" />
+                    <div className="bordertext-sm rounded-b-md text-gray-700">
+                      {link.title && link.title.length > 0 && (
+                        <p className="p-2">{link.title}</p>
+                      )}
                     </div>
-                  </div>
+                  </a>
                 );
               }
             })}

@@ -14,6 +14,7 @@ export type FilterType = "Tag" | "Topic" | "Publisher" | "Author";
 type TimeGroup = "today" | "yesterday" | "earlierThisWeek" | "earlierThisMonth";
 type ViewContext = "GENERAL" | "LINK" | "SESSION" | "INBOX";
 type RenderDirection = "top" | "right" | "bottom" | "left";
+type MediaType = "IMAGE" | "VIDEO" | "AUDIO";
 
 type ColoredTag = {
   name: string;
@@ -63,6 +64,7 @@ export interface Link {
   itemType: ItemType;
   metadata: LinkMetadata;
   userId: string;
+  mediaType: MediaType;
 }
 
 export interface Topic {
