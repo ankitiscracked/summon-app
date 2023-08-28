@@ -83,8 +83,8 @@ export default function LandingPage() {
               Curation has never been easier
             </p>
             <p className="italics mt-2 text-gray-500">
-              Summon is the world’s first curation tool that is optimised to
-              access web links before you finish thinking.
+              Summon is the world’s first curation tool that inspires you to
+              create things out of your favorite internet raw material
             </p>
             <button
               onClick={login}
