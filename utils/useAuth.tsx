@@ -4,7 +4,6 @@ import {
   signInWithPopup,
   signOut,
   User,
-  UserCredential,
 } from "firebase/auth";
 import { createContext, useContext, useEffect, useState } from "react";
 import { firebaseAuth } from "../data/firebase";
@@ -24,36 +23,28 @@ export const useAuth = () => {
 };
 
 function useProvideAuth() {
-  const [user, setUser] = useState<User | null>();
   const [loggedOut, setLoggedOut] = useState(false);
 
-  const logOut = () => {
-    signOut(auth).then(() => setUser(null));
+  const logOut = async () => {
+    await signOut(auth);
   };
 
-  const logIn = () => {
-    signInWithPopup(auth, new GoogleAuthProvider()).then(
-      (response: UserCredential) => {
-        setUser(response.user);
-        return response.user;
-      }
-    );
+  const logIn = async (): Promise<User> => {
+    const credential = await signInWithPopup(auth, new GoogleAuthProvider());
+    return credential.user;
   };
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
+      console.log("auth state changed. user is: ", !!user);
       if (!user) setLoggedOut(true);
-      else {
-        setUser(user);
-        setLoggedOut(false);
-      }
     });
 
     return () => unsubscribe();
   }, []);
 
   return {
-    user,
+    user: auth.currentUser,
     logIn,
     logOut,
     loggedOut,

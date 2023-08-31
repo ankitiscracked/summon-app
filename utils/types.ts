@@ -24,7 +24,7 @@ type ColoredTag = {
 
 export interface AuthState {
   user: User;
-  logIn: () => void;
+  logIn: () => Promise<User>;
   logOut: () => void;
   loggedOut: boolean;
 }
