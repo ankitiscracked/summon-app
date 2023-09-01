@@ -24,29 +24,34 @@ export const useAuth = () => {
 
 function useProvideAuth() {
   const [loggedOut, setLoggedOut] = useState(false);
+  const [user, setUser] = useState<User>(null);
 
-  const logOut = async () => {
-    await signOut(auth);
+  const logOut = () => {
+    signOut(auth);
   };
 
-  const logIn = async (): Promise<User> => {
-    const credential = await signInWithPopup(auth, new GoogleAuthProvider());
-    return credential.user;
+  const logIn = () => {
+    signInWithPopup(auth, new GoogleAuthProvider());
   };
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      console.log("auth state changed. user is: ", !!user);
-      if (!user) setLoggedOut(true);
+      if (!user) {
+        setLoggedOut(true);
+        setUser(null);
+      } else {
+        setUser(user);
+      }
     });
 
     return () => unsubscribe();
   }, []);
 
   return {
-    user: auth.currentUser,
+    user,
     logIn,
     logOut,
     loggedOut,
+    setLoggedOut,
   };
 }

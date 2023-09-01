@@ -24,9 +24,10 @@ type ColoredTag = {
 
 export interface AuthState {
   user: User;
-  logIn: () => Promise<User>;
+  logIn: () => void;
   logOut: () => void;
   loggedOut: boolean;
+  setLoggedOut: Dispatch<SetStateAction<boolean>>;
 }
 
 export interface ApiQueryState<Type> {

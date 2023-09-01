@@ -128,6 +128,8 @@ export const useLoadSearchIndexes = async () => {
       await loadLinkMixesIndex(user);
     };
 
-    load();
+    if (user) {
+      load();
+    }
   }, []);
 };

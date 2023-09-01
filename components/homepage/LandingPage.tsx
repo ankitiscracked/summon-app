@@ -6,10 +6,11 @@ import PublicFooter from "../common/PublicFooter";
 import PublicHeader from "../common/PublicHeader";
 
 import axios from "axios";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import summonDashboardImage from "../../public/summon_dashboard.jpg";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import LoadingSpinner from "../messages/LoadingSpinner";
+import { User } from "firebase/auth";
 
 const whySummonStyle = {
   borderRadius: "16px",
@@ -72,32 +73,43 @@ function FeatureCard({ direction, feature }) {
 export default function LandingPage() {
   const auth = useAuth();
   const [showJoinWaitlistForm, setshowJoinWaitlistForm] = useState(false);
-  const [isLoggingIn, setIsLoggingIn] = useState(false);
   const [successMessage, setSuccessMessage] = useState(null);
   const [errorMessage, setErrorMessage] = useState(null);
   const [email, setEmail] = useState(null);
 
   const [isSaving, setIsSaving] = useState(false);
-  async function login() {
-    setIsLoggingIn(true);
-    const user = await auth.logIn();
-    try {
-      await axios.get(`${SUMMON_API_BASE}/waitlist?email=${user.email}`, {
-        headers: { idToken: await user.getIdToken(true) },
-      });
-    } catch (error) {
-      console.log("running in error", error);
-      setshowJoinWaitlistForm(true);
-      auth.logOut();
-    } finally {
-      setIsLoggingIn(false);
+  const isLoggingIn = useRef(false);
+
+  useEffect(() => {
+    async function isInWaitlist(user: User) {
+      try {
+        await axios.get(
+          `${SUMMON_API_BASE}/public/waitlist?email=${user.email}`,
+          {
+            headers: { idToken: await user.getIdToken(true) },
+          }
+        );
+        auth.setLoggedOut(false);
+      } catch (error) {
+        auth.logOut();
+      }
     }
-  }
+
+    if (auth.user) {
+      isLoggingIn.current = true;
+      isInWaitlist(auth.user);
+    } else {
+      if (isLoggingIn.current) {
+        setshowJoinWaitlistForm(true);
+      }
+    }
+  }, [auth.user]);
 
   async function addToWaitlist(email: string) {
+    setErrorMessage(null);
     setIsSaving(true);
     try {
-      await axios.post(`${SUMMON_API_BASE}/waitlist`, { email: email });
+      await axios.post(`${SUMMON_API_BASE}/public/waitlist`, { email: email });
       setSuccessMessage(
         "You have been added to the waitlist. Unlike your situationships, you'll not be left unseen."
       );
@@ -109,11 +121,6 @@ export default function LandingPage() {
       setIsSaving(false);
     }
   }
-
-  console.log("showJoinWaitlistForm: ", showJoinWaitlistForm);
-  console.log("isLoggingIn: ", isLoggingIn);
-
-  if (!isLoggingIn && auth.user) return <Home />;
 
   return (
     <div className="bg-orange-50">
@@ -131,7 +138,7 @@ export default function LandingPage() {
 
             {!showJoinWaitlistForm && (
               <button
-                onClick={login}
+                onClick={() => auth.logIn()}
                 className="mt-8 rounded-md bg-orange-200 px-4 py-1 text-amber-800"
               >
                 Login with Google
@@ -147,6 +154,7 @@ export default function LandingPage() {
                     className="w-full rounded-full border-2 border-amber-900 bg-white px-4 py-1 text-sm text-amber-800 placeholder-gray-500 outline-none"
                   />
                   <button
+                    disabled={!!successMessage}
                     onClick={() => addToWaitlist(email)}
                     className="w-36 rounded-full border border-amber-900 bg-amber-800 px-2 py-0.5 text-sm text-white"
                   >
@@ -215,7 +223,7 @@ export default function LandingPage() {
             Ready to start curating your own internet?
           </p>
           <button
-            onClick={login}
+            onClick={() => auth.logIn()}
             className="mt-8 rounded-md bg-orange-200 px-4 py-1 text-amber-800"
           >
             Login with Google
