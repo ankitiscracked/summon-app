@@ -440,6 +440,8 @@ export interface Stream {
   title: string;
   links?: Link[];
   notes?: Note[];
+  bgColor: string;
+  fgColor: string;
 }
 
 export interface UpdateStreamPayload {

@@ -17,9 +17,14 @@ function SingleStreamResult() {
     `/streams/${streamId}`
   );
 
-  const notesAndLink: Array<Note | Link> = data
-    ? sortBy([...data.notes, ...data.links], "")
-    : [];
+  let notesAndLink: Array<Note | Link> = [];
+
+  if (data && data.notes) {
+    notesAndLink = [...notesAndLink, ...data.notes];
+  }
+  if (data && data.links) {
+    notesAndLink = [...notesAndLink, ...data.links];
+  }
 
   if (isLoading) {
     return <LoadingMessage itemTitle="your link mix" />;

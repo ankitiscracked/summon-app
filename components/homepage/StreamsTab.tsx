@@ -21,17 +21,41 @@ export default function StreamsTab() {
   return (
     <>
       {data && (
-        <div className="mt-8 flex flex-col space-y-2 divide-y">
+        <div className="mt-8 flex space-x-8">
           {data.map((stream) => (
+            // <Link
+            //   className="p-2"
+            //   href={{
+            //     pathname: "/streams/[stream]",
+            //     query: { stream: stream.id },
+            //   }}
+            //   key={stream.id}
+            // >
+            //   {stream.title}
+            // </Link>
+
             <Link
-              className="p-2"
+              className="w-48 rounded-md border-2 border-dotted"
+              key={stream.id}
               href={{
                 pathname: "/streams/[stream]",
                 query: { stream: stream.id },
               }}
-              key={stream.id}
             >
-              {stream.title}
+              <div
+                className="flex h-full flex-col  p-4"
+                style={{ backgroundColor: stream.bgColor }}
+              >
+                {/* <div className="flex-1"></div> */}
+                <div className="">
+                  <span
+                    style={{ color: stream.fgColor }}
+                    className="text-3xl font-bold text-gray-700"
+                  >
+                    {stream.title}
+                  </span>
+                </div>
+              </div>
             </Link>
           ))}
         </div>
