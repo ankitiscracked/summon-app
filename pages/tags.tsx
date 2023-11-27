@@ -7,6 +7,7 @@ import LoadingMessage from "../components/messages/LoadingMessage";
 import { useAuth } from "../utils/useAuth";
 import { useContext } from "react";
 import { UserPreferenceContext } from "../utils/renderUtils";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function TagsResult() {
   const { user } = useAuth();
@@ -75,9 +76,16 @@ function TagsResult() {
 }
 
 export default function Tags() {
+  const { user } = useAuth();
   return (
-    <Layout>
-      <TagsResult />
-    </Layout>
+    <>
+      {user ? (
+        <Layout>
+          <TagsResult />
+        </Layout>
+      ) : (
+        <SummonSplashScreen />
+      )}
+    </>
   );
 }

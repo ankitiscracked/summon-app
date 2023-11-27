@@ -7,6 +7,7 @@ import LoadingMessage from "../components/messages/LoadingMessage";
 import { useAuth } from "../utils/useAuth";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import { useContext } from "react";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function TopicsResult() {
   const { user } = useAuth();
@@ -79,9 +80,17 @@ function TopicsResult() {
 }
 
 export default function Topics() {
+  const { user } = useAuth();
+
   return (
-    <Layout>
-      <TopicsResult />
-    </Layout>
+    <>
+      {user ? (
+        <Layout>
+          <TopicsResult />
+        </Layout>
+      ) : (
+        <SummonSplashScreen />
+      )}
+    </>
   );
 }

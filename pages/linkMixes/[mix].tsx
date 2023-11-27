@@ -11,6 +11,7 @@ import { SUMMON_API_BASE } from "../../utils/constants";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 
 function SingleMixResult() {
   const { user } = useAuth();
@@ -119,9 +120,17 @@ function SingleMixResult() {
 }
 
 export default function SingleLinkMix() {
+  const { user } = useAuth();
+
   return (
-    <Layout>
-      <SingleMixResult />
-    </Layout>
+    <>
+      {user ? (
+        <Layout>
+          <SingleMixResult />
+        </Layout>
+      ) : (
+        <SummonSplashScreen />
+      )}
+    </>
   );
 }

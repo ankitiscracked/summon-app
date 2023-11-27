@@ -51,7 +51,7 @@ export interface LinkMetadata {
   title?: string;
 }
 
-export interface Link {
+export interface Link extends StreamItem {
   id: string;
   title: string;
   url: string;
@@ -201,6 +201,11 @@ export interface Links {
   timeGroupedLinks: Record<TimeGroup, Link[]>;
 }
 
+export interface Streams {
+  top: Stream[];
+  recent: Stream[];
+}
+
 export type LinkItemData = {
   link: Link;
   padding: number;
@@ -308,15 +313,14 @@ const StreamSchema = z.object({
 });
 
 const NoteSchema = z.object({
-  chunks: z.string().array(),
+  chunks: z.string().array().min(1),
 });
 
 export type SelectStream = z.infer<typeof StreamSchema>;
 
 export const QuickNoteFormSchema = z.object({
   note: NoteSchema,
-  stream: StreamSchema.optional(),
-  linkUrl: z.string().optional(),
+  stream: StreamSchema,
 });
 
 export type QuickNoteFormData = z.infer<typeof QuickNoteFormSchema>;
@@ -419,14 +423,11 @@ export type LinkMixesResult = {
   rest: LinkMix[];
 };
 
-export interface Note {
-  id: string;
-  linkId?: string;
+export interface Note extends StreamItem {
   chunks: string[];
-  bgColor: string;
-  fgColor: string;
-  createdOn: number;
-  itemType: ItemType;
+  bgColor?: string;
+  fgColor?: string;
+  updatedOn?: number;
 }
 
 export interface UserPreference {
@@ -435,18 +436,56 @@ export interface UserPreference {
   homepageItemView?: "LIST" | "CARD";
 }
 
+export type StreamItemType = "LINK" | "SNIPPET" | "IMAGE" | "NOTE";
+export interface StreamItem {
+  createdOn?: number;
+  type?: StreamItemType;
+}
 export interface Stream {
-  id?: string;
+  id: string;
   title: string;
-  links?: Link[];
-  notes?: Note[];
+  items: StreamItem[];
   bgColor: string;
   fgColor: string;
 }
+export interface StreamImage extends StreamItem {
+  url: string;
+  sourceUrl: string;
+  note: Note;
+}
 
-export interface UpdateStreamPayload {
-  id: string;
-  link?: { title?: string; url: string };
+export interface StreamSnippet extends StreamItem {
+  chunks: string[];
+  note: Note;
+  sourceUrl: string;
+}
+
+export interface Image extends StreamItem {
+  url: string;
+  sourceUrl: string;
+  note: Note;
+  createdOn: number;
+}
+
+export interface Snippet extends StreamItem {
+  chunks: string[];
+  note: Note;
+  createdOn: number;
+  sourceUrl: string;
+}
+
+export interface StreamPayload {
+  link?: Pick<Link, "title" | "url" | "note" | "createdOn">;
+  image?: Image;
+  snippet?: Snippet;
+  note?: Note;
   linkIds?: string[];
-  note?: string;
+  noteIds?: string[];
+}
+export interface SaveStreamPayload extends StreamPayload {
+  title: string;
+}
+
+export interface UpdateStreamPayload extends StreamPayload {
+  streamId: string;
 }

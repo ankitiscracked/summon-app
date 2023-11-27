@@ -14,7 +14,6 @@ import {
 } from "../../utils/renderUtils";
 import InboxTab from "./InboxTab";
 import LinksTab from "./LinksTab";
-import RecentsTab from "./RecentsTab";
 import SessionsTab from "./SessionsTab";
 import StreamsTab from "./StreamsTab";
 

@@ -1,7 +1,9 @@
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   DoubleArrowRightIcon,
   MagnifyingGlassIcon,
 } from "@radix-ui/react-icons";
+import Link from "next/link";
 import { Dispatch, SetStateAction, useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useQueryClient } from "react-query";
@@ -10,12 +12,10 @@ import {
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../utils/renderUtils";
+import { UserPreference } from "../utils/types";
 import Fallback from "./common/Fallback";
 import LinkDialog from "./common/LinkDialog";
 import SettingsMenu from "./common/SettingsMenu";
-import LinkDialogTrigger from "./links/LinkDialogTrigger";
-import Link from "next/link";
-import { UserPreference } from "../utils/types";
 
 export default function Header({
   setOpenCommandPallette,
@@ -79,11 +79,11 @@ export default function Header({
         </button>
         <LinkDialog
           trigger={
-            <LinkDialogTrigger>
+            <Dialog.Trigger asChild>
               <button className="ml-4 flex h-6 items-center rounded-2xl bg-orange-100 px-4 py-1 text-sm text-amber-700 focus:outline-none">
                 Add Link
               </button>
-            </LinkDialogTrigger>
+            </Dialog.Trigger>
           }
         />
       </div>

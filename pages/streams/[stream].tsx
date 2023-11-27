@@ -1,11 +1,98 @@
 import { useRouter } from "next/router";
-import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
-import { Link, Note, Stream } from "../../utils/types";
-import LoadingMessage from "../../components/messages/LoadingMessage";
-import Layout from "../../components/Layout";
 import { useContext } from "react";
+import Layout from "../../components/Layout";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
+import LoadingMessage from "../../components/messages/LoadingMessage";
 import QuickNotePopover from "../../components/streams/QuickNotePopover";
-import { sortBy } from "lodash";
+import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
+import {
+  Image,
+  Link,
+  Note,
+  Stream,
+  StreamImage,
+  StreamSnippet,
+} from "../../utils/types";
+import { useAuth } from "../../utils/useAuth";
+
+function NoteItem({ note }: { note: Note }) {
+  return (
+    <div
+      className="flex flex-col space-y-2 rounded-md border p-4 shadow-sm"
+      style={{ backgroundColor: note.bgColor }}
+    >
+      {note.chunks.map((chunk, i) => (
+        <p key={i} className="text-[12px]" style={{ color: note.fgColor }}>
+          {chunk}
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function ImageItem({ image }: { image: StreamImage }) {
+  return (
+    <div className="flex flex-col rounded-md border shadow-sm">
+      <a href={image.url} target="_blank" rel="noreferrer">
+        <img src={image.url} className="rounded-t-md" />
+      </a>
+      <a
+        className=" overflow-clip bg-gray-100 p-2 text-xs text-blue-700"
+        target="_blank"
+        rel="noreferrer"
+        href={image.sourceUrl}
+      >
+        {image.sourceUrl}
+      </a>
+    </div>
+  );
+}
+
+function SnippetItem({ snippet }: { snippet: StreamSnippet }) {
+  return (
+    <div
+      className="flex flex-col space-y-2 rounded-md border shadow-sm"
+      // style={{ backgroundColor: note.bgColor }}
+    >
+      <div className="p-4">
+        {snippet.chunks.map((chunk, i) => (
+          <p
+            key={i}
+            className="text-[12px]"
+            // style={{ color: note.fgColor }}
+          >
+            {chunk}
+          </p>
+        ))}
+      </div>
+
+      <a
+        className="bg-gray-100 p-2 text-xs text-blue-700"
+        target="_blank"
+        rel="noreferrer"
+        href={snippet.sourceUrl}
+      >
+        {snippet.sourceUrl}
+      </a>
+    </div>
+  );
+}
+
+function LinkItem({ link }: { link: Link }) {
+  return (
+    <>
+      <a href={link.url} target="_blank" rel="noreferrer">
+        <img
+          src={link.metadata?.image}
+          alt="Link image"
+          className="rounded-t-lg"
+        />
+        <p className="text-base">{link.title}</p>
+      </a>
+      ;
+    </>
+  );
+}
 
 function SingleStreamResult() {
   const router = useRouter();
@@ -17,17 +104,8 @@ function SingleStreamResult() {
     `/streams/${streamId}`
   );
 
-  let notesAndLink: Array<Note | Link> = [];
-
-  if (data && data.notes) {
-    notesAndLink = [...notesAndLink, ...data.notes];
-  }
-  if (data && data.links) {
-    notesAndLink = [...notesAndLink, ...data.links];
-  }
-
   if (isLoading) {
-    return <LoadingMessage itemTitle="your link mix" />;
+    return <LoadingMessage itemTitle="your stream of consciousness" />;
   }
 
   if (error) {
@@ -48,51 +126,27 @@ function SingleStreamResult() {
             <span className="ml-8 p-2 text-2xl font-bold text-amber-900">
               {data.title}
             </span>
-            <span className="mt-1 rounded-md border px-1 py-0.5 text-[8px] text-gray-900">
-              STREAM OF CONSCIOUSNESS
-            </span>
           </div>
           <div className={`grid grid-cols-5 gap-8 px-8 py-4`}>
-            {notesAndLink.map((item, i) => {
-              if (item.itemType === "NOTE") {
+            {data.items?.map((item, index) => {
+              if (item.type === "NOTE") {
                 const note = item as Note;
-                return (
-                  <div
-                    key={i}
-                    className="flex flex-col space-y-2 rounded-md border p-4 shadow-sm"
-                    style={{ backgroundColor: note.bgColor }}
-                  >
-                    {note.chunks.map((chunk, i) => (
-                      <p
-                        key={i}
-                        className="text-[12px]"
-                        style={{ color: note.fgColor }}
-                      >
-                        {chunk}
-                      </p>
-                    ))}
-                  </div>
-                );
+                return <NoteItem note={note} key={index} />;
               }
 
-              if (item.itemType === "LINK") {
+              if (item.type === "IMAGE") {
+                const image = item as StreamImage;
+                return <ImageItem image={image} key={index} />;
+              }
+
+              if (item.type === "SNIPPET") {
+                const snippet = item as StreamSnippet;
+                return <SnippetItem snippet={snippet} key={index} />;
+              }
+
+              if (item.type === "LINK") {
                 const link = item as Link;
-                let src: string;
-                if (link.mediaType && link.mediaType === "IMAGE") {
-                  src = link.url;
-                } else {
-                  src = link.metadata.image;
-                }
-                return (
-                  <a href={link.url} key={item.id} className="rounded-md">
-                    <img src={src} className="rounded-t-md" />
-                    <div className="bordertext-sm rounded-b-md text-gray-700">
-                      {link.title && link.title.length > 0 && (
-                        <p className="p-2">{link.title}</p>
-                      )}
-                    </div>
-                  </a>
-                );
+                return <LinkItem link={link} key={index} />;
               }
             })}
           </div>
@@ -105,9 +159,17 @@ function SingleStreamResult() {
 }
 
 export default function SingleStream() {
+  const { user } = useAuth();
+
   return (
-    <Layout>
-      <SingleStreamResult />
-    </Layout>
+    <>
+      {user ? (
+        <Layout>
+          <SingleStreamResult />
+        </Layout>
+      ) : (
+        <SummonSplashScreen />
+      )}
+    </>
   );
 }

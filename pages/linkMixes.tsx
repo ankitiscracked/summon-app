@@ -6,6 +6,8 @@ import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
 import { LinkMixesResult } from "../utils/types";
+import { useAuth } from "../utils/useAuth";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function LinkMixesResult() {
   const userPreferences = useContext(UserPreferenceContext);
@@ -93,9 +95,17 @@ function LinkMixesResult() {
 }
 
 export default function LinkMixes() {
+  const { user } = useAuth();
+
   return (
-    <Layout>
-      <LinkMixesResult />
-    </Layout>
+    <>
+      {user ? (
+        <Layout>
+          <LinkMixesResult />
+        </Layout>
+      ) : (
+        <SummonSplashScreen />
+      )}
+    </>
   );
 }

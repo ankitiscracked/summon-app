@@ -10,6 +10,8 @@ import {
   useAppliedFilters,
 } from "../utils/renderUtils";
 import { Link, Session } from "../utils/types";
+import { useAuth } from "../utils/useAuth";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function SearchResults() {
   const router = useRouter();
@@ -47,9 +49,17 @@ function SearchResults() {
 }
 
 export default function Search() {
+  const { user } = useAuth();
+
   return (
-    <Layout>
-      <SearchResults />
-    </Layout>
+    <>
+      {user ? (
+        <Layout>
+          <SearchResults />
+        </Layout>
+      ) : (
+        <SummonSplashScreen />
+      )}
+    </>
   );
 }

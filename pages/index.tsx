@@ -2,8 +2,8 @@ import Image from "next/image";
 import HomePage from "../components/HomePage";
 import LandingPage from "../components/homepage/LandingPage";
 import Layout from "../components/Layout";
-import summonLogo from "../public/Summon.png";
 import { useAuth } from "../utils/useAuth";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 export default function Home() {
   const auth = useAuth();
@@ -19,9 +19,7 @@ export default function Home() {
           <HomePage />
         </Layout>
       ) : (
-        <div className="flex h-screen items-center justify-center">
-          <Image src={summonLogo} alt="Summon Logo" />
-        </div>
+        <SummonSplashScreen />
       )}
     </>
   );

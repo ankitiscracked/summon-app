@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { useApiQuery } from "../../utils/renderUtils";
-import { Stream } from "../../utils/types";
+import { Streams } from "../../utils/types";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 
 export default function StreamsTab() {
-  const { isLoading, error, data } = useApiQuery<Stream[]>(
-    ["streams"],
-    "/streams"
+  const { isLoading, error, data } = useApiQuery<Streams>(
+    ["streams", "homepage"],
+    "/streams/homepage"
   );
 
   if (isLoading) {
@@ -18,46 +18,67 @@ export default function StreamsTab() {
     return <ErrorMessage itemTitle="Stream" />;
   }
 
+  console.log(data);
+
   return (
     <>
       {data && (
-        <div className="mt-8 flex space-x-8">
-          {data.map((stream) => (
-            // <Link
-            //   className="p-2"
-            //   href={{
-            //     pathname: "/streams/[stream]",
-            //     query: { stream: stream.id },
-            //   }}
-            //   key={stream.id}
-            // >
-            //   {stream.title}
-            // </Link>
-
-            <Link
-              className="w-48 rounded-md border-2 border-dotted"
-              key={stream.id}
-              href={{
-                pathname: "/streams/[stream]",
-                query: { stream: stream.id },
-              }}
-            >
-              <div
-                className="flex h-full flex-col  p-4"
-                style={{ backgroundColor: stream.bgColor }}
-              >
-                {/* <div className="flex-1"></div> */}
-                <div className="">
-                  <span
-                    style={{ color: stream.fgColor }}
-                    className="text-3xl font-bold text-gray-700"
+        <div>
+          <section className="mt-8">
+            <span className="text-md font-semibold">Top Streams</span>
+            <div className="mt-4 grid grid-cols-5 gap-4">
+              {data.top.map((stream) => (
+                <Link
+                  className="rounded-md border shadow-sm"
+                  key={stream.id}
+                  href={{
+                    pathname: "/streams/[stream]",
+                    query: { stream: stream.id },
+                  }}
+                >
+                  <div
+                    className="flex h-full flex-col  p-4"
+                    style={{ backgroundColor: stream.bgColor }}
                   >
-                    {stream.title}
-                  </span>
-                </div>
-              </div>
-            </Link>
-          ))}
+                    <span
+                      style={{ color: stream.fgColor }}
+                      className="text-xl font-semibold text-gray-700"
+                    >
+                      {stream.title}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-12">
+            <span className="text-md font-semibold">All Streams</span>
+            <div className="mt-4 grid grid-cols-5 gap-4">
+              {data.recent.map((stream) => (
+                <Link
+                  className="rounded-md border shadow-sm"
+                  key={stream.id}
+                  href={{
+                    pathname: "/streams/[stream]",
+                    query: { stream: stream.id },
+                  }}
+                >
+                  <div
+                    className="flex h-full flex-col  p-4"
+                    style={{ backgroundColor: stream.bgColor }}
+                  >
+                    <span
+                      style={{ color: stream.fgColor }}
+                      className="text-xl font-semibold text-gray-700"
+                    >
+                      {stream.title}
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
         </div>
       )}
     </>

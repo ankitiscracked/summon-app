@@ -47,9 +47,7 @@ export default function Layout({ children }) {
   return (
     <UserPreferenceContext.Provider value={userPreferences ?? data}>
       <div className="flex">
-        <ErrorBoundary FallbackComponent={Fallback}>
-          <Sidebar setUserPreferences={setUserPreferences} />
-        </ErrorBoundary>
+        <Sidebar setUserPreferences={setUserPreferences} />
 
         <CommonActionsContext.Provider
           value={{
@@ -62,19 +60,15 @@ export default function Layout({ children }) {
           }}
         >
           <div className="flex-1 transition-all duration-300 ease-in-out">
-            <ErrorBoundary FallbackComponent={Fallback}>
-              <Header
-                setOpenCommandPallette={setOpenCommandPallette}
-                setUserPreferences={setUserPreferences}
-              />
-            </ErrorBoundary>
+            <Header
+              setOpenCommandPallette={setOpenCommandPallette}
+              setUserPreferences={setUserPreferences}
+            />
 
-            <ErrorBoundary FallbackComponent={Fallback}>
-              <CommandPallete
-                openCommandPallette={openCommandPallette}
-                setOpenCommandPallette={setOpenCommandPallette}
-              />
-            </ErrorBoundary>
+            <CommandPallete
+              openCommandPallette={openCommandPallette}
+              setOpenCommandPallette={setOpenCommandPallette}
+            />
             {children}
             <div className="fixed bottom-0 right-0 mr-4 mb-4 flex">
               <HelpDropdown />

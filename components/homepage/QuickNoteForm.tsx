@@ -2,23 +2,36 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { isEmpty } from "lodash";
 import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, FormState, useForm } from "react-hook-form";
+import { useQueryClient } from "react-query";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllStreams } from "../../utils/apiUtils";
 import { SUMMON_API_BASE } from "../../utils/constants";
-import { QuickNoteFormData, QuickNoteFormSchema } from "../../utils/types";
+import {
+  Note,
+  QuickNoteFormData,
+  QuickNoteFormSchema,
+  SaveStreamPayload,
+  UpdateStreamPayload,
+} from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
+import SubmitFeedback from "../common/SubmitFeedback";
 import LoadingSpinner from "../messages/LoadingSpinner";
-import { useQueryClient } from "react-query";
 
-function SubmitButton({ isSaving }: { isSaving: boolean }) {
+function SubmitButton({
+  isSaving,
+  formState,
+}: {
+  isSaving: boolean;
+  formState: FormState<QuickNoteFormData>;
+}) {
   return (
     <div className="flex items-center space-x-2">
       <button
-        disabled={isSaving}
+        disabled={isSaving || !formState.isValid}
         type="submit"
         className="max-w-max rounded-full border bg-amber-800
-              py-1 px-4 text-xs text-white outline-none
+              py-1 px-6 text-sm text-white outline-none
           hover:bg-amber-900 focus:ring-1 focus:ring-slate-400 focus:ring-offset-2
           disabled:opacity-25"
       >
@@ -41,71 +54,59 @@ export default function QuickNoteForm({
   const [note, setNote] = useState("");
   const queryClient = useQueryClient();
 
-  const {
-    register,
-    handleSubmit,
-    watch,
-    control,
-    reset,
-    formState: { errors },
-  } = useForm<QuickNoteFormData>({
-    resolver: zodResolver(QuickNoteFormSchema),
-  });
+  const [successMessage, setSuccessMessage] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
+
+  const { handleSubmit, control, reset, formState } =
+    useForm<QuickNoteFormData>({
+      resolver: zodResolver(QuickNoteFormSchema),
+    });
+
+  console.log("form state: ", formState);
 
   const streamLoadOptions = (inputValue: string) =>
     getAllStreams(inputValue, user);
 
-  const submitNote = handleSubmit(async (data) => {
+  function resetForm() {
+    setNote(null);
+  }
+
+  function clearStatusMessages() {
+    setSuccessMessage(null);
+    setErrorMessage(null);
+  }
+
+  const submitNote = handleSubmit(async (formData) => {
+    clearStatusMessages();
     setIsSaving(true);
     try {
-      let paylaod;
-      if (data.stream) {
-        if (data.stream.id) {
-          paylaod = {
-            id: data.stream.id,
-            note: data.note,
-          };
-        } else {
-          paylaod = {
-            title: data.stream.value,
-            note: data.note,
-          };
-        }
-        await axios.post(`${SUMMON_API_BASE}/streams`, paylaod, {
-          headers: { idToken: await user.getIdToken(true) },
-        });
-      } else if (streamId) {
-        paylaod = { id: streamId, note: data.note, linkUrl: data.linkUrl };
-        await axios.put(`${SUMMON_API_BASE}/streams/${streamId}`, paylaod, {
-          headers: { idToken: await user.getIdToken(true) },
-        });
-        queryClient.invalidateQueries(["stream", streamId]);
-      } else {
-        paylaod = {
-          note: data.note,
-        };
-        await axios.post(`${SUMMON_API_BASE}/notes`, paylaod, {
-          headers: { idToken: await user.getIdToken(true) },
-        });
+      if (formData.stream.id || streamId) {
+        await addNoteToStream(formData, streamId);
+      } else if (formData.stream.value) {
+        await addNoteToNewStream(formData);
       }
-      reset();
+
+      setSuccessMessage("Note has been saved to stream");
+      resetForm();
     } catch (error) {
       console.log(error);
+      setErrorMessage("Failed to save note to the stream");
     } finally {
       setIsSaving(false);
     }
   });
 
   return (
-    <form onSubmit={submitNote} className="flex h-[80%] flex-col">
+    <form onSubmit={submitNote} className="mt-4 flex h-1/3 flex-col">
       <Controller
         name="note"
         control={control}
         render={({ field: { onChange, value = [] } }) => (
           <textarea
-            className="h-full w-full flex-grow rounded-md border p-2 text-sm text-gray-700 focus:outline-none"
+            className="w-full flex-grow rounded-md border p-2 text-sm text-gray-700 focus:outline-none"
             placeholder="Enter your stream of consciousness"
             onChange={(e) => {
+              clearStatusMessages();
               const text = e.target.value;
               setNote(text);
               const chunks = text
@@ -121,21 +122,63 @@ export default function QuickNoteForm({
         <Controller
           name="stream"
           control={control}
-          defaultValue={{ label: "", value: "", id: "" }}
           render={({ field }) => (
             <AsyncCreatableSelect
               {...field}
               loadOptions={streamLoadOptions}
               placeholder="Choose or create stream"
-              className="text-xs"
+              isClearable={true}
+              backspaceRemovesValue={true}
+              className="mt-2 text-xs"
               name="stream"
             />
           )}
         />
       )}
       <div className="mt-2 flex items-center justify-between">
-        <SubmitButton isSaving={isSaving} />
+        <SubmitButton isSaving={isSaving} formState={formState} />
       </div>
+
+      <SubmitFeedback
+        successMessage={successMessage}
+        errorMessage={errorMessage}
+      />
     </form>
   );
+
+  async function addNoteToNewStream(formData: {
+    note?: { chunks?: string[] };
+    stream?: { label?: string; value?: string; id?: string };
+  }) {
+    const paylaod: SaveStreamPayload | UpdateStreamPayload = {
+      title: formData.stream.value,
+      note: formData.note as Note,
+    };
+    await axios.post(`${SUMMON_API_BASE}/streams`, paylaod, {
+      headers: { idToken: await user.getIdToken(true) },
+    });
+  }
+
+  async function addNoteToStream(
+    formData: {
+      note?: { chunks?: string[] };
+      stream?: { label?: string; value?: string; id?: string };
+    },
+    streamId?: string
+  ) {
+    const paylaod: SaveStreamPayload | UpdateStreamPayload = {
+      streamId: streamId ?? formData.stream.id,
+      note: formData.note as Note,
+    };
+    await axios.put(
+      `${SUMMON_API_BASE}/streams/${formData.stream.id}`,
+      paylaod,
+      {
+        headers: { idToken: await user.getIdToken(true) },
+      }
+    );
+
+    // refresh the stream page contents after adding any item to it
+    if (streamId) queryClient.invalidateQueries(["stream", streamId]);
+  }
 }

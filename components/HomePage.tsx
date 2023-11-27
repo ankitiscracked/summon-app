@@ -4,9 +4,8 @@ import { UserPreferenceContext } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
 import Fallback from "./common/Fallback";
 import HomePageTabs from "./homepage/HomePageTabs";
-import TimeSaved from "./homepage/TimeSaved";
-import NotesEditor from "./notes/NotesEditor";
 import QuickNoteForm from "./homepage/QuickNoteForm";
+import TimeSaved from "./homepage/TimeSaved";
 
 export default function HomePage() {
   const userPreferences = useContext(UserPreferenceContext);
@@ -32,12 +31,8 @@ export default function HomePage() {
         <HomePageTabs />
       </div>
       <div className="mt-28 flex w-[28%] flex-col">
-        <ErrorBoundary FallbackComponent={Fallback}>
-          <TimeSaved />
-        </ErrorBoundary>
-        <div className="mt-8">
-          <QuickNoteForm showStreamSelect={true} />
-        </div>
+        <TimeSaved />
+        <QuickNoteForm showStreamSelect={true} />
       </div>
     </div>
   );
