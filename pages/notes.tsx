@@ -3,7 +3,7 @@ import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
-import { Note } from "../utils/types";
+import { Note } from "../utils/types/streamTypes";
 
 function NotesResult() {
   const userPreferences = useContext(UserPreferenceContext);
@@ -34,9 +34,9 @@ function NotesResult() {
               </h3>
               {data && (
                 <div className="mt-8 grid grid-cols-4 gap-8">
-                  {data.map((note) => (
+                  {data.map((note, index) => (
                     <div
-                      key={note.id}
+                      key={index}
                       className="flex flex-col space-y-2 rounded-md border bg-amber-50 p-4 shadow-sm"
                       style={{ backgroundColor: note.bgColor }}
                     >

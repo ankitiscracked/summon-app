@@ -11,17 +11,18 @@ import { getAllTags, getAllTopics, getLinkPayload } from "../../utils/apiUtils";
 import { checkHttpUrl } from "../../utils/appUtils";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { useLinkMutation } from "../../utils/renderUtils";
-import {
-  EditedLinkAction,
-  Link,
-  LinkFormData,
-  LinkFormSchema,
-  LinkMetadata,
-} from "../../utils/types";
+
 import { useAuth } from "../../utils/useAuth";
 import LoadingSpinner from "../messages/LoadingSpinner";
 
 import isEmpty from "lodash/isEmpty";
+import {
+  Link,
+  LinkFormData,
+  LinkFormSchema,
+  LinkMetadata,
+} from "../../utils/types/linkTypes";
+import { EditedLinkAction } from "../../utils/types/userActionTypes";
 
 function SubmitButton({ isSaving }: { isSaving: boolean }) {
   return (

@@ -1,14 +1,15 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
-import {
-  IsItemSelected,
-  PinItem,
-  SelectItemsAction,
-  Session,
-} from "../../utils/types";
+
 import SessionItem from "./SessionItem";
 import { useContext } from "react";
 import { UserPreferenceContext } from "../../utils/renderUtils";
 import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { PinItem } from "../../utils/types/commonTypes";
+import {
+  IsItemSelected,
+  SelectItemsAction,
+} from "../../utils/types/userActionTypes";
+import { Session } from "../../utils/types/sessionTypes";
 
 export default function PinnedSessions({
   pinned,

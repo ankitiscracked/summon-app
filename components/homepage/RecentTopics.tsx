@@ -1,16 +1,13 @@
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon, TargetIcon } from "@radix-ui/react-icons";
 import { useContext, useState } from "react";
-import {
-  IsItemSelected,
-  Link,
-  SelectItemsAction,
-  Topic,
-  TopicItem,
-} from "../../utils/types";
+
 import LinkItem from "../links/LinkItem";
 import { UserPreferenceContext } from "../../utils/renderUtils";
 import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { TopicItem } from "../../utils/types/commonTypes";
+import { SelectItemsAction } from "../../utils/types/userActionTypes";
+import { Link } from "../../utils/types/linkTypes";
 
 export default function RecentTopics({
   topics,

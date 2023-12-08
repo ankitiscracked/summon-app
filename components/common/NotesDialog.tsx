@@ -1,9 +1,9 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Cross1Icon } from "@radix-ui/react-icons";
 import { useEffect, useRef, useState } from "react";
-import { Link } from "../../utils/types";
 import NotesEditor from "../notes/NotesEditor";
-import { EditedLinkAction } from "../../utils/types";
+import { EditedLinkAction } from "../../utils/types/userActionTypes";
+import { Link } from "../../utils/types/linkTypes";
 
 export default function NotesDialog({
   link,

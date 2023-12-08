@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { useApiQuery } from "../../utils/renderUtils";
-import { Streams } from "../../utils/types";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
+import { Streams } from "../../utils/types/streamTypes";
 
 export default function StreamsTab() {
   const { isLoading, error, data } = useApiQuery<Streams>(

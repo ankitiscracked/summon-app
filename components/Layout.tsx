@@ -1,26 +1,23 @@
 import { useState } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 import {
   CommonActionsContext,
   useApiQuery,
   UserPreferenceContext,
 } from "../utils/renderUtils";
 import CommandPallete from "./command/CommandPallette";
-import Fallback from "./common/Fallback";
 import HelpDropdown from "./common/HelpDropdown";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
-import {
-  Link,
-  LinkOrSessionArray,
-  Session,
-  UserPreference,
-} from "../utils/types";
-import LinkDialog from "./common/LinkDialog";
-import SessionDialog from "./common/SessionDialog";
-import NotesDialog from "./common/NotesDialog";
-import ItemsActionBar from "./common/ItemsActionBar";
+
 import { useLoadSearchIndexes } from "../utils/searchUtils";
+import { UserPreference } from "../utils/types/authTypes";
+import { LinkOrSessionArray } from "../utils/types/commonTypes";
+import { Link } from "../utils/types/linkTypes";
+import { Session } from "../utils/types/sessionTypes";
+import ItemsActionBar from "./common/ItemsActionBar";
+import LinkDialog from "./common/LinkDialog";
+import NotesDialog from "./common/NotesDialog";
+import SessionDialog from "./common/SessionDialog";
 
 export default function Layout({ children }) {
   const [openCommandPallette, setOpenCommandPallette] = useState(false);

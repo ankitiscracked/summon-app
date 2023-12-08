@@ -1,8 +1,12 @@
 import { useContext, useState } from "react";
-import { IsItemSelected, Link, SelectItemsAction } from "../../utils/types";
 import LinkItem from "./LinkItem";
 import { UserPreferenceContext } from "../../utils/renderUtils";
 import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import {
+  IsItemSelected,
+  SelectItemsAction,
+} from "../../utils/types/userActionTypes";
+import { Link } from "../../utils/types/linkTypes";
 
 export default function TimeGroupedLinks({
   links,

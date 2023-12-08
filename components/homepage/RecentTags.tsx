@@ -2,17 +2,15 @@ import { HashtagIcon } from "@heroicons/react/24/solid";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 import { useContext, useState } from "react";
-import {
-  IsItemSelected,
-  Link,
-  SelectItemsAction,
-  Session,
-  TagItem,
-} from "../../utils/types";
+
 import LinkItem from "../links/LinkItem";
 import SessionItem from "../sessions/SessionItem";
 import { UserPreferenceContext } from "../../utils/renderUtils";
 import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { TagItem } from "../../utils/types/commonTypes";
+import { SelectItemsAction } from "../../utils/types/userActionTypes";
+import { Session } from "../../utils/types/sessionTypes";
+import { Link } from "../../utils/types/linkTypes";
 
 export default function RecentTags({
   tags,

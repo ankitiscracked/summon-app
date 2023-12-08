@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useApiQuery } from "../../utils/renderUtils";
-import { Link, LinkOrSessionArray, Links, Session } from "../../utils/types";
 import Fallback from "../common/Fallback";
 import ItemsActionBar from "../common/ItemsActionBar";
 import PinnedLinks from "../links/PinnedLinks";
 import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
+import { LinkOrSessionArray } from "../../utils/types/commonTypes";
+import { Session } from "../../utils/types/sessionTypes";
+import { Link, Links } from "../../utils/types/linkTypes";
 
 export default function LinksTab() {
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);

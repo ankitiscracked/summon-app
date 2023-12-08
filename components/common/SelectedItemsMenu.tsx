@@ -2,8 +2,9 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { CopyIcon, DotsHorizontalIcon, TrashIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { SUMMON_API_BASE } from "../../utils/constants";
-import { Link, Session } from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
+import { Link } from "../../utils/types/linkTypes";
+import { Session } from "../../utils/types/sessionTypes";
 
 export default function SelectedItemsMenu({
   items,

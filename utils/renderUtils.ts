@@ -4,7 +4,6 @@ import {
   Dispatch,
   SetStateAction,
   createContext,
-  useContext,
   useEffect,
   useState,
 } from "react";
@@ -16,18 +15,13 @@ import {
   useQueryClient,
 } from "react-query";
 import { LINK, SUMMON_API_BASE } from "./constants";
-import {
-  ApiQueryState,
-  Filter,
-  InboxItem,
-  Link,
-  LinkOrSessionArray,
-  LinkPayload,
-  Session,
-  UpdateLinkPayload,
-  UpdateSessionPayload,
-  UserPreference,
-} from "./types";
+
+import { ApiQueryState } from "./types/apiTypes";
+import { UserPreference } from "./types/authTypes";
+import { InboxItem, LinkOrSessionArray } from "./types/commonTypes";
+import { Link, LinkPayload, UpdateLinkPayload } from "./types/linkTypes";
+import { Filter } from "./types/queryTypes";
+import { Session, UpdateSessionPayload } from "./types/sessionTypes";
 import { useAuth } from "./useAuth";
 
 type OptionsAndPayload = {

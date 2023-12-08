@@ -1,9 +1,10 @@
 import { Dispatch, SetStateAction, useState } from "react";
 import { createPortal } from "react-dom";
 import { useBulkAddToInboxMutation } from "../../utils/renderUtils";
-import { Link, Session } from "../../utils/types";
 import SelectedItemsMenu from "./SelectedItemsMenu";
 import LinkMixDialog from "./LinkMixDialog";
+import { Link } from "../../utils/types/linkTypes";
+import { Session } from "../../utils/types/sessionTypes";
 
 function Actions({
   items,

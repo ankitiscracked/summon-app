@@ -1,6 +1,6 @@
 import { Combobox } from "@headlessui/react";
 import { TargetIcon } from "@radix-ui/react-icons";
-import { Topic } from "../../utils/types";
+import { Topic } from "../../utils/types/commonTypes";
 
 export default function CommandTopicOption({ topic }: { topic: Topic }) {
   return (

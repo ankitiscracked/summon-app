@@ -1,11 +1,11 @@
 import _ from "lodash";
 import { getTagColors } from "../../utils/constants";
 import { useApiQuery } from "../../utils/renderUtils";
+import { ItemType } from "../../utils/types/commonTypes";
 import {
   ItemActionResult,
   ItemActionsQuery,
-  ItemType,
-} from "../../utils/types";
+} from "../../utils/types/userActionTypes";
 
 function Amount({
   timeScale,

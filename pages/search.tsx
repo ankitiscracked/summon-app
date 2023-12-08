@@ -9,9 +9,10 @@ import {
   useApiQuery,
   useAppliedFilters,
 } from "../utils/renderUtils";
-import { Link, Session } from "../utils/types";
 import { useAuth } from "../utils/useAuth";
 import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import { Link } from "../utils/types/linkTypes";
+import { Session } from "../utils/types/sessionTypes";
 
 function SearchResults() {
   const router = useRouter();

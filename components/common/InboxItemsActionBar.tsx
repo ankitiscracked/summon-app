@@ -1,8 +1,8 @@
 import { Dispatch, SetStateAction } from "react";
 import { createPortal } from "react-dom";
 import { useBulkAddToInboxMutation } from "../../utils/renderUtils";
-import { InboxItem } from "../../utils/types";
 import SelectedItemsMenu from "./SelectedItemsMenu";
+import { InboxItem } from "../../utils/types/commonTypes";
 
 function Actions({
   inboxItems,

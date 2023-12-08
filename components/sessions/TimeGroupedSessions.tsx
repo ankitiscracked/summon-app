@@ -1,8 +1,12 @@
 import { useContext } from "react";
-import { UserPreferenceContext } from "../../utils/renderUtils";
-import { IsItemSelected, SelectItemsAction, Session } from "../../utils/types";
-import SessionItem from "./SessionItem";
 import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { UserPreferenceContext } from "../../utils/renderUtils";
+import { Session } from "../../utils/types/sessionTypes";
+import {
+  IsItemSelected,
+  SelectItemsAction,
+} from "../../utils/types/userActionTypes";
+import SessionItem from "./SessionItem";
 
 export default function TimeGroupedSessions({
   sessions,

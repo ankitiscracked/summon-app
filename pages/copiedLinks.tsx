@@ -6,9 +6,11 @@ import LinkItem from "../components/links/LinkItem";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { HOMEPAGE_ITEM_VIEW, SUMMON_API_BASE } from "../utils/constants";
-import { Link, LinkOrSessionArray, Session } from "../utils/types";
-import { useAuth } from "../utils/useAuth";
 import { UserPreferenceContext } from "../utils/renderUtils";
+import { LinkOrSessionArray } from "../utils/types/commonTypes";
+import { Link } from "../utils/types/linkTypes";
+import { Session } from "../utils/types/sessionTypes";
+import { useAuth } from "../utils/useAuth";
 
 export default function CopiedLinks() {
   const { user } = useAuth();

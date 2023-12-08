@@ -1,6 +1,6 @@
 import { Combobox } from "@headlessui/react";
-import { LinkMix } from "../../utils/types";
 import { MusicalNoteIcon } from "@heroicons/react/24/outline";
+import { LinkMix } from "../../utils/types/linkTypes";
 
 export default function CommandLinkMixOption({
   linkMix,

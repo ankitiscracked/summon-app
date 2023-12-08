@@ -5,13 +5,13 @@ import { useRouter } from "next/router";
 import { useContext } from "react";
 import { useMutation, useQueryClient } from "react-query";
 import Layout from "../../components/Layout";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import GridItem from "../../components/search/GridItem";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
-import { LinkMix } from "../../utils/types";
+import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 
 function SingleMixResult() {
   const { user } = useAuth();

@@ -3,10 +3,11 @@ import { CheckIcon, FileTextIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
 import { CARD_VIEW, LINK, SUMMON_API_BASE } from "../../utils/constants";
-import { ItemAction, LinkItemData } from "../../utils/types";
 import { useAuth } from "../../utils/useAuth";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
+import { LinkItemData } from "../../utils/types/linkTypes";
+import { ItemAction } from "../../utils/types/userActionTypes";
 
 export default function LinkItem({
   link,

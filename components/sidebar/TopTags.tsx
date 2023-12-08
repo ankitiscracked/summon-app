@@ -2,9 +2,8 @@ import { HashtagIcon } from "@heroicons/react/24/solid";
 import * as Accordion from "@radix-ui/react-accordion";
 import { ArrowRightIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
-import { getTagColors } from "../../utils/constants";
 import { useApiQuery } from "../../utils/renderUtils";
-import { Tag } from "../../utils/types";
+import { Tag } from "../../utils/types/commonTypes";
 
 export default function TopTags() {
   const { data } = useApiQuery<Array<Tag>>("topTags", "/tags/top");

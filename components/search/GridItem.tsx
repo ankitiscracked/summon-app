@@ -3,7 +3,8 @@ import { CheckIcon } from "@radix-ui/react-icons";
 import { useContext } from "react";
 import { TwitterTweetEmbed } from "react-twitter-embed";
 import { CommonActionsContext } from "../../utils/renderUtils";
-import { Link, Session } from "../../utils/types";
+import { Link } from "../../utils/types/linkTypes";
+import { Session } from "../../utils/types/sessionTypes";
 
 export default function GridItem({ item }: { item: Link | Session }) {
   const { setSelectedItemsActioin, functions } =

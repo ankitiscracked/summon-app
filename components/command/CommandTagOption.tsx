@@ -1,6 +1,6 @@
 import { Combobox } from "@headlessui/react";
 import { HashtagIcon } from "@heroicons/react/24/solid";
-import { Tag } from "../../utils/types";
+import { Tag } from "../../utils/types/commonTypes";
 
 export default function CommandTagOption({ tag }: { tag: Tag }) {
   {

@@ -7,16 +7,19 @@ import { useQueryClient } from "react-query";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllStreams } from "../../utils/apiUtils";
 import { SUMMON_API_BASE } from "../../utils/constants";
-import {
-  Note,
-  QuickNoteFormData,
-  QuickNoteFormSchema,
-  SaveStreamPayload,
-  UpdateStreamPayload,
-} from "../../utils/types";
+
 import { useAuth } from "../../utils/useAuth";
 import SubmitFeedback from "../common/SubmitFeedback";
 import LoadingSpinner from "../messages/LoadingSpinner";
+import {
+  QuickNoteFormData,
+  QuickNoteFormSchema,
+} from "../../utils/types/commonTypes";
+import {
+  Note,
+  SaveStreamPayload,
+  UpdateStreamPayload,
+} from "../../utils/types/streamTypes";
 
 function SubmitButton({
   isSaving,

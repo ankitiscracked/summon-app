@@ -2,13 +2,13 @@ import { useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { LINK } from "../../utils/constants";
 import { useApiQuery } from "../../utils/renderUtils";
-import { InboxItem } from "../../utils/types";
 import Fallback from "../common/Fallback";
 import InboxItemsActionBar from "../common/InboxItemsActionBar";
 import InboxLinkItem from "../links/InboxLinkItem";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import InboxSessionItem from "../sessions/InboxSessionItem";
+import { InboxItem } from "../../utils/types/commonTypes";
 
 export default function InboxTab() {
   const [selectedItems, setSelectedItems] = useState<InboxItem[]>([]);

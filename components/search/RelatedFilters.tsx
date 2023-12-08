@@ -1,7 +1,7 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 import { useFilter } from "../../utils/renderUtils";
-import { Filter } from "../../utils/types";
+import { Filter } from "../../utils/types/queryTypes";
 
 function FilterItem({ filter }: { filter: Filter }) {
   const [handleAddFilter] = useFilter(filter);

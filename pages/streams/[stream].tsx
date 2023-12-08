@@ -5,15 +5,15 @@ import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import QuickNotePopover from "../../components/streams/QuickNotePopover";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
+
 import {
-  Image,
-  Link,
   Note,
   Stream,
   StreamImage,
   StreamSnippet,
-} from "../../utils/types";
+} from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
+import { Link } from "../../utils/types/linkTypes";
 
 function NoteItem({ note }: { note: Note }) {
   return (

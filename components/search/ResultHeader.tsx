@@ -18,7 +18,7 @@ import {
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../../utils/renderUtils";
-import { Filter } from "../../utils/types";
+import { Filter } from "../../utils/types/queryTypes";
 
 export default function ResultHeader({ filters }: { filters: Filter[] }) {
   const queryClient = useQueryClient();

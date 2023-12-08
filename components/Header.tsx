@@ -12,10 +12,10 @@ import {
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../utils/renderUtils";
-import { UserPreference } from "../utils/types";
 import Fallback from "./common/Fallback";
 import LinkDialog from "./common/LinkDialog";
 import SettingsMenu from "./common/SettingsMenu";
+import { UserPreference } from "../utils/types/authTypes";
 
 export default function Header({
   setOpenCommandPallette,

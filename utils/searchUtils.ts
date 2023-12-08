@@ -1,10 +1,12 @@
 import { Orama, create, insertMultiple, search } from "@orama/orama";
 import axios from "axios";
 import { User } from "firebase/auth";
-import { SUMMON_API_BASE } from "./constants";
-import { Link, LinkMix, Session, Tag, Topic } from "./types";
-import { useAuth } from "./useAuth";
 import { useEffect } from "react";
+import { SUMMON_API_BASE } from "./constants";
+import { Tag, Topic } from "./types/commonTypes";
+import { Link, LinkMix } from "./types/linkTypes";
+import { Session } from "./types/sessionTypes";
+import { useAuth } from "./useAuth";
 
 let linksIndex: Orama;
 let sessionsIndex: Orama;

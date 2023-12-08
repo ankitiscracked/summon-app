@@ -7,7 +7,7 @@ import {
 } from "firebase/auth";
 import { createContext, useContext, useEffect, useState } from "react";
 import { firebaseAuth } from "../data/firebase";
-import { AuthState } from "./types";
+import { AuthState } from "./types/authTypes";
 
 const auth = firebaseAuth;
 

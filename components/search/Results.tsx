@@ -4,7 +4,8 @@ import {
   CommonActionsContext,
   UserPreferenceContext,
 } from "../../utils/renderUtils";
-import { Link, Session } from "../../utils/types";
+import { Link } from "../../utils/types/linkTypes";
+import { Session } from "../../utils/types/sessionTypes";
 import LinkItem from "../links/LinkItem";
 import SessionItem from "../sessions/SessionItem";
 import GridItem from "./GridItem";

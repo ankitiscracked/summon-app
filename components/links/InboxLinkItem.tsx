@@ -3,9 +3,10 @@ import { CheckIcon } from "@radix-ui/react-icons";
 import { Dispatch, SetStateAction, useContext, useState } from "react";
 import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
-import { InboxItem, Link } from "../../utils/types";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
+import { InboxItem } from "../../utils/types/commonTypes";
+import { Link } from "../../utils/types/linkTypes";
 
 export default function InboxLinkItem({
   inboxItem,

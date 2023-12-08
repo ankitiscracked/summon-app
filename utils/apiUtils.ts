@@ -1,7 +1,8 @@
 import axios from "axios";
 const SUMMON_API_BASE = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
 import type { User } from "firebase/auth";
-import { LinkFormData, LinkPayload, SelectStream } from "./types";
+import { SelectStream } from "./types/streamTypes";
+import { LinkFormData, LinkPayload } from "./types/linkTypes";
 
 export const getAllTopics = async (inputValue: string, user: User) => {
   let options = [];

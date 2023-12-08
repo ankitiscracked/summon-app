@@ -1,16 +1,15 @@
 import Image from "next/image";
 import { featureShowcase, moreFeatures } from "../../data/homepage";
-import Home from "../../pages";
 import { useAuth } from "../../utils/useAuth";
 import PublicFooter from "../common/PublicFooter";
 import PublicHeader from "../common/PublicHeader";
 
 import axios from "axios";
+import { User } from "firebase/auth";
 import { useEffect, useRef, useState } from "react";
 import summonDashboardImage from "../../public/summon_dashboard.jpg";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import LoadingSpinner from "../messages/LoadingSpinner";
-import { User } from "firebase/auth";
 
 const whySummonStyle = {
   borderRadius: "16px",

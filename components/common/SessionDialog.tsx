@@ -7,15 +7,16 @@ import { useQueryClient } from "react-query";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllTags } from "../../utils/apiUtils";
 import { useSessionMutation } from "../../utils/renderUtils";
+
+import { useAuth } from "../../utils/useAuth";
+import LoadingSpinner from "../messages/LoadingSpinner";
 import {
-  EditedSessionAction,
   Session,
   UpdateSessionFormData,
   UpdateSessionFormSchema,
   UpdateSessionPayload,
-} from "../../utils/types";
-import { useAuth } from "../../utils/useAuth";
-import LoadingSpinner from "../messages/LoadingSpinner";
+} from "../../utils/types/sessionTypes";
+import { EditedSessionAction } from "../../utils/types/userActionTypes";
 
 function SubmitButton({ isSaving }: { isSaving: boolean }) {
   return (

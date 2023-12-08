@@ -1,5 +1,5 @@
 import React from "react";
-import { ItemsArray, RecentItemsData } from "../../utils/types";
+import { ItemsArray, RecentItemsData } from "../../utils/types/commonTypes";
 
 export default function RecentItemsWidget({
   items,

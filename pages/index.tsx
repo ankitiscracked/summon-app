@@ -1,9 +1,8 @@
-import Image from "next/image";
 import HomePage from "../components/HomePage";
-import LandingPage from "../components/homepage/LandingPage";
 import Layout from "../components/Layout";
-import { useAuth } from "../utils/useAuth";
 import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import LandingPage from "../components/homepage/LandingPage";
+import { useAuth } from "../utils/useAuth";
 
 export default function Home() {
   const auth = useAuth();

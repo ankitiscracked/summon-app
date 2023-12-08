@@ -1,5 +1,5 @@
 import { useAppliedFilters } from "../../utils/renderUtils";
-import { Filter, FilterMetadata } from "../../utils/types";
+import { Filter, FilterMetadata } from "../../utils/types/queryTypes";
 import RelatedFilters from "./RelatedFilters";
 import SearchFilter from "./SearchFilter";
 

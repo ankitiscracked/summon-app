@@ -1,8 +1,6 @@
 import { useContext } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
-import Fallback from "./common/Fallback";
 import HomePageTabs from "./homepage/HomePageTabs";
 import QuickNoteForm from "./homepage/QuickNoteForm";
 import TimeSaved from "./homepage/TimeSaved";

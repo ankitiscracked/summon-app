@@ -1,10 +1,10 @@
 import { Combobox } from "@headlessui/react";
-import { FuzzyMultiSearchResult } from "../../utils/types";
 import CommandLinkOption from "./CommandLinkOption";
 import CommandSessionOption from "./CommandSessionOption";
 import CommandTagOption from "./CommandTagOption";
 import CommandTopicOption from "./CommandTopicOption";
 import CommandLinkMixOption from "./CommandLinkMixOption";
+import { FuzzyMultiSearchResult } from "../../utils/types/apiTypes";
 
 export default function CommandResults({
   commandResults,

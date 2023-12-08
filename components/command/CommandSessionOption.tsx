@@ -1,9 +1,9 @@
 import { Combobox } from "@headlessui/react";
 import { ResumeIcon } from "@radix-ui/react-icons";
 import { useEffect, useState } from "react";
-import { Session } from "../../utils/types";
 import SessionResumingMessage from "../sessions/SessionResumingMessage";
 import { createPortal } from "react-dom";
+import { Session } from "../../utils/types/sessionTypes";
 
 export default function CommandSessionOption({
   session,

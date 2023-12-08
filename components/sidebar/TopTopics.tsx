@@ -5,9 +5,8 @@ import {
   TargetIcon,
 } from "@radix-ui/react-icons";
 import Link from "next/link";
-import { getTagColors } from "../../utils/constants";
 import { useApiQuery } from "../../utils/renderUtils";
-import { Topic } from "../../utils/types";
+import { Topic } from "../../utils/types/commonTypes";
 
 export default function TopTopics() {
   const { data } = useApiQuery<Array<Topic>>("topTopics", "/topics/top");

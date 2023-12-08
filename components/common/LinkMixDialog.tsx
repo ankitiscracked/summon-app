@@ -4,14 +4,14 @@ import { Cross2Icon } from "@radix-ui/react-icons";
 import { Dispatch, SetStateAction } from "react";
 import { useForm } from "react-hook-form";
 import { useLinkMixMutation } from "../../utils/renderUtils";
+
+import LoadingSpinner from "../messages/LoadingSpinner";
 import {
   Link,
-  LinkMix,
   LinkMixFormData,
   LinkMixFormSchema,
   LinkMixPayload,
-} from "../../utils/types";
-import LoadingSpinner from "../messages/LoadingSpinner";
+} from "../../utils/types/linkTypes";
 
 function SubmitButton({ isSaving }: { isSaving: boolean }) {
   return (

@@ -2,7 +2,7 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { useQueryClient } from "react-query";
 import { useInboxMutation, usePinMutation } from "../../utils/renderUtils";
-import { ActionItem, ItemDropdown } from "../../utils/types";
+import { ActionItem, ItemDropdown } from "../../utils/types/commonTypes";
 
 export default function ItemDropdownMenu({
   renderDirection = "left",

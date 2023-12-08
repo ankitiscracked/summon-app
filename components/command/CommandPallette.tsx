@@ -3,13 +3,12 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { LINK, LINKMIX, TAG, TOPIC } from "../../utils/constants";
 import { useApiQuery, useDebounce } from "../../utils/renderUtils";
-import {
-  CommandResultItem,
-  FuzzyMultiSearchResult,
-  Link,
-} from "../../utils/types";
+
 import CommandResults from "./CommandResults";
 import { searchIndex } from "../../utils/searchUtils";
+import { FuzzyMultiSearchResult } from "../../utils/types/apiTypes";
+import { CommandResultItem } from "../../utils/types/commonTypes";
+import { Link } from "../../utils/types/linkTypes";
 
 export default function CommandPallete({
   openCommandPallette,

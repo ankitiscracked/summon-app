@@ -10,9 +10,10 @@ import {
 import { createPortal } from "react-dom";
 import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
-import { InboxItem, Session } from "../../utils/types";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import SessionResumeProgress from "./SessionResumeProgress";
+import { InboxItem } from "../../utils/types/commonTypes";
+import { Session } from "../../utils/types/sessionTypes";
 
 export default function InboxSessionItem({
   inboxItem,

@@ -1,11 +1,11 @@
-import { FormEvent, useState } from "react";
-import LoadingSpinner from "../messages/LoadingSpinner";
 import axios from "axios";
-import { SUMMON_API_BASE } from "../../utils/constants";
-import { useAuth } from "../../utils/useAuth";
-import { useQueryClient } from "react-query";
 import { isEmpty } from "lodash";
-import { UpdateStreamPayload } from "../../utils/types";
+import { FormEvent, useState } from "react";
+import { useQueryClient } from "react-query";
+import { SUMMON_API_BASE } from "../../utils/constants";
+import { UpdateStreamPayload } from "../../utils/types/streamTypes";
+import { useAuth } from "../../utils/useAuth";
+import LoadingSpinner from "../messages/LoadingSpinner";
 
 function SubmitButton({ isSaving }: { isSaving: boolean }) {
   return (
@@ -37,7 +37,10 @@ export default function AddStreamLink({ streamId }: { streamId: string }) {
     e.preventDefault();
     setIsSaving(true);
     try {
-      const paylaod: UpdateStreamPayload = { id: streamId, link: { url: url } };
+      const paylaod: UpdateStreamPayload = {
+        streamId: streamId,
+        link: { url: url, title: "test", createdOn: 123456789 },
+      };
       if (!isEmpty(title)) paylaod.link.title = title;
       await axios.put(`${SUMMON_API_BASE}/streams/${streamId}`, paylaod, {
         headers: { idToken: await user.getIdToken(true) },

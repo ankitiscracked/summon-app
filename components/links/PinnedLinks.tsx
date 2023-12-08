@@ -1,14 +1,15 @@
 import { DrawingPinFilledIcon } from "@radix-ui/react-icons";
 import { useContext, useState } from "react";
+
+import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
+import { UserPreferenceContext } from "../../utils/renderUtils";
+import { PinItem } from "../../utils/types/commonTypes";
+import { Link } from "../../utils/types/linkTypes";
 import {
   IsItemSelected,
-  Link,
-  PinItem,
   SelectItemsAction,
-} from "../../utils/types";
+} from "../../utils/types/userActionTypes";
 import LinkItem from "./LinkItem";
-import { UserPreferenceContext } from "../../utils/renderUtils";
-import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 
 export default function PinnedLinks({
   pinned,

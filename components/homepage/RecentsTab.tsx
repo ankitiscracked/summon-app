@@ -6,13 +6,7 @@ import {
   UserPreferenceContext,
   useApiQuery,
 } from "../../utils/renderUtils";
-import {
-  Link,
-  RecentItems,
-  Session,
-  TagItem,
-  TopicItem,
-} from "../../utils/types";
+
 import Fallback from "../common/Fallback";
 import LinkItem from "../links/LinkItem";
 import ErrorMessage from "../messages/ErrorMessage";
@@ -21,6 +15,9 @@ import SessionItem from "../sessions/SessionItem";
 import RecentItemsWidget from "./RecentItemsWidget";
 import RecentTags from "./RecentTags";
 import RecentTopics from "./RecentTopics";
+import { RecentItems, TagItem, TopicItem } from "../../utils/types/commonTypes";
+import { Link } from "../../utils/types/linkTypes";
+import { Session } from "../../utils/types/sessionTypes";
 
 export default function RecentsTab() {
   const {

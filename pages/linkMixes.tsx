@@ -5,9 +5,9 @@ import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
-import { LinkMixesResult } from "../utils/types";
 import { useAuth } from "../utils/useAuth";
 import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import { LinkMixesResult } from "../utils/types/linkTypes";
 
 function LinkMixesResult() {
   const userPreferences = useContext(UserPreferenceContext);

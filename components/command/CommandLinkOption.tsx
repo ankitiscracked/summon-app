@@ -1,6 +1,6 @@
 import { Combobox } from "@headlessui/react";
-import { Link } from "../../utils/types";
 import Favicon from "../links/Favicon";
+import { Link } from "../../utils/types/linkTypes";
 
 export default function CommandLinkOption({ link }: { link: Link }) {
   return (
