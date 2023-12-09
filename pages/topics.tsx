@@ -8,6 +8,7 @@ import { useAuth } from "../utils/useAuth";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import { useContext } from "react";
 import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import { useRouter } from "next/router";
 
 function TopicsResult() {
   const { user } = useAuth();
@@ -80,7 +81,10 @@ function TopicsResult() {
 }
 
 export default function Topics() {
-  const { user } = useAuth();
+  const { user, loggedOut } = useAuth();
+  const router = useRouter();
+
+  if (loggedOut) router.push("/");
 
   return (
     <>

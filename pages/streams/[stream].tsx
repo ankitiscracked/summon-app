@@ -159,7 +159,10 @@ function SingleStreamResult() {
 }
 
 export default function SingleStream() {
-  const { user } = useAuth();
+  const router = useRouter();
+  const { user, loggedOut } = useAuth();
+
+  if (loggedOut) router.push("/");
 
   return (
     <>

@@ -8,6 +8,7 @@ import { useAuth } from "../utils/useAuth";
 import { useContext } from "react";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import { useRouter } from "next/router";
 
 function TagsResult() {
   const { user } = useAuth();
@@ -76,7 +77,11 @@ function TagsResult() {
 }
 
 export default function Tags() {
-  const { user } = useAuth();
+  const { user, loggedOut } = useAuth();
+  const router = useRouter();
+
+  if (loggedOut) router.push("/");
+
   return (
     <>
       {user ? (

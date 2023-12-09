@@ -8,6 +8,7 @@ import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
 import SummonSplashScreen from "../components/common/SummonSplashScreen";
 import { LinkMixesResult } from "../utils/types/linkTypes";
+import { useRouter } from "next/router";
 
 function LinkMixesResult() {
   const userPreferences = useContext(UserPreferenceContext);
@@ -95,7 +96,10 @@ function LinkMixesResult() {
 }
 
 export default function LinkMixes() {
-  const { user } = useAuth();
+  const { user, loggedOut } = useAuth();
+  const router = useRouter();
+
+  if (loggedOut) router.push("/");
 
   return (
     <>

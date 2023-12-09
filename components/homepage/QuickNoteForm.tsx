@@ -65,8 +65,6 @@ export default function QuickNoteForm({
       resolver: zodResolver(QuickNoteFormSchema),
     });
 
-  console.log("form state: ", formState);
-
   const streamLoadOptions = (inputValue: string) =>
     getAllStreams(inputValue, user);
 

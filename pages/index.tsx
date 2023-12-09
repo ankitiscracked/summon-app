@@ -1,25 +1,22 @@
-import HomePage from "../components/HomePage";
-import Layout from "../components/Layout";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import { useRouter } from "next/router";
+import { useEffect } from "react";
 import LandingPage from "../components/homepage/LandingPage";
 import { useAuth } from "../utils/useAuth";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 export default function Home() {
   const auth = useAuth();
+  const router = useRouter();
 
   if (auth.loggedOut) {
     return <LandingPage />;
   }
 
-  return (
-    <>
-      {auth.user ? (
-        <Layout>
-          <HomePage />
-        </Layout>
-      ) : (
-        <SummonSplashScreen />
-      )}
-    </>
-  );
+  useEffect(() => {
+    if (auth.user) {
+      router.push("/links");
+    }
+  }, [auth.user]);
+
+  return <SummonSplashScreen />;
 }

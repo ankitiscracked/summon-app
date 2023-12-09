@@ -50,7 +50,10 @@ function SearchResults() {
 }
 
 export default function Search() {
-  const { user } = useAuth();
+  const { user, loggedOut } = useAuth();
+  const router = useRouter();
+
+  if (loggedOut) router.push("/");
 
   return (
     <>

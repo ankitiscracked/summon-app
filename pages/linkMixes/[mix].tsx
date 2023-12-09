@@ -120,7 +120,10 @@ function SingleMixResult() {
 }
 
 export default function SingleLinkMix() {
-  const { user } = useAuth();
+  const { user, loggedOut } = useAuth();
+  const router = useRouter();
+
+  if (loggedOut) router.push("/");
 
   return (
     <>

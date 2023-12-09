@@ -1,9 +1,5 @@
-import {
-  ClipboardCopyIcon,
-  DoubleArrowLeftIcon,
-  FileTextIcon,
-  MagnifyingGlassIcon,
-} from "@radix-ui/react-icons";
+import { MusicalNoteIcon } from "@heroicons/react/24/outline";
+import { DoubleArrowLeftIcon } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { useContext } from "react";
 import { ErrorBoundary } from "react-error-boundary";
@@ -17,7 +13,7 @@ import { useAuth } from "../utils/useAuth";
 import Fallback from "./common/Fallback";
 import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
-import { MusicalNoteIcon } from "@heroicons/react/24/outline";
+import { Spotify } from "react-spotify-embed";
 
 export default function Sidebar({ setUserPreferences }) {
   const { user } = useAuth();
@@ -55,22 +51,7 @@ export default function Sidebar({ setUserPreferences }) {
           <ErrorBoundary FallbackComponent={Fallback}>
             <TopTopics />
           </ErrorBoundary>
-          <Link
-            href="/searches"
-            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
-          >
-            <MagnifyingGlassIcon className="h-4 w-4" />
 
-            <p>Saved Searches</p>
-          </Link>
-          <Link
-            href="/copiedLinks"
-            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
-          >
-            <ClipboardCopyIcon className="h-4 w-4" />
-
-            <p>Copied Links</p>
-          </Link>
           <Link
             href="/linkMixes"
             className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
@@ -78,14 +59,6 @@ export default function Sidebar({ setUserPreferences }) {
             <MusicalNoteIcon className="h-4 w-4" />
 
             <p>Link Mixes</p>
-          </Link>
-          <Link
-            href="/notes"
-            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
-          >
-            <FileTextIcon className="h-4 w-4" />
-
-            <p>Notes</p>
           </Link>
         </div>
       </div>

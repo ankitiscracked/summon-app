@@ -1,5 +1,5 @@
 import { RowsIcon, ViewHorizontalIcon } from "@radix-ui/react-icons";
-import * as Tabs from "@radix-ui/react-tabs";
+import Link from "next/link";
 import { useContext } from "react";
 import { useQueryClient } from "react-query";
 import {
@@ -12,10 +12,7 @@ import {
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../../utils/renderUtils";
-import InboxTab from "./InboxTab";
-import LinksTab from "./LinksTab";
-import SessionsTab from "./SessionsTab";
-import StreamsTab from "./StreamsTab";
+import { useRouter } from "next/router";
 
 export default function HomePageTabs() {
   const tabHeaders = ["Links", "Streams", "Sessions", "Inbox"];
@@ -23,85 +20,76 @@ export default function HomePageTabs() {
   const { updateUserPreference } = useUserPreferenceMutation(queryClient);
   const userPreferences = useContext(UserPreferenceContext);
   const { setUserPreferencesAction } = useContext(CommonActionsContext);
+  const router = useRouter();
+
+  console.log(router.asPath);
 
   return (
-    <div className="mt-8 px-4">
-      <Tabs.Root defaultValue="Links">
-        <div className="flex justify-between">
-          <Tabs.List className="flex flex-row space-x-8 rounded-md">
-            {tabHeaders.map((header) => (
-              <Tabs.Trigger
-                key={header}
-                className="flex items-center space-x-2 rounded-md pr-8
-            text-gray-700 outline-none data-[state=inactive]:text-gray-300"
-                value={header}
-              >
-                <p className="text-lg font-extrabold text-inherit">{header}</p>
-              </Tabs.Trigger>
-            ))}
-          </Tabs.List>
-
-          <div className="items-center space-x-4 rounded-md bg-[#F3F3F3] py-1 px-2">
-            <button
-              tabIndex={0}
-              className={`${
-                userPreferences && userPreferences.homepageItemView === "LIST"
-                  ? "bg-white p-1"
-                  : ""
-              }  rounded-md text-slate-500`}
+    <div className="mt-8">
+      <div className="flex justify-between">
+        <div className="flex flex-row space-x-8 rounded-md">
+          {tabHeaders.map((header) => (
+            <Link
+              href={header.toLowerCase()}
+              key={header}
+              className={`flex items-center space-x-2 rounded-md pr-8 outline-none ${
+                "/" + header.toLowerCase() === router.asPath
+                  ? "text-gray-700"
+                  : "text-gray-300"
+              }`}
             >
-              <RowsIcon
-                className="h-3.5 w-3.5"
-                onClick={() => {
-                  setUserPreferencesAction({
-                    ...userPreferences,
-                    homepageItemView: "LIST",
-                  });
-                  updateUserPreference.mutate({
-                    name: HOMEPAGE_ITEM_VIEW,
-                    value: LIST_VIEW,
-                  });
-                }}
-              />
-            </button>
-            <button
-              tabIndex={0}
-              className={`${
-                userPreferences && userPreferences.homepageItemView === "CARD"
-                  ? "bg-white p-1"
-                  : ""
-              } rounded-md text-slate-500`}
-            >
-              <ViewHorizontalIcon
-                className="h-3.5 w-3.5"
-                onClick={() => {
-                  setUserPreferencesAction({
-                    ...userPreferences,
-                    homepageItemView: "CARD",
-                  });
-                  updateUserPreference.mutate({
-                    name: HOMEPAGE_ITEM_VIEW,
-                    value: CARD_VIEW,
-                  });
-                }}
-              />
-            </button>
-          </div>
+              <p className="text-lg font-extrabold text-inherit">{header}</p>
+            </Link>
+          ))}
         </div>
 
-        <Tabs.Content value="Links">
-          <LinksTab />
-        </Tabs.Content>
-        <Tabs.Content value="Streams">
-          <StreamsTab />
-        </Tabs.Content>
-        <Tabs.Content value="Sessions">
-          <SessionsTab />
-        </Tabs.Content>
-        <Tabs.Content value="Inbox">
-          <InboxTab />
-        </Tabs.Content>
-      </Tabs.Root>
+        <div className="items-center space-x-4 rounded-md bg-[#F3F3F3] py-1 px-2">
+          <button
+            tabIndex={0}
+            className={`${
+              userPreferences && userPreferences.homepageItemView === "LIST"
+                ? "bg-white p-1"
+                : ""
+            }  rounded-md text-slate-500`}
+          >
+            <RowsIcon
+              className="h-3.5 w-3.5"
+              onClick={() => {
+                setUserPreferencesAction({
+                  ...userPreferences,
+                  homepageItemView: "LIST",
+                });
+                updateUserPreference.mutate({
+                  name: HOMEPAGE_ITEM_VIEW,
+                  value: LIST_VIEW,
+                });
+              }}
+            />
+          </button>
+          <button
+            tabIndex={0}
+            className={`${
+              userPreferences && userPreferences.homepageItemView === "CARD"
+                ? "bg-white p-1"
+                : ""
+            } rounded-md text-slate-500`}
+          >
+            <ViewHorizontalIcon
+              className="h-3.5 w-3.5"
+              onClick={() => {
+                setUserPreferencesAction({
+                  ...userPreferences,
+                  homepageItemView: "CARD",
+                });
+                updateUserPreference.mutate({
+                  name: HOMEPAGE_ITEM_VIEW,
+                  value: CARD_VIEW,
+                });
+              }}
+            />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
