@@ -1,18 +1,26 @@
-import { useState } from "react";
-import { ErrorBoundary } from "react-error-boundary";
-import { useApiQuery } from "../../utils/renderUtils";
-import Fallback from "../common/Fallback";
-import ItemsActionBar from "../common/ItemsActionBar";
-import ErrorMessage from "../messages/ErrorMessage";
-import LoadingMessage from "../messages/LoadingMessage";
-import PinnedSessions from "../sessions/PinnedSession";
-import TimeGroupedSessions from "../sessions/TimeGroupedSessions";
+import { useEffect, useState } from "react";
+import InfiniteScroll from "react-infinite-scroll-component";
+import {
+  getItemsGroupedAndSortedByMonths,
+  useInfiniteApiQuery,
+} from "../../utils/renderUtils";
 import { LinkOrSessionArray } from "../../utils/types/commonTypes";
-import { Session, Sessions } from "../../utils/types/sessionTypes";
 import { Link } from "../../utils/types/linkTypes";
+import {
+  HomepageSessionsResult,
+  Session,
+} from "../../utils/types/sessionTypes";
+import ErrorMessage from "../messages/ErrorMessage";
+import TimeGroupedSessions from "../sessions/TimeGroupedSessions";
 
 export default function SessionsTab() {
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
+  const [monthBasedSessions, setMonthBasedSessions] = useState<
+    {
+      month: string;
+      items: Session[];
+    }[]
+  >();
 
   const isSelected = (item: Link | Session) => {
     return Boolean(
@@ -20,67 +28,47 @@ export default function SessionsTab() {
     );
   };
 
-  const { isLoading, error, data } = useApiQuery<Sessions>(
-    ["sessions", "homepage"],
-    "/sess/homepage?count=50&offset=0"
-  );
+  const { data, error, fetchNextPage, hasNextPage, isFetching } =
+    useInfiniteApiQuery<HomepageSessionsResult>("homepage_sessions", "SESSION");
 
-  if (isLoading) {
-    return <LoadingMessage itemTitle="Session" />;
-  }
+  // if (isFetching) {
+  //   return <LoadingMessage itemTitle="Link" />;
+  // }
 
   if (error) {
-    return <ErrorMessage itemTitle="Session" />;
+    return <ErrorMessage itemTitle="Link" />;
   }
+
+  useEffect(() => {
+    if (data) {
+      const sessions = data.pages.flatMap((page) => page.timed);
+      const monthBasedLinks =
+        getItemsGroupedAndSortedByMonths<Session>(sessions);
+      setMonthBasedSessions(monthBasedLinks);
+    }
+  }, [data]);
 
   return (
     <>
-      {data && (
-        <div className="mt-8 flex flex-col space-y-8">
-          <ErrorBoundary FallbackComponent={Fallback}>
-            <PinnedSessions
-              pinned={data.pinned}
-              setSelectedItems={setSelectedItems}
-              isSelected={isSelected}
-            />
-          </ErrorBoundary>
-          {data.timeGroupedSessions && (
-            <>
-              <ErrorBoundary FallbackComponent={Fallback}>
-                <TimeGroupedSessions
-                  sessions={data.timeGroupedSessions.today}
-                  heading="Today"
-                  setSelectedItems={setSelectedItems}
-                  isSelected={isSelected}
-                />
-                <TimeGroupedSessions
-                  sessions={data.timeGroupedSessions.yesterday}
-                  heading="Yesterday"
-                  setSelectedItems={setSelectedItems}
-                  isSelected={isSelected}
-                />
-                <TimeGroupedSessions
-                  sessions={data.timeGroupedSessions.earlierThisWeek}
-                  heading="Earlier This Week"
-                  setSelectedItems={setSelectedItems}
-                  isSelected={isSelected}
-                />
-                <TimeGroupedSessions
-                  sessions={data.timeGroupedSessions.earlierThisMonth}
-                  heading="Earlier This Month"
-                  setSelectedItems={setSelectedItems}
-                  isSelected={isSelected}
-                />
-              </ErrorBoundary>
-            </>
-          )}
-          {selectedItems.length > 1 && (
-            <ItemsActionBar
-              items={selectedItems}
-              setSelectedItems={setSelectedItems}
-            />
-          )}
-        </div>
+      {monthBasedSessions && (
+        <InfiniteScroll
+          dataLength={data.pages.length || 0}
+          next={fetchNextPage}
+          hasMore={hasNextPage}
+          loader={<h4>Loading...</h4>}
+        >
+          <div className="mt-8 flex flex-col space-y-8">
+            {monthBasedSessions.map((group, index) => (
+              <TimeGroupedSessions
+                heading={group.month}
+                sessions={group.items}
+                setSelectedItems={setSelectedItems}
+                isSelected={isSelected}
+                key={index}
+              />
+            ))}
+          </div>
+        </InfiniteScroll>
       )}
     </>
   );

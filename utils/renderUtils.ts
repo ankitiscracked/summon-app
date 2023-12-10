@@ -10,6 +10,7 @@ import {
 import {
   QueryClient,
   QueryKey,
+  useInfiniteQuery,
   useMutation,
   useQuery,
   useQueryClient,
@@ -18,11 +19,14 @@ import { LINK, SUMMON_API_BASE } from "./constants";
 
 import { ApiQueryState } from "./types/apiTypes";
 import { UserPreference } from "./types/authTypes";
-import { InboxItem, LinkOrSessionArray } from "./types/commonTypes";
+import { InboxItem, ItemType, LinkOrSessionArray } from "./types/commonTypes";
 import { Link, LinkPayload, UpdateLinkPayload } from "./types/linkTypes";
 import { Filter } from "./types/queryTypes";
 import { Session, UpdateSessionPayload } from "./types/sessionTypes";
 import { useAuth } from "./useAuth";
+import { User } from "firebase/auth";
+import dayjs from "dayjs";
+import { Stream } from "./types/streamTypes";
 
 type OptionsAndPayload = {
   options?: any;
@@ -113,6 +117,36 @@ export const useFilter = (filter) => {
   }
 
   return [handleAddFilter, handleRemoveFilter];
+};
+
+async function fetchItems<T extends { nextPage: number }>(
+  pageParam: number,
+  itemType: ItemType,
+  user: User
+) {
+  const itemPath = itemType === "LINK" ? "links" : "sess";
+  const response = await axios.get(
+    `${SUMMON_API_BASE}/${itemPath}/homepage?pageNumber=${pageParam}`,
+    { headers: { idToken: await user.getIdToken(true) } }
+  );
+  return response.data as T;
+}
+
+export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
+  cacheKey: QueryKey,
+  itemType: ItemType
+) => {
+  const { user } = useAuth();
+  const { data, error, fetchNextPage, hasNextPage, isFetching } =
+    useInfiniteQuery(
+      cacheKey,
+      ({ pageParam = 0 }) => fetchItems<Type>(pageParam, itemType, user),
+      {
+        getNextPageParam: (lastPage, pages) => lastPage.nextPage,
+      }
+    );
+
+  return { data, error, fetchNextPage, hasNextPage, isFetching };
 };
 
 export const useApiQuery = <Type>(
@@ -389,4 +423,21 @@ export const useNoteMutation = () => {
       });
     },
   });
+};
+
+export const getItemsGroupedAndSortedByMonths = <T extends Link | Session>(
+  items: T[]
+) => {
+  const itemsByMonths: { [month: string]: T[] } = items?.reduce(
+    (accumulator, currentObject) => {
+      const monthKey = dayjs(currentObject.createdOn).format("MMMM YYYY");
+      const currGroup = accumulator[monthKey] ?? [];
+      return { ...accumulator, [monthKey]: [...currGroup, currentObject] };
+    },
+    {}
+  );
+
+  return Object.entries(itemsByMonths)
+    .sort((a, b) => dayjs(b[0]).unix() - dayjs(a[0]).unix())
+    .map(([month, items]) => ({ month, items }));
 };

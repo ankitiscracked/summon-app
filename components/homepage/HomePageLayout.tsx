@@ -4,7 +4,6 @@ import { useAuth } from "../../utils/useAuth";
 import HomePageTabs from "./HomePageTabs";
 import QuickNoteForm from "./QuickNoteForm";
 import TimeSaved from "./TimeSaved";
-import { Spotify } from "react-spotify-embed";
 
 export default function HomePageLayout({ children }) {
   const userPreferences = useContext(UserPreferenceContext);

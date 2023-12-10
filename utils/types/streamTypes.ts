@@ -33,6 +33,7 @@ export interface Stream {
   items: StreamItem[];
   bgColor: string;
   fgColor: string;
+  createdOn: number;
 }
 export interface StreamImage extends StreamItem {
   url: string;

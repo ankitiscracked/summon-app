@@ -1,4 +1,5 @@
 import { Dispatch, SetStateAction } from "react";
+import { z } from "zod";
 import {
   ColoredTag,
   ItemType,
@@ -10,8 +11,6 @@ import {
 } from "./commonTypes";
 import { StreamItem } from "./streamTypes";
 import { EditedLinkAction, SelectItemsAction } from "./userActionTypes";
-import { z } from "zod";
-
 export interface LinkMetadata {
   author?: string;
   data?: string;
@@ -24,7 +23,6 @@ export interface LinkMetadata {
   lang?: string;
   title?: string;
 }
-
 export interface Link extends StreamItem {
   id: string;
   title: string;
@@ -46,7 +44,6 @@ export type RecentLinksData = {
   data: Link[];
   errorMessage: string;
 };
-
 export interface Links {
   pinned: PinItem[];
   timeGroupedLinks: Record<TimeGroup, Link[]>;
@@ -77,6 +74,7 @@ export const LinkFormSchema = z.object({
     .max(5, { message: "Maximum of 5 tags are allowed." })
     .optional(),
 });
+
 export type LinkFormData = z.infer<typeof LinkFormSchema>;
 
 export const LinkMixFormSchema = z.object({
@@ -90,21 +88,18 @@ export const LinkMixFormSchema = z.object({
 });
 
 export type LinkMixFormData = z.infer<typeof LinkMixFormSchema>;
-
 export interface LinkPayload {
   title: string;
   url: string;
   topic?: string;
   tags?: string[];
 }
-
 export interface UpdateLinkPayload {
   id: string;
   title: string;
   topic?: string;
   tags?: string[];
 }
-
 export interface LinkMix {
   id: string;
   title: string;
@@ -120,14 +115,20 @@ export interface LinkMix {
   bgColor: string;
   fgColor: string;
 }
-
 export interface LinkMixPayload {
   title: string;
   description: string;
   linkIds: string[];
   released: boolean;
 }
+
 export type LinkMixesResult = {
   recent: LinkMix[];
   rest: LinkMix[];
 };
+
+export interface HomepageLinksResult {
+  pinned: Link[];
+  timed: Link[];
+  nextPage: number;
+}

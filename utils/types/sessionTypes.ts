@@ -83,3 +83,9 @@ export interface UpdateSessionPayload {
   title: string;
   tags?: string[];
 }
+
+export interface HomepageSessionsResult {
+  pinned: Session[];
+  timed: Session[];
+  nextPage: number;
+}
