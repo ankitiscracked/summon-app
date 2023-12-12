@@ -18,11 +18,11 @@ import { Link } from "../../utils/types/linkTypes";
 function NoteItem({ note }: { note: Note }) {
   return (
     <div
-      className="flex flex-col space-y-2 rounded-md border p-4 shadow-sm"
+      className="mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border p-4 shadow-sm"
       style={{ backgroundColor: note.bgColor }}
     >
       {note.chunks.map((chunk, i) => (
-        <p key={i} className="text-[12px]" style={{ color: note.fgColor }}>
+        <p key={i} className="text-xs" style={{ color: note.fgColor }}>
           {chunk}
         </p>
       ))}
@@ -32,12 +32,12 @@ function NoteItem({ note }: { note: Note }) {
 
 function ImageItem({ image }: { image: StreamImage }) {
   return (
-    <div className="flex flex-col rounded-md border shadow-sm">
+    <div className="mt-8 flex break-inside-avoid-column flex-col rounded-md border shadow-sm">
       <a href={image.url} target="_blank" rel="noreferrer">
         <img src={image.url} className="rounded-t-md" />
       </a>
       <a
-        className=" overflow-clip bg-gray-100 p-2 text-xs text-blue-700"
+        className="break-words bg-gray-50 p-2 text-[10px] text-slate-500"
         target="_blank"
         rel="noreferrer"
         href={image.sourceUrl}
@@ -51,14 +51,14 @@ function ImageItem({ image }: { image: StreamImage }) {
 function SnippetItem({ snippet }: { snippet: StreamSnippet }) {
   return (
     <div
-      className="flex flex-col space-y-2 rounded-md border shadow-sm"
+      className="mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border shadow-sm"
       // style={{ backgroundColor: note.bgColor }}
     >
       <div className="p-4">
         {snippet.chunks.map((chunk, i) => (
           <p
             key={i}
-            className="text-[12px]"
+            className="text-xs text-slate-700"
             // style={{ color: note.fgColor }}
           >
             {chunk}
@@ -67,7 +67,7 @@ function SnippetItem({ snippet }: { snippet: StreamSnippet }) {
       </div>
 
       <a
-        className="bg-gray-100 p-2 text-xs text-blue-700"
+        className="break-words bg-gray-50 p-2 text-[10px] text-slate-500"
         target="_blank"
         rel="noreferrer"
         href={snippet.sourceUrl}
@@ -81,7 +81,12 @@ function SnippetItem({ snippet }: { snippet: StreamSnippet }) {
 function LinkItem({ link }: { link: Link }) {
   return (
     <>
-      <a href={link.url} target="_blank" rel="noreferrer">
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-8 break-inside-avoid-column"
+      >
         <img
           src={link.metadata?.image}
           alt="Link image"
@@ -127,7 +132,7 @@ function SingleStreamResult() {
               {data.title}
             </span>
           </div>
-          <div className={`grid grid-cols-5 gap-8 px-8 py-4`}>
+          <div className="columns-2xs gap-x-8 gap-y-8 px-8 py-4">
             {data.items?.map((item, index) => {
               if (item.type === "NOTE") {
                 const note = item as Note;

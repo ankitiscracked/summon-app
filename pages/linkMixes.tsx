@@ -54,7 +54,7 @@ function LinkMixesResult() {
                   <img
                     src={mixImageUrl}
                     alt="Link image"
-                    className="rounded-t-lg"
+                    className="aspect-video rounded-t-lg"
                   />
                   <div className="px-4 py-2">
                     <p className="text-xl font-bold text-amber-800">

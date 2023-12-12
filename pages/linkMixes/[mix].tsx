@@ -106,7 +106,7 @@ function SingleMixResult() {
 
             <div className="mt-12">
               <h3 className="text-xl font-bold text-amber-800">Links</h3>
-              <div className="mt-8 grid grid-cols-4 gap-8">
+              <div className="mt-8 w-[100wh] columns-4 gap-8">
                 {data.links?.map((link) => (
                   <GridItem item={link} key={link.id} />
                 ))}
