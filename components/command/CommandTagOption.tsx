@@ -14,7 +14,12 @@ export default function CommandTagOption({ tag }: { tag: Tag }) {
           >
             <div className="flex items-center space-x-2">
               <HashtagIcon className="h-4 w-4" />
-              <p className="font-normal">{tag.title}</p>
+              <div className="flex flex-1 items-center space-x-8">
+                <p className="font-normal">{tag.title}</p>
+              </div>
+              <span className="rounded-sm bg-gray-50 py-1 px-2 text-[11px] text-gray-700">
+                TAG
+              </span>
             </div>
           </div>
         )}

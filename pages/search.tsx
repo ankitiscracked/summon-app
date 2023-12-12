@@ -40,9 +40,7 @@ function SearchResults() {
         </div>
       ) : (
         <div className="flex h-screen items-center justify-center">
-          <p className="text-2xl font-bold italic text-slate-700">
-            <LoadingMessage itemTitle="search results" />
-          </p>
+          <LoadingMessage itemTitle="search results" />
         </div>
       )}
     </>

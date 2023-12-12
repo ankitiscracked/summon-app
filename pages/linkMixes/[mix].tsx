@@ -2,7 +2,7 @@ import * as Switch from "@radix-ui/react-switch";
 import axios from "axios";
 import _ from "lodash";
 import { useRouter } from "next/router";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "react-query";
 import Layout from "../../components/Layout";
 import SummonSplashScreen from "../../components/common/SummonSplashScreen";
@@ -12,6 +12,7 @@ import { SUMMON_API_BASE } from "../../utils/constants";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
+import SummonImage from "../../components/common/SummonImage";
 
 function SingleMixResult() {
   const { user } = useAuth();
@@ -19,6 +20,8 @@ function SingleMixResult() {
   const mixId = router.query.mix;
   const userPreferences = useContext(UserPreferenceContext);
   const queryClient = useQueryClient();
+
+  const [headerImageUrl, setHeaderImageUrl] = useState<string>();
 
   const { data, error, isLoading } = useApiQuery<LinkMix>(
     ["linkMix", mixId],
@@ -40,7 +43,12 @@ function SingleMixResult() {
     },
   });
 
-  const mixImageUrl = data && _.sample(data.links).metadata?.image;
+  useEffect(() => {
+    if (data) {
+      const randomLinkImageUrl = _.sample(data.links).metadata?.image;
+      setHeaderImageUrl(randomLinkImageUrl);
+    }
+  }, [data]);
 
   if (isLoading) {
     return <LoadingMessage itemTitle="your link mix" />;
@@ -92,11 +100,7 @@ function SingleMixResult() {
                     </span>
                   </div>
                 </div>
-                <img
-                  src={mixImageUrl}
-                  alt="Link image"
-                  className="w-1/2 rounded-r-lg"
-                />
+                <SummonImage imageUrl={headerImageUrl} />
               </div>
               <div>
                 <span></span>

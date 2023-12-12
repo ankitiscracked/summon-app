@@ -10,7 +10,8 @@ export type ItemType =
   | "TAG"
   | "TOPIC"
   | "LINKMIX"
-  | "NOTE";
+  | "NOTE"
+  | "STREAM";
 
 export type TimeGroup =
   | "today"

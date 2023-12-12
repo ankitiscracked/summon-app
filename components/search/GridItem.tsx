@@ -5,6 +5,7 @@ import { TwitterTweetEmbed } from "react-twitter-embed";
 import { CommonActionsContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
+import SummonImage from "../common/SummonImage";
 
 export default function GridItem({ item }: { item: Link | Session }) {
   const { setSelectedItemsActioin, functions } =
@@ -37,13 +38,9 @@ export default function GridItem({ item }: { item: Link | Session }) {
             }
           }}
         >
-          <img
-            src={link.metadata?.image}
-            alt="Link image"
-            className="rounded-t-lg"
-          />
+          <SummonImage imageUrl={link.metadata?.image} />
           <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2 ">
-            <p className="text-base">{link.title}</p>
+            <span className="text-sm text-gray-700">{link.title}</span>
             {/* <p className="text-sm text-gray-400">
                     {link.metadata?.description}
                   </p> */}

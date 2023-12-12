@@ -9,6 +9,7 @@ import { useAuth } from "../utils/useAuth";
 import SummonSplashScreen from "../components/common/SummonSplashScreen";
 import { LinkMixesResult } from "../utils/types/linkTypes";
 import { useRouter } from "next/router";
+import SummonImage from "../components/common/SummonImage";
 
 function LinkMixesResult() {
   const userPreferences = useContext(UserPreferenceContext);
@@ -19,11 +20,11 @@ function LinkMixesResult() {
   );
 
   if (isLoading) {
-    <LoadingMessage itemTitle="link mixes" />;
+    return <LoadingMessage itemTitle="link mixes" />;
   }
 
   if (error) {
-    <ErrorMessage itemTitle="link mixes" />;
+    return <ErrorMessage itemTitle="link mixes" />;
   }
 
   return (
@@ -37,7 +38,7 @@ function LinkMixesResult() {
       <h1 className="text-3xl font-bold text-amber-800">Your link mixes</h1>
       <div className="mt-8">
         <h3 className="text-2xl font-semibold text-gray-700">Recent mixes</h3>
-        <div className="mt-4 grid grid-cols-4 gap-4">
+        <div className="mt-4 grid grid-cols-5 gap-4">
           {data &&
             data.recent &&
             data.recent.map((mix) => {
@@ -51,11 +52,7 @@ function LinkMixesResult() {
                     query: { mix: mix.id },
                   }}
                 >
-                  <img
-                    src={mixImageUrl}
-                    alt="Link image"
-                    className="aspect-video rounded-t-lg"
-                  />
+                  <SummonImage imageUrl={mixImageUrl} />
                   <div className="px-4 py-2">
                     <p className="text-xl font-bold text-amber-800">
                       {mix.title}

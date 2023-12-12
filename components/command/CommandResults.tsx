@@ -5,6 +5,7 @@ import CommandTagOption from "./CommandTagOption";
 import CommandTopicOption from "./CommandTopicOption";
 import CommandLinkMixOption from "./CommandLinkMixOption";
 import { FuzzyMultiSearchResult } from "../../utils/types/apiTypes";
+import CommandStreamOption from "./CommandStreamOption";
 
 export default function CommandResults({
   commandResults,
@@ -40,6 +41,11 @@ export default function CommandResults({
         {commandResults.linkMixes &&
           commandResults.linkMixes.map((linkMix) => (
             <CommandLinkMixOption linkMix={linkMix} key={linkMix.id} />
+          ))}
+
+        {commandResults.streams &&
+          commandResults.streams.map((stream) => (
+            <CommandStreamOption stream={stream} key={stream.id} />
           ))}
       </Combobox.Options>
     </div>

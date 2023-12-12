@@ -96,6 +96,11 @@ export default function CommandPallete({
             );
           }
 
+          if (item.itemType === "STREAM") {
+            setOpenCommandPallette(false);
+            router.push(`/streams/${encodeURIComponent(item.id)}`);
+          }
+
           if (item.itemType === LINKMIX) {
             setOpenCommandPallette(false);
             router.push(`/linkMixes/${encodeURIComponent(item.id)}`);

@@ -9,6 +9,19 @@ export default function HomePageLayout({ children }) {
   const userPreferences = useContext(UserPreferenceContext);
   const { user } = useAuth();
 
+  function getTimeOfDay() {
+    const date = new Date();
+    const hours = date.getHours();
+
+    if (hours >= 5 && hours < 12) {
+      return "Morning";
+    } else if (hours >= 12 && hours < 18) {
+      return "Afternoon";
+    } else {
+      return "Evening";
+    }
+  }
+
   return (
     <div
       className={`${
@@ -20,10 +33,10 @@ export default function HomePageLayout({ children }) {
       <div className="mt-8 flex h-screen w-[72%] flex-col">
         <div className="mx-4">
           <p className="font-serif text-xl font-bold text-gray-600">
-            Good morning, {user && user.displayName.split(" ")[0]}
+            Good {getTimeOfDay()}, {user && user.displayName.split(" ")[0]}
           </p>
           <p className="text-sm text-gray-500">
-            What are you going to read today?
+            What are you going to summon today?
           </p>
           <HomePageTabs />
           {children}

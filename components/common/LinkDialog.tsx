@@ -75,14 +75,13 @@ export default function LinkDialog({
   });
 
   useEffect(() => {
-    const getClipboardText = async () => {
-      const text = await navigator.clipboard.readText();
-      if (checkHttpUrl(text)) {
-        setUrlFromClipboard(text);
-      }
-    };
-
-    getClipboardText();
+    // const getClipboardText = async () => {
+    //   const text = await navigator.clipboard.readText();
+    //   if (checkHttpUrl(text)) {
+    //     setUrlFromClipboard(text);
+    //   }
+    // };
+    // getClipboardText();
   }, []);
 
   useEffect(() => {

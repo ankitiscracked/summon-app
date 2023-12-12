@@ -13,6 +13,7 @@ let sessionsIndex: Orama;
 let topicsIndex: Orama;
 let tagsIndex: Orama;
 let linkMixesIndex: Orama;
+let streamsIndex: Orama;
 
 const loadLinksIndex = async (user: User) => {
   if (linksIndex !== undefined) return;
@@ -91,6 +92,23 @@ const loadLinkMixesIndex = async (user: User) => {
   await insertMultiple(linkMixesIndex, linkMixes.data);
 };
 
+const loadStreamsIndex = async (user: User) => {
+  if (streamsIndex !== undefined) return;
+
+  streamsIndex = await create({
+    schema: {
+      title: "string",
+    },
+    id: "summon-streams-index",
+  });
+
+  const streams = await axios.get(`${SUMMON_API_BASE}/streams`, {
+    headers: { idToken: await user.getIdToken(true) },
+  });
+
+  await insertMultiple(streamsIndex, streams.data);
+};
+
 export const searchIndex = async (query: string) => {
   const result = await Promise.all([
     search(linksIndex, { term: query }),
@@ -98,6 +116,7 @@ export const searchIndex = async (query: string) => {
     search(topicsIndex, { term: query }),
     search(tagsIndex, { term: query }),
     search(linkMixesIndex, { term: query }),
+    search(streamsIndex, { term: query }),
   ]);
 
   const links = result[0].hits.map((hit) => hit.document as unknown as Link);
@@ -109,12 +128,17 @@ export const searchIndex = async (query: string) => {
   const linkMixes = result[4].hits.map(
     (hit) => hit.document as unknown as LinkMix
   );
+  const streams = result[5].hits.map(
+    (hit) => hit.document as unknown as LinkMix
+  );
+
   return {
     links: links,
     sessions: sessions,
     topics: topics,
     tags: tags,
     linkMixes: linkMixes,
+    streams: streams,
   };
 };
 
@@ -128,6 +152,7 @@ export const useLoadSearchIndexes = async () => {
       await loadTopicsIndex(user);
       await loadTagsIndex(user);
       await loadLinkMixesIndex(user);
+      await loadStreamsIndex(user);
     };
 
     if (user) {
