@@ -1,7 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function SummonImage({ imageUrl }: { imageUrl: string }) {
+export default function SummonImage({
+  imageUrl,
+  aspectRatio,
+}: {
+  imageUrl: string;
+  aspectRatio?: number;
+}) {
   const [isValid, setIsValid] = useState(true);
+  const containerRef = useRef(null);
 
   useEffect(() => {
     const img = new Image();
@@ -23,16 +30,43 @@ export default function SummonImage({ imageUrl }: { imageUrl: string }) {
     };
   }, [imageUrl]);
 
+  useEffect(() => {
+    const updateAspectRatio = () => {
+      const containerWidth = containerRef.current.offsetWidth;
+      const containerHeight = containerWidth / aspectRatio;
+
+      // Set styles dynamically
+      containerRef.current.style.height = `${containerHeight}px`;
+    };
+
+    // Update aspect ratio when the window is resized
+    window.addEventListener("resize", updateAspectRatio);
+
+    // Initial update
+    updateAspectRatio();
+
+    // Cleanup event listener on component unmount
+    return () => {
+      window.removeEventListener("resize", updateAspectRatio);
+    };
+  }, [aspectRatio]);
+
   return (
-    <div>
+    <div ref={containerRef} style={{ overflow: "hidden" }}>
       {isValid ? (
         <picture>
           <source src={imageUrl} />
-          <img src={imageUrl} alt="Valid Image" />
+          <img
+            src={imageUrl}
+            alt="Valid Image"
+            style={{ width: "100%", height: "auto", display: "block" }}
+          />
         </picture>
       ) : (
-        <div className="flex items-center rounded-t-md border p-16">
-          <p>Invalid or expired image link</p>
+        <div className="flex h-full items-center rounded-t-md border p-4">
+          <span className="text-sm font-semibold text-amber-700">
+            Invalid or expired image link
+          </span>
         </div>
       )}
     </div>

@@ -7,6 +7,7 @@ import { Tag, Topic } from "./types/commonTypes";
 import { Link, LinkMix } from "./types/linkTypes";
 import { Session } from "./types/sessionTypes";
 import { useAuth } from "./useAuth";
+import { Stream } from "./types/streamTypes";
 
 let linksIndex: Orama;
 let sessionsIndex: Orama;
@@ -129,7 +130,7 @@ export const searchIndex = async (query: string) => {
     (hit) => hit.document as unknown as LinkMix
   );
   const streams = result[5].hits.map(
-    (hit) => hit.document as unknown as LinkMix
+    (hit) => hit.document as unknown as Stream
   );
 
   return {

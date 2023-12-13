@@ -52,7 +52,7 @@ function LinkMixesResult() {
                     query: { mix: mix.id },
                   }}
                 >
-                  <SummonImage imageUrl={mixImageUrl} />
+                  <SummonImage imageUrl={mixImageUrl} aspectRatio={16 / 9} />
                   <div className="px-4 py-2">
                     <p className="text-xl font-bold text-amber-800">
                       {mix.title}

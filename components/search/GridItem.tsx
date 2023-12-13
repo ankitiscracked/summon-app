@@ -30,7 +30,7 @@ export default function GridItem({ item }: { item: Link | Session }) {
           href={link.url}
           target="_blank"
           rel="noreferrer"
-          className="group max-h-min"
+          className="group"
           onClick={(e) => {
             const target = e.target as HTMLElement;
             if (target.getAttribute("role") === "checkbox") {
