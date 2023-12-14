@@ -31,8 +31,8 @@ function SearchResults() {
         <div
           className={`${
             userPreferences && userPreferences.sidebarVisible
-              ? "ml-[240px] px-16"
-              : "ml-0 px-24"
+              ? "ml-[240px] px-[2rem]"
+              : "ml-0 px-[8rem]"
           } mt-16 flex flex-col 2xl:px-48`}
         >
           <ResultHeader filters={filters} />

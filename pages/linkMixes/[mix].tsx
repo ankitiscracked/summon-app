@@ -65,13 +65,13 @@ function SingleMixResult() {
           <div
             className={`${
               userPreferences && userPreferences.sidebarVisible
-                ? "ml-[240px]"
-                : "ml-0"
-            } w-2/3`}
+                ? "ml-[240px] px-[2rem]"
+                : "ml-0 px-[8rem]"
+            } `}
           >
             <div className="rounded-md border border-amber-600">
-              <div className="flex rounded-lg bg-amber-50 shadow-sm">
-                <div className="flex w-1/2 flex-col p-4">
+              <div className="flex w-full justify-between rounded-lg bg-amber-50 shadow-sm">
+                <div className="flex w-[40%] flex-col p-4">
                   <div className="flex-1">
                     <p className="text-3xl font-bold text-amber-800">
                       {data.title}
@@ -100,19 +100,25 @@ function SingleMixResult() {
                     </span>
                   </div>
                 </div>
-                <SummonImage imageUrl={headerImageUrl} />
-              </div>
-              <div>
-                <span></span>
-                <span></span>
+                <div className="w-[60%]">
+                  <SummonImage imageUrl={headerImageUrl} aspectRatio={16 / 9} />
+                </div>
               </div>
             </div>
 
             <div className="mt-12">
               <h3 className="text-xl font-bold text-amber-800">Links</h3>
-              <div className="mt-8 w-[100wh] columns-4 gap-8">
+              <div
+                className={`mt-8 ${
+                  userPreferences && userPreferences.sidebarVisible
+                    ? "columns-[16rem]"
+                    : "columns-[12rem]"
+                } gap-8`}
+              >
                 {data.links?.map((link) => (
-                  <GridItem item={link} key={link.id} />
+                  <div key={link.id} className="break-inside-avoid-column">
+                    <GridItem item={link} />
+                  </div>
                 ))}
               </div>
             </div>

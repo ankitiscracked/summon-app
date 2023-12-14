@@ -48,7 +48,7 @@ function TagsResult() {
             data.map((tagGroup, index) => (
               <div key={index} className="rounded border py-2 px-4">
                 <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
-                <div className="mt-4 space-x-2">
+                <div className="mt-2 flex flex-wrap gap-2">
                   {tagGroup.tags.map((tag) => (
                     <Link
                       key={tag.title}
@@ -58,7 +58,7 @@ function TagsResult() {
                           value: { title: `${tag.title}` },
                         })
                       )}`}
-                      className="inline-block rounded-sm bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
+                      className="inline-block rounded-md bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
                       style={{
                         backgroundColor: tag.bgColor,
                         color: tag.fgColor,

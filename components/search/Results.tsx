@@ -30,9 +30,23 @@ export default function Results({
     <div>
       {userPreferences &&
       userPreferences[SEARCH_RESULT_ITEM_VIEW] === GRID_VIEW ? (
-        <div className="mt-8 grid grid-cols-4 gap-8 2xl:grid-cols-5">
+        <div
+          className={`mt-8 
+            ${
+              userPreferences && userPreferences.sidebarVisible
+                ? "columns-[16rem]"
+                : "columns-[12rem]"
+            }
+          } gap-8`}
+        >
           {results &&
-            results.map((item) => <GridItem item={item} key={item.id} />)}
+            results.map((item) => (
+              <>
+                <div className="break-inside-avoid-column">
+                  <GridItem item={item} key={item.id} />
+                </div>
+              </>
+            ))}
         </div>
       ) : (
         <div className="mt-8">

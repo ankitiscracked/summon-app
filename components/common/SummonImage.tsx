@@ -3,9 +3,11 @@ import { useEffect, useRef, useState } from "react";
 export default function SummonImage({
   imageUrl,
   aspectRatio,
+  rounded,
 }: {
   imageUrl: string;
   aspectRatio?: number;
+  rounded?: string;
 }) {
   const [isValid, setIsValid] = useState(true);
   const containerRef = useRef(null);
@@ -52,7 +54,11 @@ export default function SummonImage({
   }, [aspectRatio]);
 
   return (
-    <div ref={containerRef} style={{ overflow: "hidden" }}>
+    <div
+      ref={containerRef}
+      style={{ overflow: "hidden" }}
+      className={`${rounded}`}
+    >
       {isValid ? (
         <picture>
           <source src={imageUrl} />
@@ -63,8 +69,8 @@ export default function SummonImage({
           />
         </picture>
       ) : (
-        <div className="flex h-full items-center rounded-t-md border p-4">
-          <span className="text-sm font-semibold text-amber-700">
+        <div className="flex h-full items-center justify-center rounded-t-md border p-4">
+          <span className="text-sm font-normal text-amber-700">
             Invalid or expired image link
           </span>
         </div>

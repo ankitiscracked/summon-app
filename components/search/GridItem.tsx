@@ -7,23 +7,50 @@ import { Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
 import SummonImage from "../common/SummonImage";
 
-export default function GridItem({ item }: { item: Link | Session }) {
+function TwitterItem({ link }: { link: Link }) {
+  const split = link.url.split("/");
+  const tweetId = split[split.length - 1];
+  return (
+    <TwitterTweetEmbed tweetId={tweetId} options={{ hideConversation: true }} />
+  );
+}
+
+function GridCheckbox({ link }: { link: Link }) {
   const { setSelectedItemsActioin, functions } =
     useContext(CommonActionsContext);
 
   const [isSelected] = functions;
+  return (
+    <div
+      className={`${isSelected(link) ? "block" : "hidden group-hover:block"}`}
+    >
+      <Checkbox.Root
+        onChange={(e) => e.stopPropagation()}
+        checked={isSelected(link)}
+        onCheckedChange={(e) => {
+          if (!isSelected(link)) {
+            setSelectedItemsActioin((items) => [...items, link]);
+          } else {
+            setSelectedItemsActioin((items) =>
+              items.filter((item) => item.id !== link.id)
+            );
+          }
+        }}
+        className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
+      >
+        <Checkbox.Indicator>
+          <CheckIcon />
+        </Checkbox.Indicator>
+      </Checkbox.Root>
+    </div>
+  );
+}
 
+export default function GridItem({ item }: { item: Link | Session }) {
   if (item.itemType === "LINK") {
     const link = item as Link;
     if (link.url.includes("twitter")) {
-      const split = link.url.split("/");
-      const tweetId = split[split.length - 1];
-      return (
-        <TwitterTweetEmbed
-          tweetId={tweetId}
-          options={{ hideConversation: true }}
-        />
-      );
+      return <TwitterItem link={link} />;
     } else
       return (
         <a
@@ -38,36 +65,16 @@ export default function GridItem({ item }: { item: Link | Session }) {
             }
           }}
         >
-          <SummonImage imageUrl={link.metadata?.image} />
+          <div className="rounded-sm">
+            <SummonImage
+              imageUrl={link.metadata?.image}
+              rounded="rounded-t-md"
+            />
+          </div>
+
           <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2 ">
-            <span className="text-sm text-gray-700">{link.title}</span>
-            {/* <p className="text-sm text-gray-400">
-                    {link.metadata?.description}
-                  </p> */}
-            <div
-              className={`${
-                isSelected(link) ? "block" : "hidden group-hover:block"
-              }`}
-            >
-              <Checkbox.Root
-                onChange={(e) => e.stopPropagation()}
-                checked={isSelected(link)}
-                onCheckedChange={(e) => {
-                  if (!isSelected(link)) {
-                    setSelectedItemsActioin((items) => [...items, link]);
-                  } else {
-                    setSelectedItemsActioin((items) =>
-                      items.filter((item) => item.id !== link.id)
-                    );
-                  }
-                }}
-                className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
-              >
-                <Checkbox.Indicator>
-                  <CheckIcon />
-                </Checkbox.Indicator>
-              </Checkbox.Root>
-            </div>
+            <span className="text-xs text-gray-700">{link.title}</span>
+            <GridCheckbox link={link} />
           </div>
         </a>
       );
