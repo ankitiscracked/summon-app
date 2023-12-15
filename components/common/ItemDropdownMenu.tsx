@@ -1,7 +1,11 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { useQueryClient } from "react-query";
-import { useInboxMutation, usePinMutation } from "../../utils/renderUtils";
+import {
+  useInboxMutation,
+  useLinkMutation,
+  usePinMutation,
+} from "../../utils/renderUtils";
 import { ActionItem, ItemDropdown } from "../../utils/types/commonTypes";
 
 export default function ItemDropdownMenu({
@@ -18,6 +22,7 @@ export default function ItemDropdownMenu({
   );
 
   const { pinItem, unpinItem } = usePinMutation(queryClient, itemId, itemType);
+  const { deleteLink } = useLinkMutation(queryClient);
 
   const addReminder = () => {
     //todo: implement this
@@ -84,6 +89,7 @@ export default function ItemDropdownMenu({
           <InboxActionItem />
           <ActionItem title="Add a reminder" action={addReminder} />
           <PinActionItem />
+          <ActionItem title="Delete" action={() => deleteLink.mutate(itemId)} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

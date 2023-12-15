@@ -9,8 +9,10 @@ import { HomepageLinksResult, Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
 import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
+import Toast from "../common/Toast";
 
 export default function LinksTab() {
+  const [open, setOpen] = useState<boolean>(false);
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
   const [monthBasedLinks, setMonthBasedLinks] = useState<
     {
@@ -47,24 +49,26 @@ export default function LinksTab() {
   return (
     <>
       {monthBasedLinks && (
-        <InfiniteScroll
-          dataLength={data.pages.length || 0}
-          next={fetchNextPage}
-          hasMore={hasNextPage}
-          loader={<h4>Loading...</h4>}
-        >
-          <div className="mt-8 flex flex-col space-y-8">
-            {monthBasedLinks.map((group, index) => (
-              <TimeGroupedLinks
-                heading={group.month}
-                links={group.items}
-                setSelectedItems={setSelectedItems}
-                isSelected={isSelected}
-                key={index}
-              />
-            ))}
-          </div>
-        </InfiniteScroll>
+        <>
+          <InfiniteScroll
+            dataLength={data.pages.length || 0}
+            next={fetchNextPage}
+            hasMore={hasNextPage}
+            loader={<h4>Loading...</h4>}
+          >
+            <div className="mt-8 flex flex-col space-y-8">
+              {monthBasedLinks.map((group, index) => (
+                <TimeGroupedLinks
+                  heading={group.month}
+                  links={group.items}
+                  setSelectedItems={setSelectedItems}
+                  isSelected={isSelected}
+                  key={index}
+                />
+              ))}
+            </div>
+          </InfiniteScroll>
+        </>
       )}
     </>
   );

@@ -18,6 +18,8 @@ import ItemsActionBar from "./common/ItemsActionBar";
 import LinkDialog from "./common/LinkDialog";
 import NotesDialog from "./common/NotesDialog";
 import SessionDialog from "./common/SessionDialog";
+import Toast from "./common/Toast";
+import _ from "lodash";
 
 export default function Layout({ children }) {
   const [openCommandPallette, setOpenCommandPallette] = useState(false);
@@ -26,6 +28,8 @@ export default function Layout({ children }) {
   const [editedSession, setEditedSession] = useState<Session>();
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
   const [userPreferences, setUserPreferences] = useState<UserPreference>();
+  const [successToastMessage, setSuccessToastMessage] = useState<string>();
+  const [failedToastMessage, setFailedToastMessage] = useState<string>();
 
   const { data } = useApiQuery<UserPreference>(
     "userPreferences",
@@ -53,6 +57,8 @@ export default function Layout({ children }) {
             setSelectedItemsActioin: setSelectedItems,
             setUserPreferencesAction: setUserPreferences,
             setEditedLinkAction: setEditedLink,
+            setSuccessToastMessage: setSuccessToastMessage,
+            setFailedToastMessage: setFailedToastMessage,
             functions: [isSelected],
           }}
         >
@@ -94,6 +100,14 @@ export default function Layout({ children }) {
                 setSelectedItems={setSelectedItems}
               />
             )}
+
+            <Toast
+              open={!!successToastMessage || !!failedToastMessage}
+              successMessage={successToastMessage}
+              errorMessage={failedToastMessage}
+              setSucessMessage={setSuccessToastMessage}
+              setErrorMessage={setFailedToastMessage}
+            />
           </div>
         </CommonActionsContext.Provider>
       </div>

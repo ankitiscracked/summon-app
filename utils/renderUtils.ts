@@ -4,6 +4,7 @@ import {
   Dispatch,
   SetStateAction,
   createContext,
+  useContext,
   useEffect,
   useState,
 } from "react";
@@ -28,6 +29,11 @@ import { User } from "firebase/auth";
 import dayjs from "dayjs";
 import { Stream } from "./types/streamTypes";
 
+const linksApibase = `${SUMMON_API_BASE}/links/`;
+const sessionsApibase = `${SUMMON_API_BASE}/sess/`;
+const streamsApibase = `${SUMMON_API_BASE}/streams/`;
+const inboxApibase = `${SUMMON_API_BASE}/inbox/`;
+
 type OptionsAndPayload = {
   options?: any;
   payload?: any;
@@ -39,6 +45,8 @@ type CommonAppActions = {
   setEditedSessionAction?: Dispatch<SetStateAction<Session>>;
   setSelectedItemsActioin?: Dispatch<SetStateAction<LinkOrSessionArray>>;
   setUserPreferencesAction?: Dispatch<SetStateAction<UserPreference>>;
+  setSuccessToastMessage?: Dispatch<SetStateAction<string>>;
+  setFailedToastMessage?: Dispatch<SetStateAction<string>>;
   functions?: [(item: Link | Session) => boolean];
 };
 export const UserPreferenceContext = createContext<UserPreference>({
@@ -210,7 +218,11 @@ export const useAppliedFilters = () => {
   return filters;
 };
 
-export const useInboxMutation = (queryClient, itemId, itemType) => {
+export const useInboxMutation = (
+  queryClient: QueryClient,
+  itemId: string,
+  itemType: string
+) => {
   const { user } = useAuth();
   const addToInbox = useMutation({
     mutationFn: async () => {
@@ -345,6 +357,8 @@ export const useUserPreferenceMutation = (queryClient: QueryClient) => {
 
 export const useLinkMutation = (queryClient: QueryClient) => {
   const { user } = useAuth();
+  const { setSuccessToastMessage, setFailedToastMessage } =
+    useContext(CommonActionsContext);
   const saveLink = useMutation({
     mutationFn: async (link: LinkPayload) => {
       axios.post(`${SUMMON_API_BASE}/links`, link, {
@@ -367,8 +381,24 @@ export const useLinkMutation = (queryClient: QueryClient) => {
     },
   });
 
-  return { saveLink, updateLink };
+  const deleteLink = useMutation({
+    mutationFn: async (linkId: string) => {
+      await axios.delete(linksApibase + linkId, await getHeaders(user));
+    },
+    onSuccess: () => {
+      setSuccessToastMessage("Link has been deleted");
+    },
+    onError: () => {
+      setFailedToastMessage("Failed to delete link");
+    },
+  });
+
+  return { saveLink, updateLink, deleteLink };
 };
+
+const getHeaders = async (user: User) => ({
+  headers: { idToken: await user.getIdToken(true) },
+});
 
 export const useLinkMixMutation = () => {
   const { user } = useAuth();
