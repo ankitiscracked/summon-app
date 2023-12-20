@@ -114,6 +114,8 @@ export interface LinkMix {
   hearts?: number;
   bgColor: string;
   fgColor: string;
+  itemType: ItemType;
+  coverImage: string;
 }
 export interface LinkMixPayload {
   title: string;
@@ -123,8 +125,8 @@ export interface LinkMixPayload {
 }
 
 export type LinkMixesResult = {
+  top: LinkMix[];
   recent: LinkMix[];
-  rest: LinkMix[];
 };
 
 export interface HomepageLinksResult {

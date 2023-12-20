@@ -11,7 +11,8 @@ export type ItemType =
   | "TOPIC"
   | "LINKMIX"
   | "NOTE"
-  | "STREAM";
+  | "STREAM"
+  | "LINKMIXLINK";
 
 export type TimeGroup =
   | "today"

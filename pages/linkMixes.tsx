@@ -1,15 +1,56 @@
-import _ from "lodash";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useContext } from "react";
 import Layout from "../components/Layout";
+import SummonImage from "../components/common/SummonImage";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
+import { LinkMix, LinkMixesResult } from "../utils/types/linkTypes";
 import { useAuth } from "../utils/useAuth";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
-import { LinkMixesResult } from "../utils/types/linkTypes";
-import { useRouter } from "next/router";
-import SummonImage from "../components/common/SummonImage";
+
+function MixCard({ mix }: { mix: LinkMix }) {
+  return (
+    <Link
+      className="rounded-lg border bg-amber-50 shadow-sm"
+      key={mix.id}
+      href={{
+        pathname: "/linkMixes/[mix]",
+        query: { mix: mix.id },
+      }}
+    >
+      <SummonImage imageUrl={mix.coverImage} aspectRatio={16 / 9} />
+      <div className="px-4 py-2">
+        <p className="text-xl font-bold text-amber-800">{mix.title}</p>
+        <p className="text-sm text-gray-500">{mix.description}</p>
+        <p className="text- mt-4 text-gray-500">{mix.links?.length} links</p>
+      </div>
+    </Link>
+  );
+}
+
+function TopMixes({ mixes }: { mixes: LinkMix[] }) {
+  return (
+    <>
+      <h3 className="text-2xl font-semibold text-gray-700">Top mixes</h3>
+      <div className="mt-4 grid grid-cols-5 gap-4">
+        {mixes && mixes.map((mix) => <MixCard mix={mix} key={mix.id} />)}
+      </div>
+    </>
+  );
+}
+
+function RecentMixes({ mixes }: { mixes: LinkMix[] }) {
+  return (
+    <>
+      <h3 className="text-2xl font-semibold text-gray-700">Recent mixes</h3>
+      <div className="mt-4 grid grid-cols-5 gap-4">
+        {mixes && mixes.map((mix) => <MixCard mix={mix} key={mix.id} />)}
+      </div>
+    </>
+  );
+}
 
 function LinkMixesResult() {
   const userPreferences = useContext(UserPreferenceContext);
@@ -37,56 +78,11 @@ function LinkMixesResult() {
     >
       <h1 className="text-3xl font-bold text-amber-800">Your link mixes</h1>
       <div className="mt-8">
-        <h3 className="text-2xl font-semibold text-gray-700">Recent mixes</h3>
-        <div className="mt-4 grid grid-cols-5 gap-4">
-          {data &&
-            data.recent &&
-            data.recent.map((mix) => {
-              const mixImageUrl = _.sample(mix.links).metadata?.image;
-              return (
-                <Link
-                  className="rounded-lg border bg-amber-50 shadow-sm"
-                  key={mix.id}
-                  href={{
-                    pathname: "/linkMixes/[mix]",
-                    query: { mix: mix.id },
-                  }}
-                >
-                  <SummonImage imageUrl={mixImageUrl} aspectRatio={16 / 9} />
-                  <div className="px-4 py-2">
-                    <p className="text-xl font-bold text-amber-800">
-                      {mix.title}
-                    </p>
-                    <p className="text-sm text-gray-500">{mix.description}</p>
-                    <p className="text- mt-4 text-gray-500">
-                      {mix.links?.length} links
-                    </p>
-                  </div>
-                </Link>
-              );
-            })}
-        </div>
+        <TopMixes mixes={data.top} />
       </div>
 
       <div className="mt-16">
-        <h3 className="text-2xl font-semibold text-gray-700">
-          Least frequently used
-        </h3>
-        <div className="grid grid-cols-5">
-          {data &&
-            data.rest &&
-            data.rest.map((mix) => (
-              <div key={mix.id}>
-                <div>
-                  <p className="text-xl font-bold">{mix.title}</p>
-                  <p className="text-gray-600">{mix.description}</p>
-                  <p className="text-sm text-gray-500">
-                    {mix.links.length} links
-                  </p>
-                </div>
-              </div>
-            ))}
-        </div>
+        <RecentMixes mixes={data.recent} />
       </div>
     </div>
   );

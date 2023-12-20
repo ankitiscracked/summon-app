@@ -6,6 +6,7 @@ import { CommonActionsContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
 import SummonImage from "../common/SummonImage";
+import { LinkMixLink } from "../../utils/linkmixTypes";
 
 function TwitterItem({ link }: { link: Link }) {
   const split = link.url.split("/");
@@ -46,8 +47,12 @@ function GridCheckbox({ link }: { link: Link }) {
   );
 }
 
-export default function GridItem({ item }: { item: Link | Session }) {
-  if (item.itemType === "LINK") {
+export default function GridItem({
+  item,
+}: {
+  item: Link | Session | LinkMixLink;
+}) {
+  if (item.itemType === "LINK" || item.itemType === "LINKMIXLINK") {
     const link = item as Link;
     if (link.url.includes("twitter")) {
       return <TwitterItem link={link} />;
