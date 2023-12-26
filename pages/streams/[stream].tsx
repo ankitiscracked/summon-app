@@ -6,19 +6,61 @@ import LoadingMessage from "../../components/messages/LoadingMessage";
 import QuickNotePopover from "../../components/streams/QuickNotePopover";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 
+import * as Checkbox from "@radix-ui/react-checkbox";
+import { CheckIcon } from "@radix-ui/react-icons";
+import { StreamContext } from "../../utils/appUtils";
+import { Link } from "../../utils/types/linkTypes";
 import {
   Note,
   Stream,
   StreamImage,
+  StreamItem,
   StreamSnippet,
 } from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
-import { Link } from "../../utils/types/linkTypes";
+import StreamContextProvider from "../../components/streams/StreamContextProvider";
+
+function StreamCheckBox({ item }: { item: StreamItem }) {
+  const { setSelectedItems, isItemSelected } = useContext(StreamContext);
+
+  return (
+    <>
+      <div
+        className={`${
+          isItemSelected(item.id) ? "block" : "hidden group-hover:block"
+        } absolute bottom-2 right-2`}
+      >
+        <Checkbox.Root
+          onClick={(e) => {
+            e.stopPropagation();
+          }}
+          onChange={(e) => e.stopPropagation()}
+          checked={isItemSelected(item.id)}
+          onCheckedChange={(checked) => {
+            checked
+              ? setSelectedItems((items) => [
+                  ...items,
+                  { id: item.id, type: item.type },
+                ])
+              : setSelectedItems((selected) =>
+                  selected.filter((i) => i.id !== item.id)
+                );
+          }}
+          className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
+        >
+          <Checkbox.Indicator>
+            <CheckIcon />
+          </Checkbox.Indicator>
+        </Checkbox.Root>
+      </div>
+    </>
+  );
+}
 
 function NoteItem({ note }: { note: Note }) {
   return (
     <div
-      className="mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border p-4 shadow-sm"
+      className="group relative mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border p-4 shadow-sm"
       style={{ backgroundColor: note.bgColor }}
     >
       {note.chunks.map((chunk, i) => (
@@ -26,13 +68,14 @@ function NoteItem({ note }: { note: Note }) {
           {chunk}
         </p>
       ))}
+      <StreamCheckBox item={note} />
     </div>
   );
 }
 
 function ImageItem({ image }: { image: StreamImage }) {
   return (
-    <div className="mt-8 flex break-inside-avoid-column flex-col rounded-md border shadow-sm">
+    <div className="group relative mt-8 flex break-inside-avoid-column flex-col rounded-md border shadow-sm">
       <a href={image.url} target="_blank" rel="noreferrer">
         <img src={image.url} className="rounded-t-md" />
       </a>
@@ -44,6 +87,7 @@ function ImageItem({ image }: { image: StreamImage }) {
       >
         {image.sourceUrl}
       </a>
+      <StreamCheckBox item={image} />
     </div>
   );
 }
@@ -51,7 +95,7 @@ function ImageItem({ image }: { image: StreamImage }) {
 function SnippetItem({ snippet }: { snippet: StreamSnippet }) {
   return (
     <div
-      className="mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border shadow-sm"
+      className="group relative mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border shadow-sm"
       // style={{ backgroundColor: note.bgColor }}
     >
       <div className="p-4">
@@ -74,6 +118,7 @@ function SnippetItem({ snippet }: { snippet: StreamSnippet }) {
       >
         {snippet.sourceUrl}
       </a>
+      <StreamCheckBox item={snippet} />
     </div>
   );
 }
@@ -85,7 +130,7 @@ function LinkItem({ link }: { link: Link }) {
         href={link.url}
         target="_blank"
         rel="noreferrer"
-        className="mt-8 break-inside-avoid-column"
+        className="group relative mt-8 break-inside-avoid-column"
       >
         <img
           src={link.metadata?.image}
@@ -94,7 +139,7 @@ function LinkItem({ link }: { link: Link }) {
         />
         <p className="text-base">{link.title}</p>
       </a>
-      ;
+      <StreamCheckBox item={link} />
     </>
   );
 }
@@ -173,7 +218,9 @@ export default function SingleStream() {
     <>
       {user ? (
         <Layout>
-          <SingleStreamResult />
+          <StreamContextProvider>
+            <SingleStreamResult />
+          </StreamContextProvider>
         </Layout>
       ) : (
         <SummonSplashScreen />

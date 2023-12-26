@@ -13,6 +13,7 @@ import { SUMMON_API_BASE } from "../../utils/constants";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
+import LinkMixContextProvider from "../../components/linkmixes/LinkMixContextProvider";
 
 function Header({
   mixId,
@@ -161,7 +162,9 @@ export default function SingleLinkMix() {
     <>
       {user ? (
         <Layout>
-          <SingleMixResult />
+          <LinkMixContextProvider>
+            <SingleMixResult />
+          </LinkMixContextProvider>
         </Layout>
       ) : (
         <SummonSplashScreen />

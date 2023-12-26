@@ -56,8 +56,6 @@ export default function StreamsTab() {
     return <ErrorMessage itemTitle="Stream" />;
   }
 
-  console.log(data);
-
   return (
     <>
       {data && (

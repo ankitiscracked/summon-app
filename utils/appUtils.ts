@@ -1,3 +1,6 @@
+import { Dispatch, SetStateAction, createContext } from "react";
+import { StreamItemType } from "./types/streamTypes";
+
 export const checkHttpUrl = (text: string) => {
   let givenURL;
   try {
@@ -7,3 +10,20 @@ export const checkHttpUrl = (text: string) => {
   }
   return givenURL.protocol === "http:" || givenURL.protocol === "https:";
 };
+
+export const LinkMixContext = createContext<{
+  selectedLinkIds: string[];
+  setSelectedLinkIds: Dispatch<SetStateAction<string[]>>;
+  isLinkSelected: (linkId: string) => boolean;
+}>(null);
+
+export interface SelectedStreamItem {
+  id: string;
+  type: StreamItemType;
+}
+
+export const StreamContext = createContext<{
+  selectedItems: SelectedStreamItem[];
+  setSelectedItems: Dispatch<SetStateAction<SelectedStreamItem[]>>;
+  isItemSelected: (itemId: string) => boolean;
+}>(null);

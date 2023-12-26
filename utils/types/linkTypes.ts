@@ -30,14 +30,11 @@ export interface Link extends StreamItem {
   topic?: ColoredTag;
   tags?: ColoredTag[];
   note?: string;
-  openCount: number;
-  sharedCount?: number;
   createdOn: number;
-  lastOpenedOn: number;
+  updatedOn: number;
   itemType: ItemType;
   metadata: LinkMetadata;
   userId: string;
-  mediaType: MediaType;
 }
 
 export type RecentLinksData = {

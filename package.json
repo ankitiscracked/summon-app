@@ -61,6 +61,7 @@
     "@tailwindcss/typography": "^0.5.9",
     "@types/lodash": "^4.14.194",
     "@types/react": "18.0.28",
+    "@types/react-dom": "^18.2.18",
     "@typescript-eslint/eslint-plugin": "^5.56.0",
     "@typescript-eslint/parser": "^5.56.0",
     "autoprefixer": "^10.4.13",

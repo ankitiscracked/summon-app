@@ -24,6 +24,7 @@ export interface Note extends StreamItem {
 export type StreamItemType = "LINK" | "SNIPPET" | "IMAGE" | "NOTE";
 
 export interface StreamItem {
+  id: string;
   createdOn?: number;
   type?: StreamItemType;
 }

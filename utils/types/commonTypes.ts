@@ -1,4 +1,3 @@
-import { Dispatch, SetStateAction } from "react";
 import { z } from "zod";
 import { Link, RecentLinksData } from "./linkTypes";
 import { RecentSesssionsData, Session } from "./sessionTypes";
@@ -12,7 +11,8 @@ export type ItemType =
   | "LINKMIX"
   | "NOTE"
   | "STREAM"
-  | "LINKMIXLINK";
+  | "LINKMIX_LINK"
+  | "STREAM_LINK";
 
 export type TimeGroup =
   | "today"

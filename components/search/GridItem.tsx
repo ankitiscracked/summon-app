@@ -1,12 +1,14 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
-import { useContext } from "react";
+import { useRouter } from "next/router";
+import { Dispatch, SetStateAction, useContext, useEffect } from "react";
 import { TwitterTweetEmbed } from "react-twitter-embed";
+import { LinkMixContext } from "../../utils/appUtils";
+import { LinkMixLink } from "../../utils/linkmixTypes";
 import { CommonActionsContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
 import SummonImage from "../common/SummonImage";
-import { LinkMixLink } from "../../utils/linkmixTypes";
 
 function TwitterItem({ link }: { link: Link }) {
   const split = link.url.split("/");
@@ -19,31 +21,47 @@ function TwitterItem({ link }: { link: Link }) {
 function GridCheckbox({ link }: { link: Link }) {
   const { setSelectedItemsActioin, functions } =
     useContext(CommonActionsContext);
-
   const [isSelected] = functions;
+
+  const { isLinkSelected, setSelectedLinkIds } = useContext(LinkMixContext);
+
+  let isItemSelected: (itemId: string) => boolean;
+  let setSelectedItems: Dispatch<SetStateAction<string[]>>;
+
+  const router = useRouter();
+
+  if (router.route.includes("linkMixes")) {
+    isItemSelected = isLinkSelected;
+    setSelectedItems = setSelectedLinkIds;
+  }
+
   return (
-    <div
-      className={`${isSelected(link) ? "block" : "hidden group-hover:block"}`}
-    >
-      <Checkbox.Root
-        onChange={(e) => e.stopPropagation()}
-        checked={isSelected(link)}
-        onCheckedChange={(e) => {
-          if (!isSelected(link)) {
-            setSelectedItemsActioin((items) => [...items, link]);
-          } else {
-            setSelectedItemsActioin((items) =>
-              items.filter((item) => item.id !== link.id)
-            );
-          }
-        }}
-        className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
+    <>
+      <div
+        className={`${
+          isItemSelected(link.id) ? "block" : "hidden group-hover:block"
+        }`}
       >
-        <Checkbox.Indicator>
-          <CheckIcon />
-        </Checkbox.Indicator>
-      </Checkbox.Root>
-    </div>
+        <Checkbox.Root
+          onClick={(e) => e.stopPropagation()}
+          checked={isItemSelected(link.id)}
+          onCheckedChange={(e) => {
+            if (!isItemSelected(link.id)) {
+              setSelectedItems((items) => [...items, link.id]);
+            } else {
+              setSelectedItems((items) =>
+                items.filter((item) => item !== link.id)
+              );
+            }
+          }}
+          className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
+        >
+          <Checkbox.Indicator>
+            <CheckIcon />
+          </Checkbox.Indicator>
+        </Checkbox.Root>
+      </div>
+    </>
   );
 }
 
@@ -52,7 +70,7 @@ export default function GridItem({
 }: {
   item: Link | Session | LinkMixLink;
 }) {
-  if (item.itemType === "LINK" || item.itemType === "LINKMIXLINK") {
+  if (item.itemType === "LINK" || item.itemType === "LINKMIX_LINK") {
     const link = item as Link;
     if (link.url.includes("twitter")) {
       return <TwitterItem link={link} />;
@@ -77,7 +95,7 @@ export default function GridItem({
             />
           </div>
 
-          <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2 ">
+          <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2">
             <span className="text-xs text-gray-700">{link.title}</span>
             <GridCheckbox link={link} />
           </div>

@@ -21,9 +21,6 @@ export default function HomePageTabs() {
   const userPreferences = useContext(UserPreferenceContext);
   const { setUserPreferencesAction } = useContext(CommonActionsContext);
   const router = useRouter();
-
-  console.log(router.asPath);
-
   return (
     <div className="mt-8">
       <div className="flex justify-between">

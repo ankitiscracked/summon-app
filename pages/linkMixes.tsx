@@ -9,6 +9,7 @@ import LoadingMessage from "../components/messages/LoadingMessage";
 import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
 import { LinkMix, LinkMixesResult } from "../utils/types/linkTypes";
 import { useAuth } from "../utils/useAuth";
+import LinkMixContextProvider from "../components/linkmixes/LinkMixContextProvider";
 
 function MixCard({ mix }: { mix: LinkMix }) {
   return (
