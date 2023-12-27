@@ -37,7 +37,7 @@ export default function Layout({ children }) {
     { options: { enable: !userPreferences } }
   );
 
-  const isSelected = (item: Link | Session) => {
+  const isItemSelected = (item: Link | Session) => {
     return Boolean(
       selectedItems.find((selectedItem) => selectedItem.id === item.id)
     );
@@ -54,12 +54,12 @@ export default function Layout({ children }) {
           value={{
             setLinkForNotesAction: setLinkForNotes,
             setEditedSessionAction: setEditedSession,
-            setSelectedItemsActioin: setSelectedItems,
+            setSelectedItemsAction: setSelectedItems,
             setUserPreferencesAction: setUserPreferences,
             setEditedLinkAction: setEditedLink,
             setSuccessToastMessage: setSuccessToastMessage,
             setFailedToastMessage: setFailedToastMessage,
-            functions: [isSelected],
+            isItemSelected: isItemSelected,
           }}
         >
           <div className="flex-1 transition-all duration-300 ease-in-out">
@@ -94,11 +94,8 @@ export default function Layout({ children }) {
               />
             )}
 
-            {selectedItems.length > 1 && (
-              <ItemsActionBar
-                items={selectedItems}
-                setSelectedItems={setSelectedItems}
-              />
+            {!_.isEmpty(selectedItems) && (
+              <ItemsActionBar items={selectedItems} />
             )}
 
             <Toast

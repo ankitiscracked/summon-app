@@ -19,7 +19,7 @@ function TwitterItem({ link }: { link: Link }) {
 }
 
 function GridCheckbox({ link }: { link: Link }) {
-  const { setSelectedItemsActioin, functions } =
+  const { setSelectedItemsAction: setSelectedItemsActioin, functions } =
     useContext(CommonActionsContext);
   const [isSelected] = functions;
 

@@ -6,6 +6,8 @@ import { StreamContext } from "../../utils/appUtils";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { CommonActionsContext } from "../../utils/renderUtils";
 import { useAuth } from "../../utils/useAuth";
+import StreamDialog from "./StreamDialog";
+import * as Dialog from "@radix-ui/react-dialog";
 
 export default function StreamActionBar() {
   const { selectedItems, setSelectedItems } = useContext(StreamContext);
@@ -42,14 +44,16 @@ export default function StreamActionBar() {
         {selectedItems.length} items selected
       </p>
       <div className="ml-auto flex items-center space-x-4">
-        <button
-          onClick={() => {
-            console.log();
-          }}
-          className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
-        >
-          Create a new stream
-        </button>
+        <StreamDialog
+          trigger={
+            <Dialog.Trigger className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white">
+              Add to stream
+            </Dialog.Trigger>
+          }
+          selectedItems={selectedItems}
+          sourceStreamId={streamId}
+          context="STREAM_PAGE"
+        />
 
         <button
           onClick={() => {
@@ -58,6 +62,15 @@ export default function StreamActionBar() {
           className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
         >
           Delete
+        </button>
+
+        <button
+          onClick={() => {
+            setSelectedItems([]);
+          }}
+          className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+        >
+          Deselect all
         </button>
       </div>
     </div>

@@ -1,23 +1,15 @@
 import { useContext, useState } from "react";
-import LinkItem from "./LinkItem";
-import { UserPreferenceContext } from "../../utils/renderUtils";
 import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
-import {
-  IsItemSelected,
-  SelectItemsAction,
-} from "../../utils/types/userActionTypes";
+import { UserPreferenceContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
+import LinkItem from "./LinkItem";
 
 export default function TimeGroupedLinks({
   links,
   heading,
-  setSelectedItems,
-  isSelected,
 }: {
   links: Link[];
   heading: string;
-  setSelectedItems?: SelectItemsAction;
-  isSelected: IsItemSelected;
 }) {
   const [editedLink, setEditedLink] = useState<Link>();
   const userPreferences = useContext(UserPreferenceContext);
@@ -33,9 +25,7 @@ export default function TimeGroupedLinks({
                 link={link}
                 padding={3}
                 key={link.id}
-                viewContext="LINK"
-                setSelectedItems={setSelectedItems}
-                isSelected={isSelected}
+                viewContext="LINKS_TAB"
                 setEditedLink={setEditedLink}
                 viewType={
                   userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW]

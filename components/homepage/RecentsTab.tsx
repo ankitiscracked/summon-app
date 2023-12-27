@@ -23,7 +23,7 @@ export default function RecentsTab() {
   const {
     setLinkForNotesAction,
     setEditedSessionAction,
-    setSelectedItemsActioin,
+    setSelectedItemsAction: setSelectedItemsActioin,
     setEditedLinkAction,
     functions,
   } = useContext(CommonActionsContext);

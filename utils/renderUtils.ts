@@ -43,11 +43,11 @@ type CommonAppActions = {
   setLinkForNotesAction?: Dispatch<SetStateAction<Link>>;
   setEditedLinkAction?: Dispatch<SetStateAction<Link>>;
   setEditedSessionAction?: Dispatch<SetStateAction<Session>>;
-  setSelectedItemsActioin?: Dispatch<SetStateAction<LinkOrSessionArray>>;
+  setSelectedItemsAction?: Dispatch<SetStateAction<LinkOrSessionArray>>;
   setUserPreferencesAction?: Dispatch<SetStateAction<UserPreference>>;
   setSuccessToastMessage?: Dispatch<SetStateAction<string>>;
   setFailedToastMessage?: Dispatch<SetStateAction<string>>;
-  functions?: [(item: Link | Session) => boolean];
+  isItemSelected: (item: Link | Session) => boolean;
 };
 export const UserPreferenceContext = createContext<UserPreference>({
   searchResultItemView: "LIST",
@@ -164,9 +164,17 @@ export const useApiQuery = <Type>(
   method?: "GET" | "POST"
 ) => {
   const { user } = useAuth();
+
+  const defaultOptions = {
+    enabled: !!user,
+    retryOnMount: false,
+    retryDelay: 5000,
+  };
+
   const { isLoading, error, data, refetch, remove } = useQuery(
     cacheKey,
     async () => {
+      console.log(urlPath);
       let response: AxiosResponse<Type>;
       if (misc && misc.payload) {
         if (method === "GET") {
@@ -191,12 +199,8 @@ export const useApiQuery = <Type>(
       return response.data;
     },
     misc && misc.options
-      ? misc.options
-      : {
-          enabled: !!user,
-          retryOnMount: false,
-          retryDelay: 5000,
-        }
+      ? { ...defaultOptions, ...misc.options }
+      : defaultOptions
   );
 
   return { isLoading, error, data, refetch, remove } as ApiQueryState<Type>;

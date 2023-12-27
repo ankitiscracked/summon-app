@@ -9,9 +9,19 @@ import LoadingMessage from "../components/messages/LoadingMessage";
 import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
 import { LinkMix, LinkMixesResult } from "../utils/types/linkTypes";
 import { useAuth } from "../utils/useAuth";
-import LinkMixContextProvider from "../components/linkmixes/LinkMixContextProvider";
 
 function MixCard({ mix }: { mix: LinkMix }) {
+  const { data, error, isLoading } = useApiQuery<{ coverImageUrl: string }>(
+    [`${mix.id}`, "cover_image"],
+    `/linkmixes/${mix.id}/cover_image`
+  );
+
+  if (isLoading) {
+    return <span>Fetching cover image</span>;
+  }
+
+  console.log(data);
+
   return (
     <Link
       className="rounded-lg border bg-amber-50 shadow-sm"
@@ -21,7 +31,7 @@ function MixCard({ mix }: { mix: LinkMix }) {
         query: { mix: mix.id },
       }}
     >
-      <SummonImage imageUrl={mix.coverImage} aspectRatio={16 / 9} />
+      <SummonImage imageUrl={data.coverImageUrl} aspectRatio={16 / 9} />
       <div className="px-4 py-2">
         <p className="text-xl font-bold text-amber-800">{mix.title}</p>
         <p className="text-sm text-gray-500">{mix.description}</p>

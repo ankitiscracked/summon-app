@@ -1,4 +1,5 @@
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import * as Dialog from "@radix-ui/react-dialog";
 import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { useQueryClient } from "react-query";
 import {
@@ -7,12 +8,13 @@ import {
   usePinMutation,
 } from "../../utils/renderUtils";
 import { ActionItem, ItemDropdown } from "../../utils/types/commonTypes";
+import StreamDialog from "../streams/StreamDialog";
 
 export default function ItemDropdownMenu({
   renderDirection = "left",
   itemId,
   itemType,
-  viewContext = "GENERAL",
+  viewContext,
 }: ItemDropdown) {
   const queryClient = useQueryClient();
   const { addToInbox, removeFromInbox } = useInboxMutation(
@@ -31,19 +33,32 @@ export default function ItemDropdownMenu({
 
   function ActionItem({ title, action }: ActionItem) {
     return (
-      <button className="flex w-full items-start rounded-md hover:bg-slate-200">
-        <DropdownMenu.Item
-          onSelect={() => action()}
-          className="py-1 px-3 text-sm outline-none"
-        >
-          <button>{title}</button>
-        </DropdownMenu.Item>
-      </button>
+      <DropdownMenu.Item asChild onSelect={() => action()} className="">
+        <button className="flex w-full items-start rounded-md py-1 px-3 text-sm outline-none hover:bg-slate-200">
+          {title}
+        </button>
+      </DropdownMenu.Item>
+    );
+  }
+
+  function AddToStreamAction() {
+    return (
+      <DropdownMenu.Item asChild className="py-1 px-3 text-sm outline-none">
+        <StreamDialog
+          trigger={
+            <Dialog.Trigger className="flex w-full items-start rounded-md py-1 px-3 text-sm outline-none hover:bg-slate-200">
+              Add to stream
+            </Dialog.Trigger>
+          }
+          selectedItems={[{ id: itemId, type: "LINK" }]}
+          context="LINKS_TAB"
+        />
+      </DropdownMenu.Item>
     );
   }
 
   function InboxActionItem() {
-    if (viewContext === "INBOX") {
+    if (viewContext === "INBOX_TAB") {
       return (
         <ActionItem
           title="Remove from inbox"
@@ -58,7 +73,7 @@ export default function ItemDropdownMenu({
   }
 
   function PinActionItem() {
-    if (viewContext === "LINK" || viewContext === "SESSION") {
+    if (viewContext === "LINKS_TAB" || viewContext === "SESSIONS_TAB") {
       return (
         <ActionItem
           title={`Unpin this ${itemType === "LINK" ? "Link" : "Session"}`}
@@ -89,6 +104,7 @@ export default function ItemDropdownMenu({
           <InboxActionItem />
           <ActionItem title="Add a reminder" action={addReminder} />
           <PinActionItem />
+          <AddToStreamAction />
           <ActionItem title="Delete" action={() => deleteLink.mutate(itemId)} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>

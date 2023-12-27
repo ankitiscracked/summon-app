@@ -2,9 +2,10 @@ import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { CARD_VIEW, SESSION, SUMMON_API_BASE } from "../../utils/constants";
+import { CommonActionsContext } from "../../utils/renderUtils";
 import { SessionItemData } from "../../utils/types/sessionTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
 import { useAuth } from "../../utils/useAuth";
@@ -16,13 +17,13 @@ export default function SessionItem({
   padding,
   parentId,
   viewContext,
-  setSelectedItems,
-  isSelected,
   setEditedSession,
   viewType,
 }: SessionItemData) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
   const { user } = useAuth();
+  const { setSelectedItemsAction, isItemSelected } =
+    useContext(CommonActionsContext);
 
   useEffect(() => {
     function onResumeSessionResponse(event) {
@@ -81,16 +82,16 @@ export default function SessionItem({
             <div className="flex h-8 w-8 items-center justify-center">
               <div
                 className={`${
-                  isSelected(session) ? "block" : "hidden group-hover:block"
+                  isItemSelected(session) ? "block" : "hidden group-hover:block"
                 }`}
               >
                 <Checkbox.Root
-                  checked={isSelected(session)}
-                  onCheckedChange={() => {
-                    if (!isSelected(session)) {
-                      setSelectedItems((items) => [...items, session]);
+                  checked={isItemSelected(session)}
+                  onCheckedChange={(checked) => {
+                    if (checked) {
+                      setSelectedItemsAction((items) => [...items, session]);
                     } else {
-                      setSelectedItems((items) =>
+                      setSelectedItemsAction((items) =>
                         items.filter((item) => item.id !== session.id)
                       );
                     }
@@ -104,7 +105,7 @@ export default function SessionItem({
               </div>
               <div
                 className={`${
-                  isSelected(session)
+                  isItemSelected(session)
                     ? "hidden"
                     : "flex h-8 w-8 items-center justify-center rounded-full group-hover:hidden"
                 }`}
@@ -132,7 +133,7 @@ export default function SessionItem({
         {viewType === CARD_VIEW && (
           <div
             className={`flex ${
-              viewContext === "SESSION"
+              viewContext === "SESSIONS_TAB"
                 ? "flex-row items-center space-x-2"
                 : "flex-col space-y-2"
             } pt-2`}

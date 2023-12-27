@@ -20,7 +20,13 @@ export type TimeGroup =
   | "earlierThisWeek"
   | "earlierThisMonth";
 
-export type ViewContext = "GENERAL" | "LINK" | "SESSION" | "INBOX";
+export type ViewContext =
+  | "LINKS_TAB"
+  | "SESSIONS_TAB"
+  | "INBOX_TAB"
+  | "STREAM_PAGE"
+  | "LINKMIX_PAGE";
+
 type RenderDirection = "top" | "right" | "bottom" | "left";
 export type MediaType = "IMAGE" | "VIDEO" | "AUDIO";
 

@@ -18,7 +18,7 @@ export default function Results({
   const {
     setLinkForNotesAction,
     setEditedSessionAction,
-    setSelectedItemsActioin,
+    setSelectedItemsAction: setSelectedItemsActioin,
     setEditedLinkAction,
     functions,
   } = useContext(CommonActionsContext);

@@ -8,19 +8,21 @@ import ItemDropdownMenu from "../common/ItemDropdownMenu";
 import Favicon from "./Favicon";
 import { LinkItemData } from "../../utils/types/linkTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
+import { useContext } from "react";
+import { CommonActionsContext } from "../../utils/renderUtils";
 
 export default function LinkItem({
   link,
   padding,
   parentId,
   viewContext,
-  setSelectedItems,
-  isSelected,
   setEditedLink,
   viewType,
   setLinkForNotes,
 }: LinkItemData) {
   const { user } = useAuth();
+  const { setSelectedItemsAction, isItemSelected } =
+    useContext(CommonActionsContext);
 
   async function logLinkOpenAction() {
     const itemActionPayload: ItemAction = {
@@ -54,16 +56,16 @@ export default function LinkItem({
           <div>
             <div
               className={`${
-                isSelected(link) ? "block" : "hidden group-hover:block"
+                isItemSelected(link) ? "block" : "hidden group-hover:block"
               }`}
             >
               <Checkbox.Root
-                checked={isSelected(link)}
-                onCheckedChange={(e) => {
-                  if (!isSelected(link)) {
-                    setSelectedItems((items) => [...items, link]);
+                checked={isItemSelected(link)}
+                onCheckedChange={(checked) => {
+                  if (checked) {
+                    setSelectedItemsAction((items) => [...items, link]);
                   } else {
-                    setSelectedItems((items) =>
+                    setSelectedItemsAction((items) =>
                       items.filter((item) => item.id !== link.id)
                     );
                   }
@@ -77,7 +79,7 @@ export default function LinkItem({
             </div>
             <div
               className={`${
-                isSelected(link) ? "hidden" : "h-4 w-4 group-hover:hidden"
+                isItemSelected(link) ? "hidden" : "h-4 w-4 group-hover:hidden"
               }`}
             >
               <Favicon link={link} />
@@ -111,7 +113,7 @@ export default function LinkItem({
             </a>
             <div
               className={`flex ${
-                viewContext === "LINK"
+                viewContext === "LINKS_TAB"
                   ? "flex-row items-center space-x-2"
                   : "flex-col space-y-2"
               } pt-2`}

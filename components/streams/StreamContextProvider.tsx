@@ -1,8 +1,8 @@
 import _ from "lodash";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { SelectedStreamItem, StreamContext } from "../../utils/appUtils";
 import StreamActionBar from "./StreamActionsBar";
-import { createPortal } from "react-dom";
 
 export default function StreamContextProvider({ children }) {
   const [selectedItems, setSelectedItems] = useState<SelectedStreamItem[]>([]);

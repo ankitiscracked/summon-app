@@ -112,7 +112,6 @@ export interface LinkMix {
   bgColor: string;
   fgColor: string;
   itemType: ItemType;
-  coverImage: string;
 }
 export interface LinkMixPayload {
   title: string;
