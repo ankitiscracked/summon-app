@@ -110,7 +110,7 @@ export default function InboxSessionItem({
             renderDirection="bottom"
             itemId={inboxItem.id}
             itemType="SESSION"
-            viewContext="INBOX"
+            viewContext="INBOX_TAB"
           ></ItemDropdownMenu>
         </div>
       </div>

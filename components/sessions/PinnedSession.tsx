@@ -36,7 +36,7 @@ export default function PinnedSessions({
               padding={2}
               parentId={pin.id}
               key={pin.id}
-              viewContext="SESSION"
+              viewContext="SESSIONS_TAB"
               setSelectedItems={setSelectedItems}
               isSelected={isSelected}
               viewType={userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW]}

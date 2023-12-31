@@ -18,6 +18,8 @@ import {
 } from "react-query";
 import { LINK, SUMMON_API_BASE } from "./constants";
 
+import dayjs from "dayjs";
+import { User } from "firebase/auth";
 import { ApiQueryState } from "./types/apiTypes";
 import { UserPreference } from "./types/authTypes";
 import { InboxItem, ItemType, LinkOrSessionArray } from "./types/commonTypes";
@@ -25,9 +27,6 @@ import { Link, LinkPayload, UpdateLinkPayload } from "./types/linkTypes";
 import { Filter } from "./types/queryTypes";
 import { Session, UpdateSessionPayload } from "./types/sessionTypes";
 import { useAuth } from "./useAuth";
-import { User } from "firebase/auth";
-import dayjs from "dayjs";
-import { Stream } from "./types/streamTypes";
 
 const linksApibase = `${SUMMON_API_BASE}/links/`;
 const sessionsApibase = `${SUMMON_API_BASE}/sess/`;
@@ -47,7 +46,7 @@ type CommonAppActions = {
   setUserPreferencesAction?: Dispatch<SetStateAction<UserPreference>>;
   setSuccessToastMessage?: Dispatch<SetStateAction<string>>;
   setFailedToastMessage?: Dispatch<SetStateAction<string>>;
-  isItemSelected: (item: Link | Session) => boolean;
+  isItemSelected?: (item: Link | Session) => boolean;
 };
 export const UserPreferenceContext = createContext<UserPreference>({
   searchResultItemView: "LIST",

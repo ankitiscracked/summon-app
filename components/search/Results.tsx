@@ -20,9 +20,8 @@ export default function Results({
     setEditedSessionAction,
     setSelectedItemsAction: setSelectedItemsActioin,
     setEditedLinkAction,
-    functions,
+    isItemSelected,
   } = useContext(CommonActionsContext);
-  const [isSelected] = functions;
 
   const userPreferences = useContext(UserPreferenceContext);
 
@@ -58,7 +57,7 @@ export default function Results({
                   padding={3}
                   key={item.id}
                   setSelectedItems={setSelectedItemsActioin}
-                  isSelected={isSelected}
+                  isSelected={isItemSelected}
                   setEditedLink={setEditedLinkAction}
                   viewType={
                     userPreferences && userPreferences[SEARCH_RESULT_ITEM_VIEW]
@@ -71,7 +70,7 @@ export default function Results({
                   padding={3}
                   key={item.id}
                   setSelectedItems={setSelectedItemsActioin}
-                  isSelected={isSelected}
+                  isSelected={isItemSelected}
                   setEditedSession={setEditedSessionAction}
                   viewType={
                     userPreferences && userPreferences[SEARCH_RESULT_ITEM_VIEW]

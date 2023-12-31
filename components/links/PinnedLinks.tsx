@@ -37,7 +37,7 @@ export default function PinnedLinks({
               padding={2}
               key={pin.id}
               parentId={pin.id}
-              viewContext="LINK"
+              viewContext="LINKS_TAB"
               setSelectedItems={setSelectedItems}
               isSelected={isSelected}
               setEditedLink={setEditedLink}

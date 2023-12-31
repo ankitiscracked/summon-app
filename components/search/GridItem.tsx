@@ -19,10 +19,6 @@ function TwitterItem({ link }: { link: Link }) {
 }
 
 function GridCheckbox({ link }: { link: Link }) {
-  const { setSelectedItemsAction: setSelectedItemsActioin, functions } =
-    useContext(CommonActionsContext);
-  const [isSelected] = functions;
-
   const { isLinkSelected, setSelectedLinkIds } = useContext(LinkMixContext);
 
   let isItemSelected: (itemId: string) => boolean;

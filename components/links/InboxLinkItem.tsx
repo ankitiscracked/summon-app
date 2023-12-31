@@ -145,7 +145,7 @@ export default function InboxLinkItem({
         <ItemDropdownMenu
           itemId={inboxItem.id}
           itemType="LINK"
-          viewContext="INBOX"
+          viewContext="INBOX_TAB"
         ></ItemDropdownMenu>
       </div>
     </div>
