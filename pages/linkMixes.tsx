@@ -10,6 +10,8 @@ import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
 import { LinkMix, LinkMixesResult } from "../utils/types/linkTypes";
 import { useAuth } from "../utils/useAuth";
 import LoadingImage from "../components/common/LoadingImage";
+import _ from "lodash";
+import { EyeClosedIcon } from "@radix-ui/react-icons";
 
 function MixCard({ mix }: { mix: LinkMix }) {
   const { data, error, isLoading } = useApiQuery<{ coverImageUrl: string }>(
@@ -79,22 +81,48 @@ function LinkMixesResult() {
   }
 
   return (
-    <div
-      className={`${
-        userPreferences && userPreferences.sidebarVisible
-          ? "ml-[240px] px-16"
-          : "ml-0 px-24"
-      } mt-16 flex flex-col 2xl:px-48`}
-    >
-      <h1 className="text-3xl font-bold text-amber-800">Your link mixes</h1>
-      <div className="mt-8">
-        <TopMixes mixes={data.top} />
-      </div>
+    <>
+      {!_.isEmpty(data?.top) && !_.isEmpty(data?.recent) ? (
+        <div
+          className={`${
+            userPreferences && userPreferences.sidebarVisible
+              ? "ml-[240px] px-16"
+              : "ml-0 px-24"
+          } mt-16 flex flex-col 2xl:px-48`}
+        >
+          <h1 className="text-3xl font-bold text-amber-800">Your link mixes</h1>
+          <div className="mt-8">
+            <TopMixes mixes={data.top} />
+          </div>
 
-      <div className="mt-16">
-        <RecentMixes mixes={data.recent} />
-      </div>
-    </div>
+          <div className="mt-16">
+            <RecentMixes mixes={data.recent} />
+          </div>
+        </div>
+      ) : (
+        <div className="flex h-[100vh] flex-col items-center justify-center">
+          <span className="block text-xl font-semibold text-amber-700">
+            You haven&apos;t created any link mixes yet
+          </span>
+          <EyeClosedIcon className="h-32 w-32 text-amber-900/60" />
+          <span className="mt-4 text-sm font-normal text-amber-900/60">
+            You can create a link mix by selecting existing{" "}
+            <Link href={"links"} className="font-semibold text-blue-500">
+              links
+            </Link>{" "}
+            or by creating one while saving a new link from the{" "}
+            <a
+              href="https://chrome.google.com/webstore/detail/summon-web-extension/hipmnjjhemkdolbgomcokmliedadkocn"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-4 font-semibold text-blue-500"
+            >
+              extension
+            </a>
+          </span>
+        </div>
+      )}
+    </>
   );
 }
 
