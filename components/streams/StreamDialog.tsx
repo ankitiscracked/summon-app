@@ -1,62 +1,111 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Cross1Icon, Cross2Icon } from "@radix-ui/react-icons";
 import axios from "axios";
-import { ReactElement, useContext, useState } from "react";
+import {
+  Dispatch,
+  ReactElement,
+  SetStateAction,
+  useContext,
+  useState,
+} from "react";
+import { useQueryClient } from "react-query";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllStreams } from "../../utils/apiUtils";
 import { SelectedStreamItem } from "../../utils/appUtils";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { CommonActionsContext } from "../../utils/renderUtils";
+import { ViewContext } from "../../utils/types/commonTypes";
 import { useAuth } from "../../utils/useAuth";
 import LoadingSpinner from "../messages/LoadingSpinner";
-import { useQueryClient } from "react-query";
-import { ViewContext } from "../../utils/types/commonTypes";
 
 export default function StreamDialog({
   trigger,
   selectedItems,
+  setSelectedItems,
   sourceStreamId,
   context,
 }: {
   selectedItems: SelectedStreamItem[];
+  setSelectedItems?: Dispatch<SetStateAction<SelectedStreamItem[]>>;
   trigger?: ReactElement;
   sourceStreamId?: string;
   context: ViewContext;
 }) {
+  const { user } = useAuth();
+  const queryClient = useQueryClient();
+
   const [selectedStream, setSelectedStream] = useState<{
     id: string;
     value: string;
   }>();
+
+  const [open, setOpen] = useState(false);
+  const [description, setDescription] = useState<string>();
   const [isSaving, setIsSaving] = useState(false);
 
-  const qc = useQueryClient();
   const { setSuccessToastMessage, setFailedToastMessage } =
     useContext(CommonActionsContext);
 
-  const { user } = useAuth();
   const streamLoadOptions = (inputValue: string) =>
     getAllStreams(inputValue, user);
+
+  function cleanup() {
+    setIsSaving(false);
+    setOpen(false);
+    setSelectedStream(null);
+    if (setSelectedItems) {
+      setSelectedItems([]);
+    }
+  }
 
   async function addItemsToStream() {
     setIsSaving(true);
     try {
       if (context === "STREAM_PAGE") {
-        await axios.put(
-          `${SUMMON_API_BASE}/streams/${selectedStream.id}/migrate_items`,
-          { sourceStreamId: sourceStreamId, items: selectedItems },
-          { headers: { idToken: await user.getIdToken() } }
-        );
+        if (selectedStream.id) {
+          await axios.put(
+            `${SUMMON_API_BASE}/streams/${selectedStream.id}/migrate_items`,
+            { sourceStreamId: sourceStreamId, items: selectedItems },
+            { headers: { idToken: await user.getIdToken() } }
+          );
+        } else {
+          await axios.post(
+            `${SUMMON_API_BASE}/streams/migrate_items`,
+            {
+              title: selectedStream.value,
+              description: description,
+              sourceStreamId: sourceStreamId,
+              items: selectedItems,
+            },
+            { headers: { idToken: await user.getIdToken() } }
+          );
+        }
+
+        queryClient.invalidateQueries(["stream", sourceStreamId]);
         setSuccessToastMessage("Items added to the stream");
-        qc.invalidateQueries(["stream", sourceStreamId]);
       } else if (context === "LINKS_TAB") {
-        await axios.put(
-          `${SUMMON_API_BASE}/streams/${selectedStream.id}/`,
-          { linkIds: selectedItems.map((item) => item.id) },
-          { headers: { idToken: await user.getIdToken() } }
-        );
+        if (selectedStream.id) {
+          await axios.put(
+            `${SUMMON_API_BASE}/streams/${selectedStream.id}/`,
+            { linkIds: selectedItems.map((item) => item.id) },
+            { headers: { idToken: await user.getIdToken() } }
+          );
+        } else {
+          await axios.post(
+            `${SUMMON_API_BASE}/streams`,
+            {
+              title: selectedStream.value,
+              description: description,
+              linkIds: selectedItems.map((item) => item.id),
+            },
+            { headers: { idToken: await user.getIdToken() } }
+          );
+        }
+
         setSuccessToastMessage("Link added to the stream");
-        qc.invalidateQueries(["homepage_links"]);
+        queryClient.invalidateQueries(["homepage_links"]);
       }
+      cleanup();
     } catch (error) {
       setFailedToastMessage("Failed to add items to the stream");
     } finally {
@@ -65,7 +114,7 @@ export default function StreamDialog({
   }
 
   return (
-    <Dialog.Root>
+    <Dialog.Root open={open} onOpenChange={setOpen}>
       {trigger}
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black opacity-80" />
@@ -111,9 +160,16 @@ export default function StreamDialog({
               </div>
             )}
 
-            <button className="mt-4 flex w-full items-start rounded-md border p-2 text-sm text-gray-700  hover:bg-amber-900 hover:text-white">
-              Create new stream
-            </button>
+            {selectedStream && !selectedStream.id && (
+              <div className="mt-4">
+                <input
+                  onChange={(e) => setDescription(e.target.value)}
+                  type="text"
+                  placeholder="Gimme a nice description"
+                  className="w-full rounded-md border bg-amber-50 p-2 text-sm text-amber-800 outline-amber-600"
+                />
+              </div>
+            )}
 
             <div className="mt-8 flex justify-end">
               <button

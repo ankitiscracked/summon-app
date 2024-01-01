@@ -9,6 +9,7 @@ import {
 } from "../../utils/renderUtils";
 import { ActionItem, ItemDropdown } from "../../utils/types/commonTypes";
 import StreamDialog from "../streams/StreamDialog";
+import LinkMixDialog from "./LinkMixDialog";
 
 export default function ItemDropdownMenu({
   renderDirection = "left",
@@ -51,6 +52,22 @@ export default function ItemDropdownMenu({
             </Dialog.Trigger>
           }
           selectedItems={[{ id: itemId, type: "LINK" }]}
+          context="LINKS_TAB"
+        />
+      </DropdownMenu.Item>
+    );
+  }
+
+  function AddToLinkMixAction() {
+    return (
+      <DropdownMenu.Item asChild className="py-1 px-3 text-sm outline-none">
+        <LinkMixDialog
+          trigger={
+            <Dialog.Trigger className="flex w-full items-start rounded-md py-1 px-3 text-sm outline-none hover:bg-slate-200">
+              Add to link mix
+            </Dialog.Trigger>
+          }
+          selectedLinkIds={[itemId]}
           context="LINKS_TAB"
         />
       </DropdownMenu.Item>
@@ -105,6 +122,7 @@ export default function ItemDropdownMenu({
           <ActionItem title="Add a reminder" action={addReminder} />
           <PinActionItem />
           <AddToStreamAction />
+          <AddToLinkMixAction />
           <ActionItem title="Delete" action={() => deleteLink.mutate(itemId)} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>

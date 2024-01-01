@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import LoadingImage from "./LoadingImage";
 
 export default function SummonImage({
   imageUrl,
@@ -69,11 +70,7 @@ export default function SummonImage({
           />
         </picture>
       ) : (
-        <div className="flex h-full items-center justify-center rounded-t-md border p-4">
-          <span className="text-sm font-normal text-amber-700">
-            Invalid or expired image link
-          </span>
-        </div>
+        <LoadingImage />
       )}
     </div>
   );

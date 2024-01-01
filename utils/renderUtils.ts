@@ -173,7 +173,6 @@ export const useApiQuery = <Type>(
   const { isLoading, error, data, refetch, remove } = useQuery(
     cacheKey,
     async () => {
-      console.log(urlPath);
       let response: AxiosResponse<Type>;
       if (misc && misc.payload) {
         if (method === "GET") {

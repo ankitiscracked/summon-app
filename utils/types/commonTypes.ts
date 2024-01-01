@@ -156,3 +156,13 @@ export type AppComponent =
 export type TimeRange = "DAY" | "WEEK" | "MONTH" | "YEAR";
 
 export type NoteType = "LINK" | "SESSION" | "LINK_BUNDLE";
+
+export type OptionItemType = "STREAM" | "TOPIC" | "TAG" | "LINKMIX";
+
+export const ExistingOptionSchema = z.object({
+  label: z.string(),
+  value: z.string(),
+  id: z.string(),
+});
+
+export type ExistingOption = z.infer<typeof ExistingOptionSchema>;

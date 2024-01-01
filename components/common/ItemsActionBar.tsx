@@ -71,9 +71,8 @@ function Actions({ items }: { items: Array<Link | Session> }) {
         <SelectedItemsMenu items={items} />
 
         <LinkMixDialog
-          links={items as Link[]}
-          linkMixDialogOpened={linkMixDialogOpened}
-          setLinkMixDialogOpened={setLinkMixDialogOpened}
+          selectedLinkIds={items.map((item) => item.id)}
+          context="LINKS_TAB"
         />
       </div>
     </div>

@@ -1,11 +1,10 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import { useRouter } from "next/router";
-import { Dispatch, SetStateAction, useContext, useEffect } from "react";
+import { Dispatch, SetStateAction, useContext } from "react";
 import { TwitterTweetEmbed } from "react-twitter-embed";
 import { LinkMixContext } from "../../utils/appUtils";
 import { LinkMixLink } from "../../utils/linkmixTypes";
-import { CommonActionsContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
 import SummonImage from "../common/SummonImage";
@@ -40,15 +39,14 @@ function GridCheckbox({ link }: { link: Link }) {
       >
         <Checkbox.Root
           onClick={(e) => e.stopPropagation()}
+          onChange={(e) => e.stopPropagation()}
           checked={isItemSelected(link.id)}
-          onCheckedChange={(e) => {
-            if (!isItemSelected(link.id)) {
-              setSelectedItems((items) => [...items, link.id]);
-            } else {
-              setSelectedItems((items) =>
-                items.filter((item) => item !== link.id)
-              );
-            }
+          onCheckedChange={(checked) => {
+            checked
+              ? setSelectedItems((items) => [...items, link.id])
+              : setSelectedItems((items) =>
+                  items.filter((item) => item !== link.id)
+                );
           }}
           className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
         >
@@ -72,30 +70,30 @@ export default function GridItem({
       return <TwitterItem link={link} />;
     } else
       return (
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noreferrer"
-          className="group"
-          onClick={(e) => {
-            const target = e.target as HTMLElement;
-            if (target.getAttribute("role") === "checkbox") {
-              e.preventDefault();
-            }
-          }}
-        >
-          <div className="rounded-sm">
-            <SummonImage
-              imageUrl={link.metadata?.image}
-              rounded="rounded-t-md"
-            />
-          </div>
-
+        <div className="group">
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => {
+              const target = e.target as HTMLElement;
+              if (target.getAttribute("role") === "checkbox") {
+                e.preventDefault();
+              }
+            }}
+          >
+            <div className="rounded-sm">
+              <SummonImage
+                imageUrl={link.metadata?.image}
+                rounded="rounded-t-md"
+              />
+            </div>
+          </a>
           <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2">
             <span className="text-xs text-gray-700">{link.title}</span>
             <GridCheckbox link={link} />
           </div>
-        </a>
+        </div>
       );
   }
 }

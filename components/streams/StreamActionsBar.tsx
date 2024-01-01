@@ -51,6 +51,7 @@ export default function StreamActionBar() {
             </Dialog.Trigger>
           }
           selectedItems={selectedItems}
+          setSelectedItems={setSelectedItems}
           sourceStreamId={streamId}
           context="STREAM_PAGE"
         />

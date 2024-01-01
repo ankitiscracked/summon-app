@@ -3,6 +3,7 @@ const SUMMON_API_BASE = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
 import type { User } from "firebase/auth";
 import { SelectStream } from "./types/streamTypes";
 import { LinkFormData, LinkPayload } from "./types/linkTypes";
+import { ExistingOption, OptionItemType } from "./types/commonTypes";
 
 export const getAllTopics = async (inputValue: string, user: User) => {
   let options = [];
@@ -59,6 +60,48 @@ export const getAllStreams = async (inputValue: string, user: User) => {
 
   return options;
 };
+
+export const getAllItemOptions = async (
+  query: string,
+  itemType: OptionItemType,
+  user: User
+) => {
+  let options: ExistingOption[] = [];
+
+  const apiPath = getItemApiPath(itemType);
+  try {
+    const response = await axios.get(
+      `${SUMMON_API_BASE}/${apiPath}?query=${query}`,
+      { headers: { idToken: await user.getIdToken(true) } }
+    );
+    options = response.data;
+  } catch (error) {
+    console.log(`Failed to fetch all ${itemType} options`);
+  }
+
+  return options;
+};
+
+function getItemApiPath(itemType: OptionItemType) {
+  let path: string;
+  switch (itemType) {
+    case "TOPIC":
+      path = "topics";
+      break;
+    case "TAG":
+      path = "tags";
+      break;
+    case "LINKMIX":
+      path = "linkmixes";
+      break;
+    case "STREAM":
+      path = "streams";
+      break;
+    default:
+      throw new Error("");
+  }
+  return path;
+}
 
 export const getLinkPayload = async (
   formData: LinkFormData,

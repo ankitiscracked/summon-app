@@ -6,6 +6,8 @@ import { LinkMixContext } from "../../utils/appUtils";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { CommonActionsContext } from "../../utils/renderUtils";
 import { useAuth } from "../../utils/useAuth";
+import LinkMixDialog from "../common/LinkMixDialog";
+import * as Dialog from "@radix-ui/react-dialog";
 
 export default function LinkMixActionBar() {
   const { selectedLinkIds, setSelectedLinkIds } = useContext(LinkMixContext);
@@ -42,14 +44,17 @@ export default function LinkMixActionBar() {
         {selectedLinkIds.length} items selected
       </p>
       <div className="ml-auto flex items-center space-x-4">
-        <button
-          onClick={() => {
-            console.log();
-          }}
-          className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
-        >
-          Create a new mix
-        </button>
+        <LinkMixDialog
+          trigger={
+            <Dialog.Trigger className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white">
+              Add to linkmix
+            </Dialog.Trigger>
+          }
+          selectedLinkIds={selectedLinkIds}
+          setSelectedLinkIds={setSelectedLinkIds}
+          sourceLinkmixId={linkMixId}
+          context="LINKMIX_PAGE"
+        />
 
         <button
           onClick={() => {
@@ -58,6 +63,15 @@ export default function LinkMixActionBar() {
           className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
         >
           Delete
+        </button>
+
+        <button
+          onClick={() => {
+            setSelectedLinkIds([]);
+          }}
+          className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+        >
+          Deselect all
         </button>
       </div>
     </div>
