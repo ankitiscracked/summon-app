@@ -2,6 +2,7 @@ import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
 import axios from "axios";
+import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { CARD_VIEW, SESSION, SUMMON_API_BASE } from "../../utils/constants";
@@ -10,7 +11,11 @@ import { SessionItemData } from "../../utils/types/sessionTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
 import { useAuth } from "../../utils/useAuth";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import LinkBundleDialog from "./LinkBundleDialog";
 import SessionResumingMessage from "./SessionResumingMessage";
+import TabGroupsDialog from "./TagGroupsDialog";
+import SessionItemHover from "./common/SessionItemHover";
+import * as HoverCard from "@radix-ui/react-hover-card";
 
 export default function SessionItem({
   session,
@@ -107,7 +112,7 @@ export default function SessionItem({
                 className={`${
                   isItemSelected(session)
                     ? "hidden"
-                    : "flex h-8 w-8 items-center justify-center rounded-full group-hover:hidden"
+                    : "flex h-8 w-8 items-center justify-center rounded-full font-semibold group-hover:hidden"
                 }`}
                 style={{
                   backgroundColor: session.bgColor,
@@ -117,7 +122,9 @@ export default function SessionItem({
                 <p>{session.title.split(" ")[0].charAt(0)}</p>
               </div>
             </div>
-            <p className="flex items-center text-sm">{session.title}</p>
+            <p className="flex items-center text-sm font-semibold text-orange-800">
+              {session.title}
+            </p>
           </div>
 
           <div className="flex items-center space-x-4">
@@ -135,21 +142,24 @@ export default function SessionItem({
             className={`flex ${
               viewContext === "SESSIONS_TAB"
                 ? "flex-row items-center space-x-2"
-                : "flex-col space-y-2"
+                : "flex-col space-y-4"
             } pt-2`}
           >
             {session.tabGroups && (
               <div className="flex items-center space-x-2">
                 <p className="text-xs font-semibold">Tab Groups:</p>
-                <div className="flex space-x-1">
-                  {session.tabGroups.map((tabGroup) => (
-                    <span
-                      className="rounded-sm bg-slate-100 px-1 font-mono text-xs"
-                      key={tabGroup.id}
-                    >
-                      {tabGroup.title}
-                    </span>
+                <div className="flex space-x-2">
+                  {session.tabGroups.map((tabGroup, i) => (
+                    <SessionItemHover
+                      item={tabGroup}
+                      links={tabGroup.links}
+                      key={i}
+                    />
                   ))}
+                  <TabGroupsDialog
+                    sessionTitle={session.title}
+                    tabGroups={session.tabGroups}
+                  />
                 </div>
               </div>
             )}
@@ -157,38 +167,58 @@ export default function SessionItem({
             {session.linkBundles && (
               <div className="flex items-center space-x-2">
                 <p className="text-xs font-semibold">Link Bundles</p>
-                <div className="flex space-x-1">
-                  {session.linkBundles.map((linkBundle) => (
-                    <span
-                      className="rounded-sm border bg-slate-100 px-1 font-mono text-xs"
-                      key={linkBundle.hostname}
-                    >
-                      {linkBundle.hostname}
-                    </span>
+                <div className="flex space-x-2">
+                  {session.linkBundles.map((linkBundle, i) => (
+                    <SessionItemHover
+                      item={linkBundle}
+                      links={linkBundle.links}
+                      key={i}
+                    />
                   ))}
                 </div>
+                <LinkBundleDialog
+                  sessionTitle={session.title}
+                  linkBundles={session.linkBundles}
+                />
               </div>
             )}
 
             {session.miscLinks && (
-              <p className="text-xs">{session.miscLinks.length} other links</p>
+              <SessionItemHover
+                item={{ title: "Misc Links" }}
+                links={session.miscLinks}
+                width="w-28"
+                trigger={
+                  <HoverCard.Trigger asChild>
+                    <button className=" flex w-32 items-start rounded-md bg-amber-50 px-1 py-0.5 text-xs text-gray-700">
+                      And {session.miscLinks.length} more links
+                    </button>
+                  </HoverCard.Trigger>
+                }
+              />
             )}
 
             {session.tags && (
               <div className="flex space-x-2 text-xs">
-                <p className="text-xs font-semibold">Under:</p>
+                <p className="text-xs font-semibold">Tagged under:</p>
                 <div className="flex space-x-1">
                   {session.tags.map((tag, i) => (
-                    <span
+                    <Link
                       className="rounded-sm px-1 text-xs"
                       style={{
                         backgroundColor: tag.bgColor,
                         color: tag.fgColor,
                       }}
                       key={i}
+                      href={`/search?filter=${encodeURIComponent(
+                        JSON.stringify({
+                          type: "Tag",
+                          value: { title: `${tag.name}` },
+                        })
+                      )}`}
                     >
                       {tag.name}
-                    </span>
+                    </Link>
                   ))}
                 </div>
               </div>
