@@ -1,4 +1,6 @@
 import { Dispatch, SetStateAction, createContext } from "react";
+import { LINK, LINKMIX, SESSION, STREAM, TAG, TOPIC } from "./constants";
+import { ItemTypeToApiBase } from "./types/commonTypes";
 import { StreamItemType } from "./types/streamTypes";
 
 export const checkHttpUrl = (text: string) => {
@@ -27,3 +29,12 @@ export const StreamContext = createContext<{
   setSelectedItems: Dispatch<SetStateAction<SelectedStreamItem[]>>;
   isItemSelected: (itemId: string) => boolean;
 }>(null);
+
+export const itemTypeToApiBaseMap: Partial<ItemTypeToApiBase> = {
+  [LINK]: "links",
+  [SESSION]: "sess",
+  [TOPIC]: "topics",
+  [TAG]: "tags",
+  [LINKMIX]: "linkmixes",
+  [STREAM]: "streams",
+};

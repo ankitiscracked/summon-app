@@ -12,6 +12,8 @@ import { useAuth } from "../utils/useAuth";
 import LoadingImage from "../components/common/LoadingImage";
 import _ from "lodash";
 import { EyeClosedIcon } from "@radix-ui/react-icons";
+import DeleteItemAlert from "../components/streams/DeleteItemAlert";
+import { LINKMIX } from "../utils/constants";
 
 function MixCard({ mix }: { mix: LinkMix }) {
   const { data, error, isLoading } = useApiQuery<{ coverImageUrl: string }>(
@@ -22,23 +24,29 @@ function MixCard({ mix }: { mix: LinkMix }) {
   // if (isLoading) {
   //   return <LoadingImage />;
   // }
-
   return (
-    <Link
-      className="rounded-lg border bg-amber-50 shadow-sm"
-      key={mix.id}
-      href={{
-        pathname: "/linkMixes/[mix]",
-        query: { mix: mix.id },
-      }}
-    >
-      <SummonImage imageUrl={data?.coverImageUrl} aspectRatio={16 / 9} />
-      <div className="px-4 py-2">
-        <p className="text-xl font-bold text-amber-800">{mix.title}</p>
-        <p className="text-sm text-gray-500">{mix.description}</p>
-        <p className="text- mt-4 text-gray-500">{mix.links?.length} links</p>
-      </div>
-    </Link>
+    <div className="group relative rounded-lg border bg-amber-50 shadow-sm">
+      <Link
+        className=""
+        key={mix.id}
+        href={{
+          pathname: "/linkMixes/[mix]",
+          query: { mix: mix.id },
+        }}
+      >
+        <SummonImage imageUrl={data?.coverImageUrl} aspectRatio={16 / 9} />
+        <div className="px-4 py-2">
+          <p className="text-xl font-bold text-amber-800">{mix.title}</p>
+          <p className="text-sm text-gray-500">{mix.description}</p>
+          <p className="text- mt-4 text-gray-500">{mix.totalLinks} links</p>
+        </div>
+      </Link>
+      <DeleteItemAlert
+        itemId={mix.id}
+        itemType={LINKMIX}
+        queryKey={["linkMixes"]}
+      />
+    </div>
   );
 }
 

@@ -1,50 +1,57 @@
 import Link from "next/link";
 import { useApiQuery } from "../../utils/renderUtils";
+import { Stream, Streams } from "../../utils/types/streamTypes";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
-import { Stream, Streams } from "../../utils/types/streamTypes";
-import { TrashIcon } from "@heroicons/react/24/outline";
+import DeleteItemAlert from "../streams/DeleteItemAlert";
+import { STREAM, queryKeys } from "../../utils/constants";
 
 function StreamCard({ stream }: { stream: Stream }) {
   return (
-    <Link
-      className="group rounded-md border shadow-sm"
-      key={stream.id}
-      href={{
-        pathname: "/streams/[stream]",
-        query: { stream: stream.id },
-      }}
-    >
-      <div
-        className="flex h-full flex-col  p-4"
-        style={{ backgroundColor: stream.bgColor }}
+    <div className="group relative rounded-md border shadow-sm">
+      <Link
+        className=""
+        key={stream.id}
+        href={{
+          pathname: "/streams/[stream]",
+          query: { stream: stream.id },
+        }}
       >
-        <span
-          style={{ color: stream.fgColor }}
-          className="text-xl font-semibold text-gray-700"
+        <div
+          className="flex h-full flex-col  p-4"
+          style={{ backgroundColor: stream.bgColor }}
         >
-          {stream.title}
-        </span>
-        <div className="flex items-center justify-between">
-          <input
-            style={{ backgroundColor: stream.bgColor, color: stream.fgColor }}
-            className="mt-2 w-[90%] rounded-md py-1 text-xs hover:bg-white focus:outline-none"
-            placeholder="Add a little description"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-            }}
-          />
-          <TrashIcon className="hidden h-4 w-4 group-hover:block" />
+          <span
+            style={{ color: stream.fgColor }}
+            className="text-xl font-semibold text-gray-700"
+          >
+            {stream.title}
+          </span>
+          <div className="flex items-center justify-between">
+            <input
+              style={{ backgroundColor: stream.bgColor, color: stream.fgColor }}
+              className="mt-2 w-[90%] rounded-md py-1 text-xs hover:bg-white focus:outline-none"
+              placeholder="Add a little description"
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+              }}
+            />
+          </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+      <DeleteItemAlert
+        itemId={stream.id}
+        itemType={STREAM}
+        queryKey={queryKeys.HOMEPAGE_STREAMS}
+      />
+    </div>
   );
 }
 
 export default function StreamsTab() {
   const { isLoading, error, data } = useApiQuery<Streams>(
-    ["streams", "homepage"],
+    queryKeys.HOMEPAGE_STREAMS,
     "/streams/homepage"
   );
 

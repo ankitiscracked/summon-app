@@ -1,21 +1,26 @@
-import { PencilSquareIcon } from "@heroicons/react/24/outline";
 import * as Checkbox from "@radix-ui/react-checkbox";
+import * as HoverCard from "@radix-ui/react-hover-card";
 import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { CARD_VIEW, SESSION, SUMMON_API_BASE } from "../../utils/constants";
+import {
+  CARD_VIEW,
+  SESSION,
+  SUMMON_API_BASE,
+  queryKeys,
+} from "../../utils/constants";
 import { CommonActionsContext } from "../../utils/renderUtils";
 import { SessionItemData } from "../../utils/types/sessionTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
 import { useAuth } from "../../utils/useAuth";
 import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import DeleteItemAlert from "../streams/DeleteItemAlert";
 import LinkBundleDialog from "./LinkBundleDialog";
 import SessionResumingMessage from "./SessionResumingMessage";
 import TabGroupsDialog from "./TagGroupsDialog";
 import SessionItemHover from "./common/SessionItemHover";
-import * as HoverCard from "@radix-ui/react-hover-card";
 
 export default function SessionItem({
   session,
@@ -80,7 +85,9 @@ export default function SessionItem({
   }
 
   return (
-    <div className={`group flex hover:bg-gray-50 py-${padding} space-x-4 px-4`}>
+    <div
+      className={`group relative flex hover:bg-gray-50 py-${padding} space-x-4 px-4`}
+    >
       <div className="flex-1">
         <div className="flex flex-1 justify-between">
           <div className={`flex items-center space-x-4`}>
@@ -233,14 +240,15 @@ export default function SessionItem({
           itemType="SESSION"
           viewContext={viewContext}
         ></ItemDropdownMenu>
-        <button
-          onClick={() => setEditedSession(session)}
-          className="invisible group-hover:visible"
-        >
-          <PencilSquareIcon className="h-3.5 w-3.5" />
-        </button>
+        <DeleteItemAlert
+          itemId={session.id}
+          itemType={SESSION}
+          queryKey={queryKeys.HOMEPAGE_SESSIONS}
+          offsets={{ right: "right-4", bottom: "bottom-4" }}
+        />
       </div>
 
+      {/* remove this and show a message when the extension is not installed */}
       {isSessionResuming &&
         createPortal(<SessionResumingMessage />, document.body)}
     </div>

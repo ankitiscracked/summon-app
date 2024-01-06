@@ -12,6 +12,7 @@ import {
 } from "../../utils/types/sessionTypes";
 import ErrorMessage from "../messages/ErrorMessage";
 import TimeGroupedSessions from "../sessions/TimeGroupedSessions";
+import { queryKeys } from "../../utils/constants";
 
 export default function SessionsTab() {
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
@@ -29,7 +30,10 @@ export default function SessionsTab() {
   };
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
-    useInfiniteApiQuery<HomepageSessionsResult>("homepage_sessions", "SESSION");
+    useInfiniteApiQuery<HomepageSessionsResult>(
+      queryKeys.HOMEPAGE_SESSIONS,
+      "SESSION"
+    );
 
   // if (isFetching) {
   //   return <LoadingMessage itemTitle="Link" />;

@@ -1,15 +1,21 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
-import { CheckIcon, FileTextIcon } from "@radix-ui/react-icons";
+import { CheckIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
-import { CARD_VIEW, LINK, SUMMON_API_BASE } from "../../utils/constants";
-import { useAuth } from "../../utils/useAuth";
-import ItemDropdownMenu from "../common/ItemDropdownMenu";
-import Favicon from "./Favicon";
+import { useContext } from "react";
+import {
+  CARD_VIEW,
+  LINK,
+  SUMMON_API_BASE,
+  queryKeys,
+} from "../../utils/constants";
+import { CommonActionsContext } from "../../utils/renderUtils";
 import { LinkItemData } from "../../utils/types/linkTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
-import { useContext } from "react";
-import { CommonActionsContext } from "../../utils/renderUtils";
+import { useAuth } from "../../utils/useAuth";
+import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import DeleteItemAlert from "../streams/DeleteItemAlert";
+import Favicon from "./Favicon";
 
 export default function LinkItem({
   link,
@@ -167,7 +173,7 @@ export default function LinkItem({
           </>
         )}
       </div>
-      <div className="flex flex-col items-center justify-between space-y-2">
+      <div className="relative flex flex-col items-center justify-between space-y-2">
         <ItemDropdownMenu
           itemId={parentId ?? link.id}
           itemType="LINK"
@@ -180,12 +186,12 @@ export default function LinkItem({
           <PencilSquareIcon className="h-3.5 w-3.5" />
         </button> */}
 
-        <button
-          onClick={() => setLinkForNotes(link)}
-          className="invisible group-hover:visible"
-        >
-          <FileTextIcon className="h-3.5 w-3.5" />
-        </button>
+        <DeleteItemAlert
+          itemId={link.id}
+          itemType={LINK}
+          queryKey={queryKeys.HOMEPAGE_LINKS}
+          offsets={{ right: "right-0", bottom: "bottom-0" }}
+        />
       </div>
     </div>
   );

@@ -3,6 +3,9 @@ export const SESSION = "SESSION";
 export const TOPIC = "TOPIC";
 export const TAG = "TAG";
 export const LINKMIX = "LINKMIX";
+export const LINKMIX_LINK = "LINKMIX_LINK";
+export const NOTE = "NOTE";
+export const STREAM = "STREAM";
 
 export const GENERAL_CONTEXT = "General";
 export const INBOX_CONTEXT = "Inbox";
@@ -17,6 +20,12 @@ export const SIDEBAR_VISIBLE = "sidebarVisible";
 export const LIST_VIEW = "LIST";
 export const CARD_VIEW = "CARD";
 export const GRID_VIEW = "GRID";
+
+export const queryKeys = {
+  HOMEPAGE_LINKS: "homepage_links",
+  HOMEPAGE_SESSIONS: "homepage_sessions",
+  HOMEPAGE_STREAMS: "homepage_streams",
+};
 
 const tagColors = [
   { bg: "#ffe6e2", fg: "#ca3214" },

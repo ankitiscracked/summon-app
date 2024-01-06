@@ -34,7 +34,7 @@ export default function SessionItemHover({
           <HoverCard.Arrow />
 
           <ScrollArea.Root>
-            <ScrollArea.Viewport className="h-full flex-1">
+            <ScrollArea.Viewport className="h-48 w-[420px] rounded-r-md">
               <div className="flex flex-col gap-y-2 rounded-md bg-amber-50 p-4 shadow-lg">
                 <div className="flex justify-between space-x-16">
                   <DashboardIcon className="h-4 w-4" />
@@ -65,12 +65,12 @@ export default function SessionItemHover({
               </div>
             </ScrollArea.Viewport>
             <ScrollArea.Scrollbar
-              className="flex touch-none select-none bg-black p-0.5 transition-colors duration-[160ms] ease-out hover:bg-black data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:flex-col"
+              className="flex touch-none select-none bg-amber-900/25 p-0.5 transition-colors duration-[160ms] ease-out hover:bg-amber-900/25 data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:flex-col"
               orientation="vertical"
             >
-              <ScrollArea.Thumb className="bg-mauve10 relative flex-1 rounded-[10px] before:absolute before:top-1/2 before:left-1/2 before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']" />
+              <ScrollArea.Thumb className="relative flex-1 rounded-[10px] bg-amber-900 before:absolute before:top-1/2 before:left-1/2 before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']" />
             </ScrollArea.Scrollbar>
-            <ScrollArea.Corner className="bg-blackA5" />
+            <ScrollArea.Corner className="bg-amber-900/25" />
           </ScrollArea.Root>
         </HoverCard.Content>
       </HoverCard.Portal>

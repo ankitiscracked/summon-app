@@ -98,6 +98,7 @@ export interface UpdateLinkPayload {
   tags?: string[];
 }
 export interface LinkMix {
+  totalLinks: number;
   id: string;
   title: string;
   description: string;
