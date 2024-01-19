@@ -1,14 +1,13 @@
 import axios from "axios";
 import Link from "next/link";
+import { useContext } from "react";
 import { useQuery } from "react-query";
 import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
-import { useAuth } from "../utils/useAuth";
-import { useContext } from "react";
+import { useRedirectToHome } from "../utils/hooks";
 import { UserPreferenceContext } from "../utils/renderUtils";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
-import { useRouter } from "next/router";
+import { useAuth } from "../utils/useAuth";
 
 function TagsResult() {
   const { user } = useAuth();
@@ -77,20 +76,11 @@ function TagsResult() {
 }
 
 export default function Tags() {
-  const { user, loggedOut } = useAuth();
-  const router = useRouter();
-
-  if (loggedOut) router.push("/");
+  useRedirectToHome();
 
   return (
-    <>
-      {user ? (
-        <Layout>
-          <TagsResult />
-        </Layout>
-      ) : (
-        <SummonSplashScreen />
-      )}
-    </>
+    <Layout>
+      <TagsResult />
+    </Layout>
   );
 }

@@ -1,19 +1,16 @@
+import { EyeClosedIcon } from "@radix-ui/react-icons";
+import _ from "lodash";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { useContext } from "react";
 import Layout from "../components/Layout";
 import SummonImage from "../components/common/SummonImage";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
-import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
-import { LinkMix, LinkMixesResult } from "../utils/types/linkTypes";
-import { useAuth } from "../utils/useAuth";
-import LoadingImage from "../components/common/LoadingImage";
-import _ from "lodash";
-import { EyeClosedIcon } from "@radix-ui/react-icons";
 import DeleteItemAlert from "../components/streams/DeleteItemAlert";
 import { LINKMIX } from "../utils/constants";
+import { useRedirectToHome } from "../utils/hooks";
+import { UserPreferenceContext, useApiQuery } from "../utils/renderUtils";
+import { LinkMix, LinkMixesResult } from "../utils/types/linkTypes";
 
 function MixCard({ mix }: { mix: LinkMix }) {
   const { data, error, isLoading } = useApiQuery<{ coverImageUrl: string }>(
@@ -135,20 +132,11 @@ function LinkMixesResult() {
 }
 
 export default function LinkMixes() {
-  const { user, loggedOut } = useAuth();
-  const router = useRouter();
-
-  if (loggedOut) router.push("/");
+  useRedirectToHome();
 
   return (
-    <>
-      {user ? (
-        <Layout>
-          <LinkMixesResult />
-        </Layout>
-      ) : (
-        <SummonSplashScreen />
-      )}
-    </>
+    <Layout>
+      <LinkMixesResult />
+    </Layout>
   );
 }

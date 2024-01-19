@@ -3,6 +3,7 @@ import { DashboardIcon, ResumeIcon } from "@radix-ui/react-icons";
 import { ReactElement } from "react";
 import { SessionLink } from "../../../utils/types/sessionTypes";
 import * as ScrollArea from "@radix-ui/react-scroll-area";
+import Favicon from "../../links/Favicon";
 
 export default function SessionItemHover({
   item,
@@ -41,7 +42,7 @@ export default function SessionItemHover({
                   <span className="font-bold text-amber-800">
                     {item.title ?? item.hostname}
                   </span>
-                  <button className="group/resume rounded-lg border border-blue-200 p-1 hover:bg-blue-700 ">
+                  <button className="group/resume rounded-lg border border-blue-200 p-1 hover:bg-blue-700">
                     <ResumeIcon
                       onClick={() => console.log("")}
                       className="text-blue-500 group-hover/resume:text-white"
@@ -56,9 +57,10 @@ export default function SessionItemHover({
                       key={i}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[12px] text-gray-700 hover:underline"
+                      className="flex space-x-2 text-[12px] text-gray-700 hover:underline"
                     >
-                      {link.title}
+                      <Favicon link={link} />
+                      <span>{link.title}</span>
                     </a>
                   ))}
                 </div>

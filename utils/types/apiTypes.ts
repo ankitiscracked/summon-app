@@ -1,3 +1,4 @@
+import { AxiosError } from "axios";
 import { Tag, Topic } from "./commonTypes";
 import { Link, LinkMix } from "./linkTypes";
 import { Session } from "./sessionTypes";
@@ -5,7 +6,7 @@ import { Stream } from "./streamTypes";
 
 export interface ApiQueryState<Type> {
   isLoading: boolean;
-  error: unknown;
+  error: AxiosError;
   data: Type;
   refetch: unknown;
   remove: () => void;

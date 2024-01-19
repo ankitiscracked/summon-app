@@ -6,14 +6,14 @@ import { useContext, useEffect, useState } from "react";
 import { useMutation, useQueryClient } from "react-query";
 import Layout from "../../components/Layout";
 import SummonImage from "../../components/common/SummonImage";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
+import LinkMixContextProvider from "../../components/linkmixes/LinkMixContextProvider";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import GridItem from "../../components/search/GridItem";
 import { SUMMON_API_BASE } from "../../utils/constants";
+import { useRedirectToHome } from "../../utils/hooks";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
-import LinkMixContextProvider from "../../components/linkmixes/LinkMixContextProvider";
 
 function Header({
   mixId,
@@ -153,22 +153,13 @@ function SingleMixResult() {
 }
 
 export default function SingleLinkMix() {
-  const { user, loggedOut } = useAuth();
-  const router = useRouter();
-
-  if (loggedOut) router.push("/");
+  useRedirectToHome();
 
   return (
-    <>
-      {user ? (
-        <Layout>
-          <LinkMixContextProvider>
-            <SingleMixResult />
-          </LinkMixContextProvider>
-        </Layout>
-      ) : (
-        <SummonSplashScreen />
-      )}
-    </>
+    <Layout>
+      <LinkMixContextProvider>
+        <SingleMixResult />
+      </LinkMixContextProvider>
+    </Layout>
   );
 }

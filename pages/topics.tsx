@@ -1,14 +1,13 @@
 import axios from "axios";
 import Link from "next/link";
+import { useContext } from "react";
 import { useQuery } from "react-query";
 import Layout from "../components/Layout";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
-import { useAuth } from "../utils/useAuth";
+import { useRedirectToHome } from "../utils/hooks";
 import { UserPreferenceContext } from "../utils/renderUtils";
-import { useContext } from "react";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
-import { useRouter } from "next/router";
+import { useAuth } from "../utils/useAuth";
 
 function TopicsResult() {
   const { user } = useAuth();
@@ -81,20 +80,11 @@ function TopicsResult() {
 }
 
 export default function Topics() {
-  const { user, loggedOut } = useAuth();
-  const router = useRouter();
-
-  if (loggedOut) router.push("/");
+  useRedirectToHome();
 
   return (
-    <>
-      {user ? (
-        <Layout>
-          <TopicsResult />
-        </Layout>
-      ) : (
-        <SummonSplashScreen />
-      )}
-    </>
+    <Layout>
+      <TopicsResult />
+    </Layout>
   );
 }

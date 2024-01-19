@@ -2,6 +2,7 @@ import * as Avatar from "@radix-ui/react-avatar";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ExitIcon } from "@radix-ui/react-icons";
 import { useAuth } from "../../utils/useAuth";
+import Link from "next/link";
 
 export default function SettingsMenu() {
   const { user, logOut } = useAuth();
@@ -36,6 +37,18 @@ export default function SettingsMenu() {
           )}
 
           <div className="my-2 flex flex-col space-y-2">
+            <DropdownMenu.Item
+              asChild
+              className="flex items-center space-x-2 py-1 px-2 text-sm hover:bg-gray-200"
+            >
+              <Link href={"/settings/telegram"}>
+                <ExitIcon className="text-gray-700" />
+                <span className="text-sm font-semibold text-gray-700">
+                  Settings
+                </span>
+              </Link>
+            </DropdownMenu.Item>
+
             <button>
               <DropdownMenu.Item
                 className="flex items-center space-x-2 py-1 px-2 text-sm hover:bg-gray-200"

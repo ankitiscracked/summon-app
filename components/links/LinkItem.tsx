@@ -99,11 +99,13 @@ export default function LinkItem({
               onClick={logLinkOpenAction}
             >
               <p className="flex items-center text-sm text-gray-900">
-                {link.title}
+                {link.title ?? link.metadata?.title}
               </p>
             </a>
           ) : (
-            <p className="text-sm text-gray-900">{link.title}</p>
+            <p className="text-sm text-gray-900">
+              {link.title ?? link.metadata?.title}
+            </p>
           )}
         </div>
 

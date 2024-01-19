@@ -23,7 +23,7 @@ export const useAuth = () => {
 };
 
 function useProvideAuth() {
-  const [loggedOut, setLoggedOut] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [user, setUser] = useState<User>(null);
 
   const logOut = () => {
@@ -36,22 +36,17 @@ function useProvideAuth() {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (!user) {
-        setLoggedOut(true);
-        setUser(null);
-      } else {
-        setUser(user);
-      }
+      setIsLoading(false);
+      setUser(user);
     });
 
     return () => unsubscribe();
   }, []);
 
   return {
+    isLoading,
     user,
     logIn,
     logOut,
-    loggedOut,
-    setLoggedOut,
   };
 }

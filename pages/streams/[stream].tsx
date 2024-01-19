@@ -1,14 +1,15 @@
 import { useRouter } from "next/router";
 import { useContext } from "react";
 import Layout from "../../components/Layout";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import QuickNotePopover from "../../components/streams/QuickNotePopover";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
+import StreamContextProvider from "../../components/streams/StreamContextProvider";
 import { StreamContext } from "../../utils/appUtils";
+import { useRedirectToHome } from "../../utils/hooks";
 import { Link } from "../../utils/types/linkTypes";
 import {
   Note,
@@ -17,8 +18,6 @@ import {
   StreamItem,
   StreamSnippet,
 } from "../../utils/types/streamTypes";
-import { useAuth } from "../../utils/useAuth";
-import StreamContextProvider from "../../components/streams/StreamContextProvider";
 
 function StreamCheckBox({ item }: { item: StreamItem }) {
   const { setSelectedItems, isItemSelected } = useContext(StreamContext);
@@ -209,22 +208,13 @@ function SingleStreamResult() {
 }
 
 export default function SingleStream() {
-  const router = useRouter();
-  const { user, loggedOut } = useAuth();
-
-  if (loggedOut) router.push("/");
+  useRedirectToHome();
 
   return (
-    <>
-      {user ? (
-        <Layout>
-          <StreamContextProvider>
-            <SingleStreamResult />
-          </StreamContextProvider>
-        </Layout>
-      ) : (
-        <SummonSplashScreen />
-      )}
-    </>
+    <Layout>
+      <StreamContextProvider>
+        <SingleStreamResult />
+      </StreamContextProvider>
+    </Layout>
   );
 }

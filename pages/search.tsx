@@ -4,13 +4,12 @@ import Layout from "../components/Layout";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import ResultHeader from "../components/search/ResultHeader";
 import Results from "../components/search/Results";
+import { useRedirectToHome } from "../utils/hooks";
 import {
   UserPreferenceContext,
   useApiQuery,
   useAppliedFilters,
 } from "../utils/renderUtils";
-import { useAuth } from "../utils/useAuth";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
 import { Link } from "../utils/types/linkTypes";
 import { Session } from "../utils/types/sessionTypes";
 
@@ -48,20 +47,11 @@ function SearchResults() {
 }
 
 export default function Search() {
-  const { user, loggedOut } = useAuth();
-  const router = useRouter();
-
-  if (loggedOut) router.push("/");
+  useRedirectToHome();
 
   return (
-    <>
-      {user ? (
-        <Layout>
-          <SearchResults />
-        </Layout>
-      ) : (
-        <SummonSplashScreen />
-      )}
-    </>
+    <Layout>
+      <SearchResults />
+    </Layout>
   );
 }
