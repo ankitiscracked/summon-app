@@ -8,6 +8,7 @@ import LoadingMessage from "../components/messages/LoadingMessage";
 import { useRedirectToHome } from "../utils/hooks";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function TopicsResult() {
   const { user } = useAuth();
@@ -80,7 +81,7 @@ function TopicsResult() {
 }
 
 export default function Topics() {
-  useRedirectToHome();
+  useRedirectToHome(<SummonSplashScreen />);
 
   return (
     <Layout>

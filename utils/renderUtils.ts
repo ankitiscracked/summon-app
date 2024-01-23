@@ -126,28 +126,23 @@ export const useFilter = (filter) => {
   return [handleAddFilter, handleRemoveFilter];
 };
 
-async function fetchItems<T extends { nextPage: number }>(
-  pageParam: number,
-  itemType: ItemType,
-  user: User
-) {
-  const itemPath = itemType === "LINK" ? "links" : "sess";
-  const response = await axios.get(
-    `${SUMMON_API_BASE}/${itemPath}/homepage?pageNumber=${pageParam}`,
-    { headers: { idToken: await user.getIdToken(true) } }
-  );
-  return response.data as T;
-}
-
 export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
   cacheKey: QueryKey,
   itemType: ItemType
 ) => {
   const { user } = useAuth();
+
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteQuery(
       cacheKey,
-      ({ pageParam = 0 }) => fetchItems<Type>(pageParam, itemType, user),
+      async ({ pageParam = 0 }) => {
+        const itemPath = itemType === "LINK" ? "links" : "sess";
+        const response = await axios.get(
+          `${SUMMON_API_BASE}/${itemPath}/homepage?pageNumber=${pageParam}`,
+          { headers: { idToken: await user.getIdToken(true) } }
+        );
+        return response.data as Type;
+      },
       {
         getNextPageParam: (lastPage, pages) => lastPage.nextPage,
       }

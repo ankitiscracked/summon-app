@@ -8,6 +8,7 @@ import LoadingMessage from "../components/messages/LoadingMessage";
 import { useRedirectToHome } from "../utils/hooks";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function TagsResult() {
   const { user } = useAuth();
@@ -76,7 +77,7 @@ function TagsResult() {
 }
 
 export default function Tags() {
-  useRedirectToHome();
+  useRedirectToHome(<SummonSplashScreen />);
 
   return (
     <Layout>

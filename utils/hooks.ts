@@ -1,6 +1,6 @@
 import axios from "axios";
 import _ from "lodash";
-import { useContext, useEffect, useState } from "react";
+import { ReactElement, useContext, useEffect, useState } from "react";
 import { useQueryClient } from "react-query";
 import { itemTypeToApiBaseMap } from "./appUtils";
 import { SUMMON_API_BASE } from "./constants";
@@ -42,11 +42,17 @@ export const useDeleteCollection = (
   return { isSubmitting, open, setOpen, deleteCollection };
 };
 
-export const useRedirectToHome = () => {
-  const { user } = useAuth();
+export const useRedirectToHome = (splashScreen: ReactElement) => {
   const router = useRouter();
+  const { isLoading, user } = useAuth();
 
-  useEffect(() => {
-    if (!user) router.push("/");
-  }, [user]);
+  if (isLoading) {
+    return splashScreen;
+  }
+
+  if (!user) {
+    router.push("/");
+  }
+
+  return { user };
 };

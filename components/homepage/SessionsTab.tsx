@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
+import { queryKeys } from "../../utils/constants";
 import {
   getItemsGroupedAndSortedByMonths,
   useInfiniteApiQuery,
@@ -11,8 +12,8 @@ import {
   Session,
 } from "../../utils/types/sessionTypes";
 import ErrorMessage from "../messages/ErrorMessage";
+import LoadingMessage from "../messages/LoadingMessage";
 import TimeGroupedSessions from "../sessions/TimeGroupedSessions";
-import { queryKeys } from "../../utils/constants";
 
 export default function SessionsTab() {
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
@@ -35,14 +36,6 @@ export default function SessionsTab() {
       "SESSION"
     );
 
-  // if (isFetching) {
-  //   return <LoadingMessage itemTitle="Link" />;
-  // }
-
-  if (error) {
-    return <ErrorMessage itemTitle="Link" />;
-  }
-
   useEffect(() => {
     if (data) {
       const sessions = data.pages.flatMap((page) => page.timed);
@@ -51,6 +44,14 @@ export default function SessionsTab() {
       setMonthBasedSessions(monthBasedLinks);
     }
   }, [data]);
+
+  if (isFetching) {
+    return <LoadingMessage itemTitle="sessions" />;
+  }
+
+  if (error) {
+    return <ErrorMessage itemTitle="sessions" />;
+  }
 
   return (
     <>

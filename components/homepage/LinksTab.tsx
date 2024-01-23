@@ -8,6 +8,7 @@ import { HomepageLinksResult, Link } from "../../utils/types/linkTypes";
 import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import { queryKeys } from "../../utils/constants";
+import LoadingMessage from "../messages/LoadingMessage";
 
 export default function LinksTab() {
   const [monthBasedLinks, setMonthBasedLinks] = useState<
@@ -20,14 +21,6 @@ export default function LinksTab() {
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteApiQuery<HomepageLinksResult>(queryKeys.HOMEPAGE_LINKS, "LINK");
 
-  // if (isFetching) {
-  //   return <LoadingMessage itemTitle="Link" />;
-  // }
-
-  if (error) {
-    return <ErrorMessage itemTitle="Link" />;
-  }
-
   useEffect(() => {
     if (data) {
       const links = data.pages.flatMap((page) => page.timed);
@@ -35,6 +28,14 @@ export default function LinksTab() {
       setMonthBasedLinks(monthBasedLinks);
     }
   }, [data]);
+
+  if (isFetching) {
+    return <LoadingMessage itemTitle="Link" />;
+  }
+
+  if (error) {
+    return <ErrorMessage itemTitle="Link" />;
+  }
 
   return (
     <>

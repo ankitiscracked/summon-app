@@ -7,6 +7,7 @@ import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import StreamContextProvider from "../../components/streams/StreamContextProvider";
 import { StreamContext } from "../../utils/appUtils";
 import { useRedirectToHome } from "../../utils/hooks";
@@ -208,7 +209,7 @@ function SingleStreamResult() {
 }
 
 export default function SingleStream() {
-  useRedirectToHome();
+  useRedirectToHome(<SummonSplashScreen />);
 
   return (
     <Layout>

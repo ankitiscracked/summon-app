@@ -12,6 +12,7 @@ import {
 } from "../utils/renderUtils";
 import { Link } from "../utils/types/linkTypes";
 import { Session } from "../utils/types/sessionTypes";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function SearchResults() {
   const router = useRouter();
@@ -47,7 +48,7 @@ function SearchResults() {
 }
 
 export default function Search() {
-  useRedirectToHome();
+  useRedirectToHome(<SummonSplashScreen />);
 
   return (
     <Layout>

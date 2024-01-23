@@ -8,6 +8,7 @@ import { SUMMON_API_BASE } from "../../utils/constants";
 import { useRedirectToHome } from "../../utils/hooks";
 import { useApiQuery } from "../../utils/renderUtils";
 import { useAuth } from "../../utils/useAuth";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 
 function SettingsLoadingMessage({ message }: { message: string }) {
   return (
@@ -25,7 +26,7 @@ function SettingsLoadingMessage({ message }: { message: string }) {
 
 export default function TelegramConnection() {
   const { user } = useAuth();
-  useRedirectToHome();
+  useRedirectToHome(<SummonSplashScreen />);
 
   const qc = useQueryClient();
   const [isSaving, setIsSaving] = useState(false);

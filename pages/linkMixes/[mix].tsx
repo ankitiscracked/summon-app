@@ -14,6 +14,7 @@ import { useRedirectToHome } from "../../utils/hooks";
 import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 
 function Header({
   mixId,
@@ -153,7 +154,7 @@ function SingleMixResult() {
 }
 
 export default function SingleLinkMix() {
-  useRedirectToHome();
+  useRedirectToHome(<SummonSplashScreen />);
 
   return (
     <Layout>
