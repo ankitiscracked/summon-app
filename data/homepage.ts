@@ -49,14 +49,4 @@ export const moreFeatures = [
     description:
       "Get data about how much time you have saved by curating things on Summon",
   },
-  {
-    title: "Basic analytics",
-    description:
-      "Get data about how much time you have saved by curating things on Summon",
-  },
-  {
-    title: "Basic analytics",
-    description:
-      "Get data about how much time you have saved by curating things on Summon",
-  },
 ];

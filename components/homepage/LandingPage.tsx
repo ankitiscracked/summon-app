@@ -5,9 +5,9 @@ import PublicFooter from "../common/PublicFooter";
 import PublicHeader from "../common/PublicHeader";
 
 import summonDashboardImage from "../../public/summon_dashboard.jpg";
+import Head from "next/head";
 
 const whySummonStyle = {
-  borderRadius: "16px",
   background:
     "linear-gradient(180deg, #FFE5CE 0%, rgba(255, 254, 254, 0.00) 100%)",
 };
@@ -15,7 +15,7 @@ const whySummonStyle = {
 function WhySummon() {
   return (
     <div
-      className="mt-20 flex flex-col space-y-2 rounded-2xl px-32 py-8"
+      className="mt-8 flex flex-col space-y-2 rounded-md p-4 text-sm text-gray-800 lg:mt-20 lg:rounded-2xl lg:py-8 lg:px-32"
       style={whySummonStyle}
     >
       <p>
@@ -33,33 +33,17 @@ function WhySummon() {
 
 function FeatureCard({ direction, feature }) {
   return (
-    <div className="mt-32 flex h-96 w-full space-x-16 rounded-lg border border-orange-200 shadow-md">
-      {direction === "left" ? (
-        <>
-          <div className="relative flex-1">
-            <Image src={summonDashboardImage} alt="Feature image" fill />
-          </div>
+    <div className="mt-8 flex flex-col rounded-md border border-orange-200 shadow-md lg:mt-32 lg:h-96 lg:space-x-16 lg:rounded-lg">
+      <div className="lg:relative lg:flex-1">
+        <Image src={summonDashboardImage} alt="Feature image" />
+      </div>
 
-          <div className="flex flex-1 flex-col space-y-2 pt-8">
-            <p className="text-3xl font-semibold text-amber-800">
-              {feature.header}
-            </p>
-            <p className="text-gray-500">{feature.description}</p>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="flex flex-1 flex-col space-y-2 pl-16 pt-8">
-            <p className="text-3xl font-semibold text-amber-800">
-              {feature.header}
-            </p>
-            <p className="text-gray-500">{feature.description}</p>
-          </div>
-          <div className="relative flex-1">
-            <Image src={summonDashboardImage} alt="Feature image" fill />
-          </div>
-        </>
-      )}
+      <div className="flex flex-col items-center space-y-2 p-4 lg:flex-1 lg:pt-8">
+        <span className="text-xl font-semibold text-amber-800 lg:text-3xl">
+          {feature.header}
+        </span>
+        <span className="text-sm text-gray-500">{feature.description}</span>
+      </div>
     </div>
   );
 }
@@ -68,80 +52,81 @@ export default function LandingPage() {
   const auth = useAuth();
 
   return (
-    <div className="bg-orange-50">
-      <PublicHeader />
-      <div className="mx-24 flex flex-col items-center font-sans">
-        <div className="mt-24 flex space-x-8">
-          <div className="w-1/2">
-            <p className="font-serif text-5xl font-bold text-amber-900">
-              Curation has never been easier
-            </p>
-            <p className="italics mt-2 text-gray-500">
-              Summon is the world’s first curation tool that inspires you to
-              create things out of your favorite internet raw material
-            </p>
+    <>
+      <Head>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"
+        ></meta>
+      </Head>
+      <div>
+        <PublicHeader />
 
+        <div className="mx-8 flex flex-col items-center lg:mx-24">
+          <div className="mt-8 flex flex-col items-center lg:mt-24 lg:flex-row">
+            <div className="flex flex-col items-center lg:w-1/2">
+              <span className="inline-block font-serif text-3xl font-bold text-amber-900 lg:text-5xl">
+                Curation has never been easier
+              </span>
+              <span className="mt-2 inline-block text-sm italic text-gray-500">
+                {/* Summon is the world’s first curation tool that inspires you to
+                create things out of your favorite internet raw material */}
+                Summon is the fastest and funkiest way to curate and publish
+                your personal internet
+              </span>
+
+              <button
+                onClick={() => auth.logIn()}
+                className="mt-8 mb-4 rounded-md bg-orange-100 px-4 py-1 font-semibold text-amber-800 lg:mt-8"
+              >
+                Login with Google
+              </button>
+            </div>
+
+            <Image
+              src={summonDashboardImage}
+              alt="Summon Homepage Banner"
+              className="rounded-md lg:w-1/2"
+            />
+          </div>
+          <WhySummon />
+
+          {featureShowcase.map((feature, i) => (
+            <FeatureCard
+              direction={i % 2 === 0 ? "left" : "right"}
+              feature={feature}
+              key={i}
+            />
+          ))}
+
+          <div className="mx-auto mt-12 flex flex-wrap justify-center gap-4 lg:mt-24">
+            {moreFeatures.map((feature, i) => (
+              <div
+                className="w-64 rounded-md border border-orange-200 bg-amber-50 p-2 text-center"
+                key={i}
+              >
+                <p className="font-semibold text-amber-800">another feature</p>
+                <p className="text-sm text-gray-600">
+                  smol feature description
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 mb-8 flex flex-col items-center space-y-4 lg:mb-16 lg:mt-24 lg:space-y-8">
+            <span className="font-serif text-xl text-amber-900 lg:text-3xl">
+              Ready to build your own internet?
+            </span>
             <button
               onClick={() => auth.logIn()}
-              className="mt-8 rounded-md bg-orange-200 px-4 py-1 text-amber-800"
+              className="rounded-md bg-orange-100 px-4 py-1 text-amber-800 lg:mt-8"
             >
               Login with Google
             </button>
           </div>
-
-          <Image
-            src={summonDashboardImage}
-            alt="Summon Homepage Banner"
-            className="w-1/2 rounded-md"
-          />
         </div>
-        <WhySummon />
-
-        {featureShowcase.map((feature, i) => (
-          <FeatureCard
-            direction={i % 2 === 0 ? "left" : "right"}
-            feature={feature}
-            key={i}
-          />
-        ))}
-
-        <div className="mx-auto mt-24 flex space-x-8">
-          {moreFeatures.slice(0, 4).map((feature, i) => (
-            <div
-              className="w-64 rounded-md border border-orange-200 bg-amber-100 p-2 text-center"
-              key={i}
-            >
-              <p className="font-semibold text-amber-800">another feature</p>
-              <p className="text-sm text-gray-600">smol feature description</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mx-auto mt-16 flex flex-wrap space-x-8">
-          {moreFeatures.slice(5, 8).map((feature, i) => (
-            <div
-              className="w-64 rounded-md border border-orange-200 bg-amber-100 p-2 text-center"
-              key={i}
-            >
-              <p className="font-semibold text-amber-800">another feature</p>
-              <p className="text-sm text-gray-600">smol feature description</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-24 mb-16 flex flex-col items-center space-y-8 ">
-          <p className="font-serif text-3xl text-amber-900">
-            Ready to start curating your own internet?
-          </p>
-          <button
-            onClick={() => auth.logIn()}
-            className="mt-8 rounded-md bg-orange-200 px-4 py-1 text-amber-800"
-          >
-            Login with Google
-          </button>
-        </div>
+        <PublicFooter />
       </div>
-      <PublicFooter />
-    </div>
+    </>
   );
 }

@@ -26,10 +26,17 @@ export default function PrivacyPolicy({ matterData, content }) {
   return (
     <>
       <PublicHeader />
-      <div className="prose prose-slate mx-auto mt-32 w-1/2 max-w-none font-sans">
-        <p className="text-4xl font-bold">{matterData.title}</p>
-        <p className="font-semibold">Revised at: {matterData.date}</p>
-        <div dangerouslySetInnerHTML={{ __html: content }}></div>
+      <div className="prose prose-slate mx-8 mt-8 flex flex-col font-sans lg:mt-32 lg:w-1/2">
+        <span className="inline-block text-xl font-bold text-gray-800 lg:text-4xl">
+          {matterData.title}
+        </span>
+        <span className="text-sm text-gray-600 lg:font-semibold">
+          Revised at: {matterData.date}
+        </span>
+        <div
+          className="text-sm text-gray-700"
+          dangerouslySetInnerHTML={{ __html: content }}
+        ></div>
       </div>
       <PublicFooter />
     </>
