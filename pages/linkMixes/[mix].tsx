@@ -46,15 +46,17 @@ function Header({
       queryClient.invalidateQueries({ queryKey: ["linkMix", mixId] });
     },
   });
+
   return (
-    <div className="rounded-md border border-amber-600">
-      <div className="flex w-full justify-between rounded-lg bg-amber-50 shadow-sm">
-        <div className="flex w-[40%] flex-col p-4">
-          <div className="flex-1">
-            <p className="text-3xl font-bold text-amber-800">{title}</p>
-            <p className="mt-4 text-gray-500">{description}</p>
-          </div>
-          <div className="flex space-x-4">
+    <div className="flex justify-between rounded-lg border border-amber-600 bg-amber-50 shadow-sm">
+      <div className="flex w-[40%] flex-col px-4 pt-2 lg:p-4">
+        <div className="flex-1">
+          <p className="text-lg font-bold text-amber-800 lg:text-3xl">
+            {title}
+          </p>
+          <p className="mt-4 text-gray-500">{description}</p>
+        </div>
+        {/* <div className="flex space-x-4">
             <Switch.Root
               checked={released}
               onCheckedChange={(checked) => {
@@ -74,11 +76,10 @@ function Header({
                 ? "Published"
                 : "Publish"}
             </span>
-          </div>
-        </div>
-        <div className="w-[60%]">
-          <SummonImage imageUrl={headerImageUrl} aspectRatio={16 / 9} />
-        </div>
+          </div> */}
+      </div>
+      <div className="w-[60%]">
+        <SummonImage imageUrl={headerImageUrl} aspectRatio={16 / 9} />
       </div>
     </div>
   );
@@ -114,13 +115,13 @@ function SingleMixResult() {
   return (
     <>
       {data && (
-        <div className="flex flex-col items-center py-16">
+        <div className="flex flex-col items-center p-4 lg:py-16">
           <div
-            className={`${
-              userPreferences && userPreferences.sidebarVisible
-                ? "ml-[240px] px-[2rem]"
-                : "ml-0 px-[8rem]"
-            } `}
+          // className={`${
+          //   userPreferences && userPreferences.sidebarVisible
+          //     ? "ml-[240px] px-[2rem]"
+          //     : "ml-0 px-[8rem]"
+          // } `}
           >
             <Header
               mixId={mixId}
@@ -130,15 +131,11 @@ function SingleMixResult() {
               headerImageUrl={headerImageUrl}
             />
 
-            <div className="mt-12">
-              <h3 className="text-xl font-bold text-amber-800">Links</h3>
-              <div
-                className={`mt-8 ${
-                  userPreferences && userPreferences.sidebarVisible
-                    ? "columns-[16rem]"
-                    : "columns-[12rem]"
-                } gap-8`}
-              >
+            <div className="mt-8 lg:mt-12">
+              <h3 className="tex-lg font-bold text-amber-800 lg:text-xl">
+                Links
+              </h3>
+              <div className="mt-4 columns-2 gap-4 lg:mt-8 lg:columns-[16rem] lg:gap-8">
                 {data.links?.map((link) => (
                   <div key={link.id} className="break-inside-avoid-column">
                     <GridItem item={link} />

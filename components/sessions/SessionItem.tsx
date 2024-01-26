@@ -86,7 +86,7 @@ export default function SessionItem({
 
   return (
     <div
-      className={`group relative flex hover:bg-gray-50 py-${padding} space-x-4 px-4`}
+      className={`group flex  hover:bg-gray-50 py-${padding} space-x-4 lg:px-4`}
     >
       <div className="flex-1">
         <div className="flex flex-1 justify-between">
@@ -134,7 +134,7 @@ export default function SessionItem({
             </p>
           </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="hidden items-center space-x-4 lg:flex">
             <button className="group/resume rounded-lg border border-blue-200 p-1 hover:bg-blue-500 ">
               <ResumeIcon
                 onClick={() => resumeSession()}
@@ -149,12 +149,14 @@ export default function SessionItem({
             className={`flex ${
               viewContext === "SESSIONS_TAB"
                 ? "flex-row items-center space-x-2"
-                : "flex-col space-y-4"
+                : "flex-col space-y-1 lg:space-y-4"
             } pt-2`}
           >
             {session.tabGroups && (
               <div className="flex items-center space-x-2">
-                <p className="text-xs font-semibold">Tab Groups:</p>
+                <p className="text-xs font-semibold text-gray-800">
+                  Tab Groups:
+                </p>
                 <div className="flex space-x-2">
                   {session.tabGroups.map((tabGroup, i) => (
                     <SessionItemHover
@@ -233,7 +235,8 @@ export default function SessionItem({
           </div>
         )}
       </div>
-      <div className="flex flex-col items-center justify-between space-y-2">
+
+      <div className="relative flex flex-col items-center justify-between space-y-2">
         <ItemDropdownMenu
           renderDirection="left"
           itemId={parentId ?? session.id}

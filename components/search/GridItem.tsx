@@ -89,9 +89,9 @@ export default function GridItem({
               />
             </div>
           </a>
-          <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2">
-            <span className="text-xs text-gray-700">
-              {link.title ?? link.metadata.title}
+          <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2 lg:p-2">
+            <span className="text-[11px] text-gray-700 lg:text-xs">
+              {link.title ?? link.metadata?.title}
             </span>
             <GridCheckbox link={link} />
           </div>

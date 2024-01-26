@@ -18,28 +18,42 @@ function StreamCard({ stream }: { stream: Stream }) {
         }}
       >
         <div
-          className="flex h-full flex-col  p-4"
+          className="lgp-4 flex h-full flex-col p-2"
           style={{ backgroundColor: stream.bgColor }}
         >
           <span
             style={{ color: stream.fgColor }}
-            className="text-xl font-semibold text-gray-700"
+            className="text-[13px] font-semibold text-gray-700 lg:text-xl"
           >
             {stream.title}
           </span>
-          <div className="flex items-center justify-between">
-            <input
-              style={{ backgroundColor: stream.bgColor, color: stream.fgColor }}
-              className="mt-2 w-[90%] rounded-md py-1 text-xs hover:bg-white focus:outline-none"
-              placeholder="Add a little description"
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-              }}
-            />
-          </div>
+
+          {stream.description ? (
+            <span
+              style={{ color: stream.fgColor }}
+              className="text-[13px] font-semibold text-gray-700 lg:text-xl"
+            >
+              {stream.title}
+            </span>
+          ) : (
+            <div className="items-center justify-between lg:flex">
+              <input
+                style={{
+                  backgroundColor: stream.bgColor,
+                  color: stream.fgColor,
+                }}
+                className="mt-2 w-[90%] rounded-md py-1 text-[10px] hover:bg-white focus:outline-none lg:text-xs"
+                placeholder="Add description"
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+              />
+            </div>
+          )}
         </div>
       </Link>
+
       <DeleteItemAlert
         itemId={stream.id}
         itemType={STREAM}
@@ -68,8 +82,10 @@ export default function StreamsTab() {
       {data && (
         <div>
           <section className="mt-8">
-            <span className="text-md font-semibold">Top Streams</span>
-            <div className="mt-4 grid grid-cols-5 gap-4">
+            <span className="text-md font-semibold text-gray-800">
+              Top Streams
+            </span>
+            <div className="mt-4 grid  grid-cols-3 gap-4 text-gray-800 lg:grid-cols-5">
               {data.top.map((stream) => (
                 <StreamCard stream={stream} key={stream.id} />
               ))}
@@ -78,7 +94,7 @@ export default function StreamsTab() {
 
           <section className="mt-12">
             <span className="text-md font-semibold">All Streams</span>
-            <div className="mt-4 grid grid-cols-5 gap-4">
+            <div className="mt-4 grid grid-cols-3 gap-4 lg:grid-cols-5">
               {data.recent.map((stream) => (
                 <StreamCard stream={stream} key={stream.id} />
               ))}

@@ -62,7 +62,7 @@ export default function SessionsTab() {
           hasMore={hasNextPage}
           loader={<h4>Loading...</h4>}
         >
-          <div className="mt-8 flex flex-col space-y-8">
+          <div className="mt-4 flex flex-col space-y-8">
             {monthBasedSessions.map((group, index) => (
               <TimeGroupedSessions
                 heading={group.month}

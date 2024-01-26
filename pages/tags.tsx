@@ -37,16 +37,10 @@ function TagsResult() {
   return (
     <>
       {user && (
-        <div
-          className={`${
-            userPreferences && userPreferences.sidebarVisible
-              ? "ml-[240px]"
-              : "ml-0"
-          } grid grid-cols-5 gap-4 p-8`}
-        >
+        <div className="grid grid-cols-2 gap-4 p-3 lg:grid-cols-5 lg:p-8">
           {data &&
             data.map((tagGroup, index) => (
-              <div key={index} className="rounded border py-2 px-4">
+              <div key={index} className="rounded border p-2 lg:py-2 lg:px-4">
                 <p className="text-lg font-semibold">{tagGroup.alphabet}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {tagGroup.tags.map((tag) => (

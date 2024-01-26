@@ -60,11 +60,15 @@ function StreamCheckBox({ item }: { item: StreamItem }) {
 function NoteItem({ note }: { note: Note }) {
   return (
     <div
-      className="group relative mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border p-4 shadow-sm"
+      className="group relative mb-4 flex break-inside-avoid-column flex-col space-y-2 rounded-md border p-2 shadow-sm lg:p-4"
       style={{ backgroundColor: note.bgColor }}
     >
       {note.chunks.map((chunk, i) => (
-        <p key={i} className="text-xs" style={{ color: note.fgColor }}>
+        <p
+          key={i}
+          className="text-[10px] lg:text-xs"
+          style={{ color: note.fgColor }}
+        >
           {chunk}
         </p>
       ))}
@@ -75,12 +79,12 @@ function NoteItem({ note }: { note: Note }) {
 
 function ImageItem({ image }: { image: StreamImage }) {
   return (
-    <div className="group relative mt-8 flex break-inside-avoid-column flex-col rounded-md border shadow-sm">
+    <div className="group relative mb-4 flex break-inside-avoid-column flex-col rounded-md border shadow-sm">
       <a href={image.url} target="_blank" rel="noreferrer">
         <img src={image.url} className="rounded-t-md" />
       </a>
       <a
-        className="break-words bg-gray-50 p-2 text-[10px] text-slate-500"
+        className="break-words bg-gray-50 p-2 text-[9px] text-slate-500"
         target="_blank"
         rel="noreferrer"
         href={image.sourceUrl}
@@ -95,20 +99,18 @@ function ImageItem({ image }: { image: StreamImage }) {
 function SnippetItem({ snippet }: { snippet: StreamSnippet }) {
   return (
     <div
-      className="group relative mt-8 flex break-inside-avoid-column flex-col space-y-2 rounded-md border shadow-sm"
+      className="group relative mb-4 flex break-inside-avoid-column flex-col space-y-2 rounded-md border p-2 shadow-sm lg:p-4"
       // style={{ backgroundColor: note.bgColor }}
     >
-      <div className="p-4">
-        {snippet.chunks.map((chunk, i) => (
-          <p
-            key={i}
-            className="text-xs text-slate-700"
-            // style={{ color: note.fgColor }}
-          >
-            {chunk}
-          </p>
-        ))}
-      </div>
+      {snippet.chunks.map((chunk, i) => (
+        <p
+          key={i}
+          className="text-[10px] text-slate-700 lg:text-xs"
+          // style={{ color: note.fgColor }}
+        >
+          {chunk}
+        </p>
+      ))}
 
       <a
         className="break-words bg-gray-50 p-2 text-[10px] text-slate-500"
@@ -130,7 +132,7 @@ function LinkItem({ link }: { link: Link }) {
         href={link.url}
         target="_blank"
         rel="noreferrer"
-        className="group relative mt-8 break-inside-avoid-column"
+        className="group relative mb-4 mb-4 break-inside-avoid-column"
       >
         <img
           src={link.metadata?.image}
@@ -165,19 +167,12 @@ function SingleStreamResult() {
   return (
     <>
       {data && (
-        <div
-          className={`${
-            userPreferences && userPreferences.sidebarVisible
-              ? "ml-[240px]"
-              : "ml-0"
-          } py-4`}
-        >
-          <div className="flex items-center">
-            <span className="ml-8 p-2 text-2xl font-bold text-amber-900">
-              {data.title}
-            </span>
-          </div>
-          <div className="columns-2xs gap-x-8 gap-y-8 px-8 py-4">
+        <div className="py-4 lg:py-8">
+          <span className="mx-4 text-lg font-bold text-amber-900 lg:mt-2 lg:text-2xl">
+            {data.title}
+          </span>
+
+          <div className="mt-4 columns-[8rem] gap-4 px-4 lg:columns-2xs lg:gap-8 lg:px-8">
             {data.items?.map((item, index) => {
               if (item.type === "NOTE") {
                 const note = item as Note;

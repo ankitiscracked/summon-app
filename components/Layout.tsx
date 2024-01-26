@@ -20,6 +20,7 @@ import NotesDialog from "./common/NotesDialog";
 import SessionDialog from "./common/SessionDialog";
 import Toast from "./common/Toast";
 import _ from "lodash";
+import Head from "next/head";
 
 export default function Layout({ children }) {
   const [openCommandPallette, setOpenCommandPallette] = useState(false);
@@ -47,7 +48,13 @@ export default function Layout({ children }) {
 
   return (
     <UserPreferenceContext.Provider value={userPreferences ?? data}>
-      <div className="flex">
+      <Head>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no"
+        ></meta>
+      </Head>
+      <div className="flex w-[100vw]">
         <Sidebar setUserPreferences={setUserPreferences} />
 
         <CommonActionsContext.Provider
@@ -62,7 +69,7 @@ export default function Layout({ children }) {
             isItemSelected: isItemSelected,
           }}
         >
-          <div className="flex-1 transition-all duration-300 ease-in-out">
+          <div className="flex-1">
             <Header
               setOpenCommandPallette={setOpenCommandPallette}
               setUserPreferences={setUserPreferences}

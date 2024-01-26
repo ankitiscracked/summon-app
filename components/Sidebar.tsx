@@ -13,15 +13,15 @@ import { useAuth } from "../utils/useAuth";
 import Fallback from "./common/Fallback";
 import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
-import { Spotify } from "react-spotify-embed";
 
 export default function Sidebar({ setUserPreferences }) {
   const { user } = useAuth();
   const userPreferences = useContext(UserPreferenceContext);
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
+
   return (
     <div
-      className={`fixed left-0 top-0 h-screen w-[240px] bg-orange-50 p-4 font-sans text-sm transition-all duration-300 ease-in-out ${
+      className={`fixed left-0 top-0 z-20 h-screen w-[240px] bg-orange-50 p-4 font-sans text-sm transition-all duration-300 ease-in-out ${
         userPreferences && userPreferences.sidebarVisible ? "visible" : "hidden"
       }`}
     >

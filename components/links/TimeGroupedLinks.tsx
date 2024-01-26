@@ -18,8 +18,8 @@ export default function TimeGroupedLinks({
     <>
       {links && (
         <div>
-          <span className="text-md font-semibold text-gray-700">{heading}</span>
-          <div className="mt-4 flex flex-col divide-y">
+          <span className="font-semibold text-gray-700">{heading}</span>
+          <div className="mt-1 flex flex-col divide-y lg:mt-4">
             {links.map((link) => (
               <LinkItem
                 link={link}

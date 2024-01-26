@@ -13,6 +13,7 @@ import {
   useUserPreferenceMutation,
 } from "../../utils/renderUtils";
 import { useRouter } from "next/router";
+import EntitySelector from "./EntitySelector";
 
 export default function HomePageTabs() {
   const tabHeaders = ["Links", "Streams", "Sessions", "Inbox"];
@@ -22,9 +23,9 @@ export default function HomePageTabs() {
   const { setUserPreferencesAction } = useContext(CommonActionsContext);
   const router = useRouter();
   return (
-    <div className="mt-8">
-      <div className="flex justify-between">
-        <div className="flex flex-row space-x-8 rounded-md">
+    <div className="mt-4 lg:mt-8">
+      <div className="flex items-center justify-between">
+        <div className="hidden flex-row space-x-8 rounded-md lg:flex">
           {tabHeaders.map((header) => (
             <Link
               href={header.toLowerCase()}
@@ -39,6 +40,7 @@ export default function HomePageTabs() {
             </Link>
           ))}
         </div>
+        <EntitySelector activeRoute={router.route.replace("/", "")} />
 
         <div className="items-center space-x-4 rounded-md bg-[#F3F3F3] py-1 px-2">
           <button

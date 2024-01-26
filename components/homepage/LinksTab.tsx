@@ -47,7 +47,7 @@ export default function LinksTab() {
             hasMore={hasNextPage}
             loader={<h4>Loading...</h4>}
           >
-            <div className="mt-8 flex flex-col space-y-8">
+            <div className="mt-4 flex flex-col space-y-8">
               {monthBasedLinks.map((group, index) => (
                 <TimeGroupedLinks
                   heading={group.month}

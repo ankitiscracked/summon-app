@@ -52,79 +52,80 @@ export default function LinkItem({
   }
 
   return (
-    <div className={`group flex space-x-4 py-${padding} px-4 hover:bg-gray-50`}>
-      <div
-        className={`${
-          viewType !== CARD_VIEW ? "flex flex-1 items-center" : "flex-1"
-        } `}
-      >
-        <div className="flex items-center space-x-4">
-          <div>
-            <div
-              className={`${
-                isItemSelected(link) ? "block" : "hidden group-hover:block"
-              }`}
+    <div
+      className={`group flex space-x-4 lg:py-${padding} hover:bg-gray-50 lg:px-4`}
+    >
+      <div className="flex flex-1 items-center space-x-4 p-2">
+        {/* checkbox and link icon */}
+        <div>
+          <div
+            className={`${
+              isItemSelected(link) ? "block" : "hidden group-hover:block"
+            }`}
+          >
+            <Checkbox.Root
+              checked={isItemSelected(link)}
+              onCheckedChange={(checked) => {
+                if (checked) {
+                  setSelectedItemsAction((items) => [...items, link]);
+                } else {
+                  setSelectedItemsAction((items) =>
+                    items.filter((item) => item.id !== link.id)
+                  );
+                }
+              }}
+              className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
             >
-              <Checkbox.Root
-                checked={isItemSelected(link)}
-                onCheckedChange={(checked) => {
-                  if (checked) {
-                    setSelectedItemsAction((items) => [...items, link]);
-                  } else {
-                    setSelectedItemsAction((items) =>
-                      items.filter((item) => item.id !== link.id)
-                    );
-                  }
-                }}
-                className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
-              >
-                <Checkbox.Indicator>
-                  <CheckIcon />
-                </Checkbox.Indicator>
-              </Checkbox.Root>
-            </div>
-            <div
-              className={`${
-                isItemSelected(link) ? "hidden" : "h-4 w-4 group-hover:hidden"
-              }`}
-            >
-              <Favicon link={link} />
-            </div>
+              <Checkbox.Indicator>
+                <CheckIcon />
+              </Checkbox.Indicator>
+            </Checkbox.Root>
           </div>
-          {viewType !== CARD_VIEW ? (
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              onClick={logLinkOpenAction}
-            >
-              <p className="flex items-center text-sm text-gray-900">
-                {link.title ?? link.metadata?.title}
-              </p>
-            </a>
-          ) : (
-            <p className="text-sm text-gray-900">
-              {link.title ?? link.metadata?.title}
-            </p>
-          )}
+
+          <div
+            className={`${
+              isItemSelected(link) ? "hidden" : "h-4 w-4 group-hover:hidden"
+            }`}
+          >
+            <Favicon link={link} />
+          </div>
         </div>
 
-        {viewType === CARD_VIEW && (
-          <>
+        {/* link title and url */}
+        {viewType !== CARD_VIEW ? (
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noreferrer"
+            onClick={logLinkOpenAction}
+            className="flex items-center"
+          >
+            <span className="break-words py-1 text-xs text-gray-800">
+              {link.title ?? link.metadata?.title}
+            </span>
+          </a>
+        ) : (
+          <div className="flex flex-col space-y-1">
             <a
               href={link.url}
               target="_blank"
               rel="noreferrer"
-              className="m-0 overflow-hidden text-clip text-xs text-gray-600"
+              className="flex flex-col justify-center space-y-1"
             >
-              {link.url}
+              <span className="block break-words text-xs text-gray-800">
+                {link.title}
+              </span>
+              <span className="block break-all text-[11px] text-gray-500">
+                {link.url}
+              </span>
             </a>
+
             <div
               className={`flex ${
                 viewContext === "LINKS_TAB"
                   ? "flex-row items-center space-x-2"
                   : "flex-col space-y-2"
-              } pt-2`}
+              }`}
             >
               {link.topic && (
                 <p className="text-xs">
@@ -172,9 +173,11 @@ export default function LinkItem({
                 </div>
               )}
             </div>
-          </>
+          </div>
         )}
       </div>
+
+      {/* user actions */}
       <div className="relative flex flex-col items-center justify-between space-y-2">
         <ItemDropdownMenu
           itemId={parentId ?? link.id}

@@ -25,7 +25,7 @@ export default function TimeGroupedSessions({
     <div>
       <p className="text-md font-semibold">{heading}</p>
       {sessions && (
-        <div className="mt-4 flex flex-col divide-y">
+        <div className="flex flex-col divide-y lg:mt-4">
           {sessions.map((session) => (
             <SessionItem
               session={session}

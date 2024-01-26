@@ -41,16 +41,10 @@ function TopicsResult() {
   return (
     <>
       {user && (
-        <div
-          className={`${
-            userPreferences && userPreferences.sidebarVisible
-              ? "ml-[240px]"
-              : "ml-0"
-          } grid grid-cols-5 gap-4 p-8`}
-        >
+        <div className="grid grid-cols-2 gap-4 p-3 lg:grid-cols-5 lg:p-8">
           {data &&
             data.map((topicGroup, index) => (
-              <div key={index} className="rounded border px-4 py-2">
+              <div key={index} className="rounded border p-2 lg:px-4 lg:py-2">
                 <p className="text-md font-semibold">{topicGroup.alphabet}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {topicGroup.topics.map((topic) => (

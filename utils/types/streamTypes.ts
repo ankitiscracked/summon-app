@@ -31,6 +31,7 @@ export interface StreamItem {
 export interface Stream {
   id: string;
   title: string;
+  description: string;
   items: StreamItem[];
   bgColor: string;
   fgColor: string;

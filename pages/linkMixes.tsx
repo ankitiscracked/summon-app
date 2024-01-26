@@ -23,7 +23,7 @@ function MixCard({ mix }: { mix: LinkMix }) {
   //   return <LoadingImage />;
   // }
   return (
-    <div className="group relative rounded-lg border bg-amber-50 shadow-sm">
+    <div className="group relative rounded-md border bg-amber-50 shadow-sm">
       <Link
         className=""
         key={mix.id}
@@ -32,13 +32,22 @@ function MixCard({ mix }: { mix: LinkMix }) {
           query: { mix: mix.id },
         }}
       >
-        <SummonImage imageUrl={data?.coverImageUrl} aspectRatio={16 / 9} />
-        <div className="px-4 py-2">
-          <p className="text-xl font-bold text-amber-800">{mix.title}</p>
-          <p className="text-sm text-gray-500">{mix.description}</p>
-          <p className="text- mt-4 text-gray-500">{mix.totalLinks} links</p>
+        <SummonImage
+          imageUrl={data?.coverImageUrl}
+          aspectRatio={16 / 9}
+          rounded="rounded-t-md"
+        />
+        <div className="flex flex-col space-y-2 p-2 lg:px-4">
+          <span className="text-sm font-bold text-amber-800 lg:text-xl">
+            {mix.title}
+          </span>
+          {mix.description && (
+            <span className="text-xs text-gray-500">{mix.description}</span>
+          )}
+          <span className="text-xs text-gray-500">{mix.totalLinks} links</span>
         </div>
       </Link>
+
       <DeleteItemAlert
         itemId={mix.id}
         itemType={LINKMIX}
@@ -51,8 +60,10 @@ function MixCard({ mix }: { mix: LinkMix }) {
 function TopMixes({ mixes }: { mixes: LinkMix[] }) {
   return (
     <>
-      <h3 className="text-2xl font-semibold text-gray-700">Top mixes</h3>
-      <div className="mt-4 grid grid-cols-5 gap-4">
+      <h3 className="text-base font-semibold text-gray-700 lg:text-2xl">
+        Top mixes
+      </h3>
+      <div className="mt-2 grid grid-cols-2 gap-4 lg:grid-cols-5">
         {mixes && mixes.map((mix) => <MixCard mix={mix} key={mix.id} />)}
       </div>
     </>
@@ -62,8 +73,10 @@ function TopMixes({ mixes }: { mixes: LinkMix[] }) {
 function RecentMixes({ mixes }: { mixes: LinkMix[] }) {
   return (
     <>
-      <h3 className="text-2xl font-semibold text-gray-700">Recent mixes</h3>
-      <div className="mt-4 grid grid-cols-5 gap-4">
+      <h3 className="text-base font-semibold text-gray-700 lg:text-2xl">
+        Recent mixes
+      </h3>
+      <div className="mt-2 grid grid-cols-2 gap-4 lg:grid-cols-5">
         {mixes && mixes.map((mix) => <MixCard mix={mix} key={mix.id} />)}
       </div>
     </>
@@ -91,21 +104,15 @@ function LinkMixesResult() {
       {data && (
         <>
           {!_.isEmpty(data?.top) && !_.isEmpty(data?.recent) ? (
-            <div
-              className={`${
-                userPreferences && userPreferences.sidebarVisible
-                  ? "ml-[240px] px-16"
-                  : "ml-0 px-24"
-              } mt-16 flex flex-col 2xl:px-48`}
-            >
-              <h1 className="text-3xl font-bold text-amber-800">
+            <div className="flex flex-col p-4 lg:mt-16 lg:px-24 2xl:px-48">
+              <h1 className="text-lg font-bold text-amber-800 lg:text-3xl">
                 Your link mixes
               </h1>
-              <div className="mt-8">
+              <div className="mt-4 lg:mt-8">
                 <TopMixes mixes={data.top} />
               </div>
 
-              <div className="mt-16">
+              <div className="mt-8 lg:mt-16">
                 <RecentMixes mixes={data.recent} />
               </div>
             </div>
