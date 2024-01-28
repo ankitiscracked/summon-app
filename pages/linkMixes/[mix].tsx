@@ -1,85 +1,112 @@
-import * as Switch from "@radix-ui/react-switch";
 import axios from "axios";
 import _ from "lodash";
 import { useRouter } from "next/router";
-import { useContext, useEffect, useState } from "react";
-import { useMutation, useQueryClient } from "react-query";
+import { useEffect, useState } from "react";
 import Layout from "../../components/Layout";
 import SummonImage from "../../components/common/SummonImage";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import LinkMixContextProvider from "../../components/linkmixes/LinkMixContextProvider";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import GridItem from "../../components/search/GridItem";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { useRedirectToHome } from "../../utils/hooks";
-import { UserPreferenceContext, useApiQuery } from "../../utils/renderUtils";
+import { useApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 
-function Header({
-  mixId,
-  title,
-  description,
-  released,
-  headerImageUrl,
-}: {
-  mixId: string;
-  title: string;
-  description: string;
-  released: boolean;
-  headerImageUrl: string;
-}) {
+function PublishContainer({ mix }: { mix: LinkMix }) {
   const { user } = useAuth();
-  const queryClient = useQueryClient();
 
-  const toggleReleaseMutation = useMutation({
-    mutationFn: async (state: boolean) => {
-      axios.put(
-        `${SUMMON_API_BASE}/linkMixes/${mixId}`,
-        {
-          released: state,
-        },
-        { headers: { idToken: await user.getIdToken(true) } }
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [publishUrl, setPublishUrl] = useState();
+
+  async function publishMix(publish: boolean) {
+    setIsPublishing(true);
+    try {
+      const response = await axios.put(
+        `${SUMMON_API_BASE}/linkmixes/${mix.id}/${
+          publish ? "publish" : "unpublish"
+        }`,
+        {},
+        { headers: { idToken: await user.getIdToken() } }
       );
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["linkMix", mixId] });
-    },
-  });
+
+      publish ? setPublishUrl(response.data.publishUrl) : setPublishUrl(null);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setIsPublishing(false);
+    }
+  }
 
   return (
-    <div className="flex justify-between rounded-lg border border-amber-600 bg-amber-50 shadow-sm">
+    <div className="w-full">
+      {publishUrl || mix.published ? (
+        <div className="flex flex-col justify-center gap-4">
+          <div className="rounded-md bg-orange-100 px-2 py-1">
+            <span className="text-xs text-gray-700">Published at </span>
+            <a
+              href={
+                publishUrl ??
+                `http://localhost:3000/public/streams/${mix.publishedUuid}`
+              }
+              target="_blank"
+              rel="noreferrer"
+              className="text-xs text-blue-700"
+            >
+              {publishUrl ??
+                `http://localhost:3000/public/streams/${mix.publishedUuid}`}
+            </a>
+          </div>
+
+          <button
+            disabled={isPublishing}
+            onClick={() => publishMix(false)}
+            className="max-w-fit rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+          >
+            {isPublishing ? "Unpublishing..." : "Unpublish"}
+          </button>
+        </div>
+      ) : (
+        <button
+          disabled={isPublishing}
+          onClick={() => publishMix(true)}
+          className="max-w-fit rounded-md border border-amber-700 bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+        >
+          {isPublishing ? "Publishing..." : "Publish"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Header({ mix }: { mix: LinkMix }) {
+  const [headerImageUrl, setHeaderImageUrl] = useState<string>();
+
+  useEffect(() => {
+    if (mix) {
+      const randomLinkImageUrl = _.sample(mix.links).metadata?.image;
+      setHeaderImageUrl(randomLinkImageUrl);
+    }
+  }, [mix]);
+
+  return (
+    <div className="flex w-3/4 justify-between rounded-lg border border-amber-600 bg-amber-50 shadow-sm">
       <div className="flex w-[40%] flex-col px-4 pt-2 lg:p-4">
         <div className="flex-1">
           <p className="text-lg font-bold text-amber-800 lg:text-3xl">
-            {title}
+            {mix.title}
           </p>
-          <p className="mt-4 text-gray-500">{description}</p>
+          <p className="mt-4 text-gray-500">{mix.description}</p>
         </div>
-        {/* <div className="flex space-x-4">
-            <Switch.Root
-              checked={released}
-              onCheckedChange={(checked) => {
-                toggleReleaseMutation.mutate(checked);
-              }}
-              className="bg-blackA9 shadow-blackA7 relative h-[25px] w-[42px] cursor-default rounded-full border border-amber-700 bg-amber-800 outline-none"
-              id="airplane-mode"
-            >
-              <Switch.Thumb className="block h-[21px] w-[21px] translate-x-0.5 rounded-full bg-white shadow-[0_2px_2px] shadow-amber-800 transition-transform duration-100 will-change-transform data-[state=checked]:translate-x-[19px]" />
-            </Switch.Root>
-            <span className="text-amber-800">
-              {toggleReleaseMutation.isLoading
-                ? released
-                  ? "Unpublishing..."
-                  : "Publishing..."
-                : released
-                ? "Published"
-                : "Publish"}
-            </span>
-          </div> */}
+        <PublishContainer mix={mix} />
       </div>
       <div className="w-[60%]">
-        <SummonImage imageUrl={headerImageUrl} aspectRatio={16 / 9} />
+        <SummonImage
+          imageUrl={headerImageUrl}
+          aspectRatio={16 / 9}
+          rounded="rounded-r-md"
+        />
       </div>
     </div>
   );
@@ -88,21 +115,11 @@ function Header({
 function SingleMixResult() {
   const router = useRouter();
   const mixId = router.query.mix as string;
-  const userPreferences = useContext(UserPreferenceContext);
-
-  const [headerImageUrl, setHeaderImageUrl] = useState<string>();
 
   const { data, error, isLoading } = useApiQuery<LinkMix>(
     ["linkMix", mixId],
     `/linkMixes/${mixId}`
   );
-
-  useEffect(() => {
-    if (data) {
-      const randomLinkImageUrl = _.sample(data.links).metadata?.image;
-      setHeaderImageUrl(randomLinkImageUrl);
-    }
-  }, [data]);
 
   if (isLoading) {
     return <LoadingMessage itemTitle="your link mix" />;
@@ -116,32 +133,18 @@ function SingleMixResult() {
     <>
       {data && (
         <div className="flex flex-col items-center p-4 lg:py-16">
-          <div
-          // className={`${
-          //   userPreferences && userPreferences.sidebarVisible
-          //     ? "ml-[240px] px-[2rem]"
-          //     : "ml-0 px-[8rem]"
-          // } `}
-          >
-            <Header
-              mixId={mixId}
-              title={data.title}
-              description={data.description}
-              released={data.released}
-              headerImageUrl={headerImageUrl}
-            />
+          <Header mix={data} />
 
-            <div className="mt-8 lg:mt-12">
-              <h3 className="tex-lg font-bold text-amber-800 lg:text-xl">
-                Links
-              </h3>
-              <div className="mt-4 columns-2 gap-4 lg:mt-8 lg:columns-[16rem] lg:gap-8">
-                {data.links?.map((link) => (
-                  <div key={link.id} className="break-inside-avoid-column">
-                    <GridItem item={link} />
-                  </div>
-                ))}
-              </div>
+          <div className="mt-8 w-[90%] lg:mt-12">
+            <h3 className="tex-lg font-bold text-amber-800 lg:text-xl">
+              Links
+            </h3>
+            <div className="mt-4 columns-2 gap-4 lg:mt-8 lg:columns-[16rem] lg:gap-8">
+              {data.links?.map((link) => (
+                <div key={link.id} className="break-inside-avoid-column">
+                  <GridItem item={link} />
+                </div>
+              ))}
             </div>
           </div>
         </div>

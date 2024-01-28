@@ -33,7 +33,7 @@ export default function SessionsTab() {
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteApiQuery<HomepageSessionsResult>(
       queryKeys.HOMEPAGE_SESSIONS,
-      "SESSION"
+      "sess/homepage"
     );
 
   useEffect(() => {

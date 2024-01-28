@@ -21,7 +21,7 @@ export interface Note extends StreamItem {
   updatedOn?: number;
 }
 
-export type StreamItemType = "LINK" | "SNIPPET" | "IMAGE" | "NOTE";
+export type StreamItemType = "STREAM_LINK" | "SNIPPET" | "IMAGE" | "NOTE";
 
 export interface StreamItem {
   id: string;
@@ -36,6 +36,9 @@ export interface Stream {
   bgColor: string;
   fgColor: string;
   createdOn: number;
+  published: boolean;
+  publishUrl: string;
+  publishedUuid: string;
 }
 export interface StreamImage extends StreamItem {
   url: string;

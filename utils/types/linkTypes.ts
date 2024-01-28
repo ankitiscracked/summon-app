@@ -106,8 +106,8 @@ export interface LinkMix {
   links?: Link[];
   createdOn?: number;
   updatedOn?: number;
-  released: boolean;
-  releasedOn?: number;
+  published: boolean;
+  publishedUuid?: string;
   views?: number;
   hearts?: number;
   bgColor: string;

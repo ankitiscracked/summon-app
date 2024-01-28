@@ -64,7 +64,7 @@ export default function LandingPage() {
 
         <div className="mx-8 flex flex-col items-center lg:mx-24">
           <div className="mt-8 flex flex-col items-center lg:mt-24 lg:flex-row">
-            <div className="flex flex-col items-center lg:w-1/2">
+            <div className="flex flex-col items-center justify-center lg:w-1/2">
               <span className="inline-block font-serif text-3xl font-bold text-amber-900 lg:text-5xl">
                 Curation has never been easier
               </span>

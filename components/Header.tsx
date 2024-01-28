@@ -5,17 +5,15 @@ import {
 } from "@radix-ui/react-icons";
 import Link from "next/link";
 import { Dispatch, SetStateAction, useContext } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 import { useQueryClient } from "react-query";
 import { SIDEBAR_VISIBLE } from "../utils/constants";
 import {
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../utils/renderUtils";
-import Fallback from "./common/Fallback";
+import { UserPreference } from "../utils/types/authTypes";
 import LinkDialog from "./common/LinkDialog";
 import SettingsMenu from "./common/SettingsMenu";
-import { UserPreference } from "../utils/types/authTypes";
 
 export default function Header({
   setOpenCommandPallette,
@@ -90,7 +88,7 @@ export default function Header({
           }
         />
       </div>
-      <Link href="/" className="text-xl font-bold text-white">
+      <Link href="/" className="text-xl font-bold text-white sm:hidden">
         Summon
       </Link>
 

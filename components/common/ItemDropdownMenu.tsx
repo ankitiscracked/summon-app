@@ -51,7 +51,7 @@ export default function ItemDropdownMenu({
               Add to stream
             </Dialog.Trigger>
           }
-          selectedItems={[{ id: itemId, type: "LINK" }]}
+          selectedItems={[{ id: itemId, type: "STREAM_LINK" }]}
           context="LINKS_TAB"
         />
       </DropdownMenu.Item>

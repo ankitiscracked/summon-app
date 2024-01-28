@@ -128,23 +128,24 @@ export const useFilter = (filter) => {
 
 export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
   cacheKey: QueryKey,
-  itemType: ItemType
+  apiPath: string
 ) => {
   const { user } = useAuth();
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteQuery(
       cacheKey,
-      async ({ pageParam = 0 }) => {
-        const itemPath = itemType === "LINK" ? "links" : "sess";
+      async ({ pageParam = 1 }) => {
         const response = await axios.get(
-          `${SUMMON_API_BASE}/${itemPath}/homepage?pageNumber=${pageParam}`,
+          `${SUMMON_API_BASE}/${apiPath}/?pageNumber=${pageParam}`,
           { headers: { idToken: await user.getIdToken(true) } }
         );
         return response.data as Type;
       },
       {
         getNextPageParam: (lastPage, pages) => lastPage.nextPage,
+        enabled: !!user,
+        retry: false,
       }
     );
 

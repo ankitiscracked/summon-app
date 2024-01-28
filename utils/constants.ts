@@ -25,6 +25,7 @@ export const queryKeys = {
   HOMEPAGE_LINKS: "homepage_links",
   HOMEPAGE_SESSIONS: "homepage_sessions",
   HOMEPAGE_STREAMS: "homepage_streams",
+  PUBLIC_STREAM: "public_stream",
 };
 
 const tagColors = [

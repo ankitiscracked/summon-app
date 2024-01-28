@@ -40,7 +40,10 @@ function Actions({ items }: { items: Array<Link | Session> }) {
               Add to stream
             </Dialog.Trigger>
           }
-          selectedItems={items.map((item) => ({ id: item.id, type: "LINK" }))}
+          selectedItems={items.map((item) => ({
+            id: item.id,
+            type: "STREAM_LINK",
+          }))}
           context="LINKS_TAB"
         />
 

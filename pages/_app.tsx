@@ -1,5 +1,5 @@
 import "../styles/globals.css";
-import "@fontsource/inter";
+import "@fontsource-variable/figtree";
 import { ProvideAuth } from "../utils/useAuth";
 import { QueryClient, QueryClientProvider } from "react-query";
 

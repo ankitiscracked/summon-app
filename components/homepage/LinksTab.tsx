@@ -9,6 +9,7 @@ import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import { queryKeys } from "../../utils/constants";
 import LoadingMessage from "../messages/LoadingMessage";
+import _ from "lodash";
 
 export default function LinksTab() {
   const [monthBasedLinks, setMonthBasedLinks] = useState<
@@ -19,7 +20,10 @@ export default function LinksTab() {
   >();
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
-    useInfiniteApiQuery<HomepageLinksResult>(queryKeys.HOMEPAGE_LINKS, "LINK");
+    useInfiniteApiQuery<HomepageLinksResult>(
+      queryKeys.HOMEPAGE_LINKS,
+      "links/homepage"
+    );
 
   useEffect(() => {
     if (data) {
@@ -29,7 +33,7 @@ export default function LinksTab() {
     }
   }, [data]);
 
-  if (isFetching) {
+  if (isFetching && _.isEmpty(monthBasedLinks)) {
     return <LoadingMessage itemTitle="Link" />;
   }
 
