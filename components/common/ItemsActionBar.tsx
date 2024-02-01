@@ -11,6 +11,7 @@ import LinkMixDialog from "./LinkMixDialog";
 import SelectedItemsMenu from "./SelectedItemsMenu";
 import StreamDialog from "../streams/StreamDialog";
 import * as Dialog from "@radix-ui/react-dialog";
+import { LINK } from "../../utils/constants";
 
 function Actions({ items }: { items: Array<Link | Session> }) {
   const { bulkAddToInbox } = useBulkAddToInboxMutation();
@@ -42,7 +43,7 @@ function Actions({ items }: { items: Array<Link | Session> }) {
           }
           selectedItems={items.map((item) => ({
             id: item.id,
-            type: "STREAM_LINK",
+            type: LINK,
           }))}
           context="LINKS_TAB"
         />

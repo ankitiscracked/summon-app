@@ -61,8 +61,10 @@ function GridCheckbox({ link }: { link: Link }) {
 
 export default function GridItem({
   item,
+  showDescription,
 }: {
   item: Link | Session | LinkMixLink;
+  showDescription?: boolean;
 }) {
   if (item.itemType === "LINK" || item.itemType === "LINKMIX_LINK") {
     const link = item as Link;
@@ -89,10 +91,19 @@ export default function GridItem({
               />
             </div>
           </a>
-          <div className="mb-8 flex items-center justify-between rounded-b-lg border p-2 lg:p-2">
-            <span className="text-[11px] text-gray-700 lg:text-xs">
+          <div className="mb-8 flex flex-col justify-between space-y-2 rounded-b-lg border p-2 lg:p-2">
+            <span
+              className={`text-[11px] text-gray-700 lg:text-xs ${
+                showDescription ? "font-semibold" : ""
+              }`}
+            >
               {link.title ?? link.metadata?.title}
             </span>
+            {showDescription && (
+              <span className="break-words text-[11px] text-gray-500 lg:text-[11px]">
+                {link.metadata?.description}
+              </span>
+            )}
             <GridCheckbox link={link} />
           </div>
         </div>

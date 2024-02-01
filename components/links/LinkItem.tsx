@@ -113,7 +113,7 @@ export default function LinkItem({
               className="flex flex-col justify-center space-y-1"
             >
               <span className="block break-words text-xs text-gray-800">
-                {link.title}
+                {link.title ?? link.metadata?.title}
               </span>
               <span className="block break-all text-[11px] text-gray-500">
                 {link.url}

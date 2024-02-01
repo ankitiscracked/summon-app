@@ -10,6 +10,7 @@ import {
 import { ActionItem, ItemDropdown } from "../../utils/types/commonTypes";
 import StreamDialog from "../streams/StreamDialog";
 import LinkMixDialog from "./LinkMixDialog";
+import { LINK } from "../../utils/constants";
 
 export default function ItemDropdownMenu({
   renderDirection = "left",
@@ -51,7 +52,7 @@ export default function ItemDropdownMenu({
               Add to stream
             </Dialog.Trigger>
           }
-          selectedItems={[{ id: itemId, type: "STREAM_LINK" }]}
+          selectedItems={[{ id: itemId, type: LINK }]}
           context="LINKS_TAB"
         />
       </DropdownMenu.Item>

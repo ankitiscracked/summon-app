@@ -142,7 +142,7 @@ function SingleMixResult() {
             <div className="mt-4 columns-2 gap-4 lg:mt-8 lg:columns-[16rem] lg:gap-8">
               {data.links?.map((link) => (
                 <div key={link.id} className="break-inside-avoid-column">
-                  <GridItem item={link} />
+                  <GridItem item={link} showDescription={true} />
                 </div>
               ))}
             </div>

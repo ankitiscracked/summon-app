@@ -29,11 +29,8 @@ function StreamCard({ stream }: { stream: Stream }) {
           </span>
 
           {stream.description ? (
-            <span
-              style={{ color: stream.fgColor }}
-              className="text-[13px] font-semibold text-gray-700 lg:text-xl"
-            >
-              {stream.title}
+            <span className="mt-2 text-[12px] text-gray-500">
+              {stream.description}
             </span>
           ) : (
             <div className="items-center justify-between lg:flex">
