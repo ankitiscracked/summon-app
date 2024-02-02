@@ -78,10 +78,7 @@ function PublishContainer({ stream }: { stream: Stream }) {
   );
 }
 
-function SingleStreamResult() {
-  const router = useRouter();
-  const streamId = router.query.stream as string;
-
+function SingleStreamResult({ streamId }: { streamId: string }) {
   const { data, error, isLoading } = useApiQuery<Stream>(
     ["stream", streamId],
     `/streams/${streamId}`
@@ -117,11 +114,15 @@ function SingleStreamResult() {
 export default function SingleStream() {
   useRedirectToHome(<SummonSplashScreen />);
 
+  const router = useRouter();
+  const streamId = router.query.stream as string;
+
   return (
     <Layout>
-      <StreamContextProvider>
-        <SingleStreamResult />
-      </StreamContextProvider>
+      <StreamContextProvider
+        streamId={streamId}
+        children={<SingleStreamResult streamId={streamId} />}
+      />
     </Layout>
   );
 }

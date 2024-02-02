@@ -25,6 +25,7 @@ export interface SelectedStreamItem {
 }
 
 export const StreamContext = createContext<{
+  streamId: string;
   selectedItems: SelectedStreamItem[];
   setSelectedItems: Dispatch<SetStateAction<SelectedStreamItem[]>>;
   isItemSelected: (itemId: string) => boolean;

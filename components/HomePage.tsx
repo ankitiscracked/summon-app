@@ -29,6 +29,10 @@ export default function HomePage() {
         <HomePageTabs />
       </div>
       <div className="mt-28 flex w-[28%] flex-col">
+        {/* replace this comoponent with 'What we are summoning today?' component
+        it should contain a link to a blog post/research paper, etc (knowledge), a link to a song/video (entertainment) and a link to a artefact (innovation)
+        call the heading KEI (knowledge, entertainment and innovation)
+        */}
         <TimeSaved />
         <QuickNoteForm showStreamSelect={true} />
       </div>

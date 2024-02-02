@@ -61,7 +61,7 @@ export default function SinglePublicStream() {
   }
 
   return (
-    <StreamContextProvider>
+    <StreamContextProvider streamId="">
       {perDayItems && (
         <>
           <InfiniteScroll
