@@ -15,10 +15,13 @@ import { Stream } from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
 
 function PublishContainer({ stream }: { stream: Stream }) {
+  console.log("stream: ", stream);
+
   const { user } = useAuth();
 
   const [isPublishing, setIsPublishing] = useState(false);
-  const [publishUrl, setPublishUrl] = useState();
+  const [publishedUuid, setpublishedUuid] = useState();
+
   async function publishStream(publish: boolean) {
     setIsPublishing(true);
     try {
@@ -30,7 +33,9 @@ function PublishContainer({ stream }: { stream: Stream }) {
         { headers: { idToken: await user.getIdToken() } }
       );
 
-      publish ? setPublishUrl(response.data.publishUrl) : setPublishUrl(null);
+      publish
+        ? setpublishedUuid(response.data.publishedUuid)
+        : setpublishedUuid(null);
     } catch (error) {
       console.log(error);
     } finally {
@@ -39,23 +44,18 @@ function PublishContainer({ stream }: { stream: Stream }) {
   }
   return (
     <>
-      {publishUrl || stream.published ? (
-        <div className="flex items-center gap-24">
-          <div className="rounded-md bg-orange-50 px-2 py-1">
-            <span className="text-xs text-gray-700">Published at </span>
-            <a
-              href={
-                publishUrl ??
-                `http://localhost:3000/public/streams/${stream.publishedUuid}`
-              }
-              target="_blank"
-              rel="noreferrer"
-              className="text-xs text-blue-700"
-            >
-              {publishUrl ??
-                `http://localhost:3000/public/streams/${stream.publishedUuid}`}
-            </a>
-          </div>
+      {publishedUuid || stream.published ? (
+        <div className="flex items-center gap-8">
+          <a
+            href={`${window.location.origin}/public/streams/${
+              publishedUuid ?? stream.publishedUuid
+            }`}
+            target="_blank"
+            rel="noreferrer"
+            className="text-sm text-blue-700"
+          >
+            Visit public link
+          </a>
 
           <button
             disabled={isPublishing}
@@ -95,7 +95,7 @@ function SingleStreamResult({ streamId }: { streamId: string }) {
   return (
     <>
       {data && (
-        <div className="py-4 px-4 lg:px-8 lg:py-8">
+        <div className="p-4 lg:px-8 lg:py-8">
           <div className="flex justify-between">
             <span className="text-lg font-bold text-amber-900 lg:mt-2 lg:text-2xl">
               {data.title}

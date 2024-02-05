@@ -14,8 +14,10 @@ import {
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import TimeGroupedSessions from "../sessions/TimeGroupedSessions";
+import { useAuth } from "../../utils/useAuth";
 
 export default function SessionsTab() {
+  const { user } = useAuth();
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
   const [monthBasedSessions, setMonthBasedSessions] = useState<
     {
@@ -33,7 +35,8 @@ export default function SessionsTab() {
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteApiQuery<HomepageSessionsResult>(
       queryKeys.HOMEPAGE_SESSIONS,
-      "sess/homepage"
+      "sess/homepage",
+      !!user
     );
 
   useEffect(() => {

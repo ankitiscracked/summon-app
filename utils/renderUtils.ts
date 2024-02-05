@@ -22,16 +22,13 @@ import dayjs from "dayjs";
 import { User } from "firebase/auth";
 import { ApiQueryState } from "./types/apiTypes";
 import { UserPreference } from "./types/authTypes";
-import { InboxItem, ItemType, LinkOrSessionArray } from "./types/commonTypes";
+import { InboxItem, LinkOrSessionArray } from "./types/commonTypes";
 import { Link, LinkPayload, UpdateLinkPayload } from "./types/linkTypes";
 import { Filter } from "./types/queryTypes";
 import { Session, UpdateSessionPayload } from "./types/sessionTypes";
 import { useAuth } from "./useAuth";
 
 const linksApibase = `${SUMMON_API_BASE}/links/`;
-const sessionsApibase = `${SUMMON_API_BASE}/sess/`;
-const streamsApibase = `${SUMMON_API_BASE}/streams/`;
-const inboxApibase = `${SUMMON_API_BASE}/inbox/`;
 
 type OptionsAndPayload = {
   options?: any;
@@ -128,7 +125,8 @@ export const useFilter = (filter) => {
 
 export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
   cacheKey: QueryKey,
-  apiPath: string
+  apiPath: string,
+  enabled = true
 ) => {
   const { user } = useAuth();
 
@@ -138,13 +136,13 @@ export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
       async ({ pageParam = 1 }) => {
         const response = await axios.get(
           `${SUMMON_API_BASE}/${apiPath}/?pageNumber=${pageParam}`,
-          { headers: { idToken: await user.getIdToken(true) } }
+          { headers: { idToken: await user?.getIdToken(true) } }
         );
         return response.data as Type;
       },
       {
         getNextPageParam: (lastPage, pages) => lastPage.nextPage,
-        enabled: !!user,
+        enabled: enabled,
         retry: false,
       }
     );

@@ -10,8 +10,10 @@ import ErrorMessage from "../messages/ErrorMessage";
 import { queryKeys } from "../../utils/constants";
 import LoadingMessage from "../messages/LoadingMessage";
 import _ from "lodash";
+import { useAuth } from "../../utils/useAuth";
 
 export default function LinksTab() {
+  const { user } = useAuth();
   const [monthBasedLinks, setMonthBasedLinks] = useState<
     {
       month: string;
@@ -22,7 +24,8 @@ export default function LinksTab() {
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteApiQuery<HomepageLinksResult>(
       queryKeys.HOMEPAGE_LINKS,
-      "links/homepage"
+      "links/homepage",
+      !!user
     );
 
   useEffect(() => {
