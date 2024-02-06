@@ -70,7 +70,7 @@ export default function SummonImage({
           />
         </picture>
       ) : (
-        <LoadingImage />
+        <LoadingImage rounded={rounded} />
       )}
     </div>
   );

@@ -117,29 +117,39 @@ const SnippetItem = forwardRef(
 
 const LinkItem = forwardRef(
   ({ link }: { link: Link }, ref?: ForwardedRef<HTMLDivElement>) => {
+    const chunks = link.note?.chunks;
     return (
-      <div
-        ref={ref}
-        className="mb-4 break-inside-avoid-column rounded-md border text-gray-700"
-      >
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noreferrer"
-          className="group relative mb-4"
-        >
-          <img
-            src={link.metadata?.image}
-            alt="Link image"
-            className="rounded-t-md"
-          />
-        </a>
-        <span className="inline-block p-2 text-xs font-semibold text-gray-700">
-          {link.title ?? link.metadata?.title}
-        </span>
-        <span className="inline-block p-2 text-[11px] text-gray-500">
-          {link.metadata?.description}
-        </span>
+      <div ref={ref} className="mb-4 break-inside-avoid-column">
+        <div className="rounded-md border text-gray-700">
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative mb-4"
+          >
+            <img
+              src={link.metadata?.image}
+              alt="Link image"
+              className="rounded-t-md"
+            />
+          </a>
+          <span className="inline-block p-2 text-xs font-semibold text-gray-700">
+            {link.title ?? link.metadata?.title}
+          </span>
+          <span className="inline-block p-2 text-[11px] text-gray-500">
+            {link.metadata?.description}
+          </span>
+        </div>
+
+        {!_.isEmpty(chunks) && (
+          <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
+            {chunks?.map((chunk, i) => (
+              <span key={i} className="text-[11px] text-amber-700">
+                {chunk}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
@@ -163,7 +173,7 @@ export const PublicStreamItemsGrid = forwardRef(
     return (
       <>
         <div
-          className={`mt-4 w-[100%] columns-[8rem] gap-4 lg:mt-12 ${
+          className={`w-[100%] columns-[8rem] gap-4 ${
             lgColumns ?? "lg:columns-[220px]"
           } lg:gap-8`}
         >

@@ -21,6 +21,7 @@ import {
   StreamSnippet,
 } from "../../utils/types/streamTypes";
 import EditNotePopover from "./EditNote";
+import SummonImage from "../common/SummonImage";
 
 function StreamCheckBox({ item }: { item: StreamItem }) {
   const { setSelectedItems, isItemSelected } = useContext(StreamContext);
@@ -87,9 +88,9 @@ const ImageItem = forwardRef(
     const chunks = image.note?.chunks;
 
     return (
-      <div className="mb-4" ref={ref}>
+      <div className="mb-4 break-inside-avoid-column" ref={ref}>
         <div
-          className={`group relative flex break-inside-avoid-column flex-col ${
+          className={`group relative flex flex-col ${
             !_.isEmpty(chunks) ? "rounded-r-md" : "rounded-md"
           } border shadow-sm`}
         >
@@ -156,9 +157,9 @@ const SnippetItem = forwardRef(
     const [editing, setEditing] = useState(false);
 
     return (
-      <div className="is-parent group mb-4" ref={ref}>
+      <div className="mb-4 break-inside-avoid-column" ref={ref}>
         <div
-          className="group relative flex break-inside-avoid-column flex-col space-y-2 rounded-r-md border border-l-4 p-2 shadow-sm lg:p-4"
+          className="group relative flex flex-col space-y-2 rounded-r-md border border-l-4 p-2 shadow-sm lg:p-4"
           // style={{ backgroundColor: note.bgColor }}
         >
           {snippet.chunks?.map((chunk, i) => (
@@ -219,30 +220,65 @@ const SnippetItem = forwardRef(
 
 const LinkItem = forwardRef(
   ({ link }: { link: Link }, ref?: ForwardedRef<HTMLDivElement>) => {
+    const chunks = link.note?.chunks;
+    const { streamId } = useContext(StreamContext);
+    const [editing, setEditing] = useState(false);
     return (
-      <div
-        ref={ref}
-        className="mb-4 break-inside-avoid-column rounded-md border text-gray-700"
-      >
-        <a
-          href={link.url}
-          target="_blank"
-          rel="noreferrer"
-          className="group relative mb-4"
+      <div className="mb-4 break-inside-avoid-column">
+        <div
+          ref={ref}
+          className="group relative rounded-md border text-gray-700"
         >
-          <img
-            src={link.metadata?.image}
-            alt="Link image"
-            className="rounded-t-md"
-          />
-        </a>
-        <span className="inline-block p-2 text-xs font-semibold text-gray-700">
-          {link.title ?? link.metadata?.title}
-        </span>
-        <span className="inline-block p-2 text-[11px] text-gray-500">
-          {link.metadata?.description}
-        </span>
-        <StreamCheckBox item={link} />
+          <a
+            href={link.url}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative mb-4"
+          >
+            <SummonImage
+              imageUrl={link.metadata?.image}
+              rounded="rounded-t-md"
+            />
+          </a>
+          <span className="inline-block p-2 text-xs font-semibold text-gray-700">
+            {link.title ?? link.metadata?.title}
+          </span>
+          <span className="inline-block p-2 text-[11px] text-gray-500">
+            {link.metadata?.description}
+          </span>
+          <StreamCheckBox item={link} />
+        </div>
+        <EditNotePopover
+          trigger={
+            !_.isEmpty(chunks) ? (
+              <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
+                {chunks.map((chunk, i) => (
+                  <span key={i} className="text-[11px] text-amber-700">
+                    {chunk}
+                  </span>
+                ))}
+              </div>
+            ) : (
+              <div
+                className={`flex justify-center ${
+                  editing ? "invisible h-0" : "block"
+                }`}
+              >
+                <button
+                  onClick={() => setEditing(true)}
+                  className="mt-2 rounded-md border border-amber-900/25 bg-amber-50 px-2 py-1 text-xs text-amber-800 shadow-md "
+                >
+                  Add note
+                </button>
+              </div>
+            )
+          }
+          chunks={chunks}
+          streamId={streamId}
+          itemType="LINK"
+          itemId={link.id}
+          setEditing={setEditing}
+        />
       </div>
     );
   }

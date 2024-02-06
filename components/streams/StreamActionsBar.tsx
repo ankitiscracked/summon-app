@@ -22,7 +22,7 @@ export default function StreamActionBar() {
 
   async function deleteItems() {
     try {
-      await axios.delete(`${SUMMON_API_BASE}/streams/${streamId}`, {
+      await axios.delete(`${SUMMON_API_BASE}/streams/${streamId}/items`, {
         headers: { idToken: await user.getIdToken() },
         data: { items: selectedItems },
       });
@@ -35,6 +35,7 @@ export default function StreamActionBar() {
     }
   }
 
+  console.log("selected items: ", selectedItems);
   return (
     <div
       className="fixed inset-x-0 bottom-0 mx-auto mb-4 flex w-[50%] items-center rounded-md 

@@ -4,6 +4,8 @@ import {
   ColoredTag,
   ItemType,
   MediaType,
+  Note,
+  NoteType,
   PinItem,
   SelectSchema,
   TimeGroup,
@@ -29,7 +31,7 @@ export interface Link extends StreamItem {
   url: string;
   topic?: ColoredTag;
   tags?: ColoredTag[];
-  note?: string;
+  note?: Note;
   createdOn: number;
   updatedOn: number;
   itemType: ItemType;

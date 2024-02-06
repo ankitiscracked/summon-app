@@ -23,7 +23,7 @@ export default function EditNotePopover({
   trigger: ReactElement;
   chunks: string[];
   streamId: string;
-  itemType: "IMAGE" | "SNIPPET";
+  itemType: "LINK" | "IMAGE" | "SNIPPET";
   itemId: string;
   setEditing: Dispatch<SetStateAction<boolean>>;
 }) {

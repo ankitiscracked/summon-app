@@ -170,3 +170,9 @@ export type ExistingOption = z.infer<typeof ExistingOptionSchema>;
 export type ItemTypeToApiBase = {
   [key in ItemType]: string;
 };
+
+export interface Note {
+  chunks: string[];
+  createdOn: number;
+  updatedOn: number;
+}
