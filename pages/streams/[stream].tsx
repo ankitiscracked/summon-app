@@ -2,21 +2,22 @@ import { useRouter } from "next/router";
 import Layout from "../../components/Layout";
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import QuickNotePopover from "../../components/streams/QuickNotePopover";
-import { useApiQuery } from "../../utils/renderUtils";
+import { useInfiniteApiQuery } from "../../utils/renderUtils";
 
 import axios from "axios";
-import { useState } from "react";
+import _ from "lodash";
+import { useEffect, useRef, useState } from "react";
 import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import StreamContextProvider from "../../components/streams/StreamContextProvider";
-import StreamsItemsGrid from "../../components/streams/StreamItemsGrid";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { useRedirectToHome } from "../../utils/hooks";
 import { Stream } from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
+import InfiniteScroll from "react-infinite-scroll-component";
+import { StreamsItemsGrid } from "../../components/streams/StreamItemsGrid";
+import { Link2Icon } from "@radix-ui/react-icons";
 
 function PublishContainer({ stream }: { stream: Stream }) {
-  console.log("stream: ", stream);
-
   const { user } = useAuth();
 
   const [isPublishing, setIsPublishing] = useState(false);
@@ -52,15 +53,25 @@ function PublishContainer({ stream }: { stream: Stream }) {
             }`}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-blue-700"
+            className="hidden text-sm text-blue-700 lg:visible"
           >
             Visit public link
+          </a>
+          <a
+            href={`${window.location.origin}/public/streams/${
+              publishedUuid ?? stream.publishedUuid
+            }`}
+            target="_blank"
+            rel="noreferrer"
+            className="hover:cursor-pointer lg:hidden"
+          >
+            <Link2Icon className="h-6 w-6 text-gray-600" />
           </a>
 
           <button
             disabled={isPublishing}
             onClick={() => publishStream(false)}
-            className="rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+            className="flex h-min items-center rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
           >
             {isPublishing ? "Unpublishing..." : "Unpublish"}
           </button>
@@ -69,7 +80,7 @@ function PublishContainer({ stream }: { stream: Stream }) {
         <button
           disabled={isPublishing}
           onClick={() => publishStream(true)}
-          className="rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+          className="flex h-min items-center rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
         >
           {isPublishing ? "Publishing..." : "Publish"}
         </button>
@@ -79,12 +90,27 @@ function PublishContainer({ stream }: { stream: Stream }) {
 }
 
 function SingleStreamResult({ streamId }: { streamId: string }) {
-  const { data, error, isLoading } = useApiQuery<Stream>(
-    ["stream", streamId],
-    `/streams/${streamId}`
-  );
+  const { user } = useAuth();
+  const router = useRouter();
+  const lastItemRef = useRef<HTMLDivElement>();
 
-  if (isLoading) {
+  const { data, error, fetchNextPage, hasNextPage, isFetching } =
+    useInfiniteApiQuery<Stream & { nextPage: number }>(
+      ["stream", streamId],
+      `streams/${streamId}`,
+      !!router.query.stream && !!user
+    );
+
+  useEffect(() => {
+    if (lastItemRef.current) {
+      const rect = lastItemRef.current.getBoundingClientRect();
+      if (rect.top >= 0 && rect.bottom <= window.innerHeight && hasNextPage) {
+        fetchNextPage();
+      }
+    }
+  });
+
+  if (isFetching && !data) {
     return <LoadingMessage itemTitle="your stream of consciousness" />;
   }
 
@@ -95,15 +121,36 @@ function SingleStreamResult({ streamId }: { streamId: string }) {
   return (
     <>
       {data && (
-        <div className="p-4 lg:px-8 lg:py-8">
-          <div className="flex justify-between">
-            <span className="text-lg font-bold text-amber-900 lg:mt-2 lg:text-2xl">
-              {data.title}
+        <div className="m-4 lg:m-8">
+          <div className="flex items-center justify-between">
+            <span className="w-[40%] text-lg font-bold text-amber-900 lg:mt-2 lg:text-2xl">
+              {data.pages[0].title}
             </span>
-            <PublishContainer stream={data} />
+            <PublishContainer stream={data.pages[0]} />
           </div>
-
-          <StreamsItemsGrid items={data.items} />
+          <InfiniteScroll
+            dataLength={data.pages.length || 0}
+            next={fetchNextPage}
+            hasMore={hasNextPage}
+            loader={
+              <div className="mt-4 flex justify-center text-gray-500">
+                <span>Loading more ...</span>
+              </div>
+            }
+            scrollThreshold={0.8}
+            endMessage={
+              <div className="flex justify-center">
+                <span className="mt-8 text-lg font-semibold text-amber-900/50">
+                  {`You've seen all the items`}
+                </span>
+              </div>
+            }
+          >
+            <StreamsItemsGrid
+              items={data.pages.flatMap((page) => page.items)}
+              ref={lastItemRef}
+            />
+          </InfiniteScroll>
           <QuickNotePopover streamId={streamId} />
         </div>
       )}

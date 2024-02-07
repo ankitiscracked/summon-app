@@ -1,15 +1,7 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
 import _ from "lodash";
-import {
-  ForwardedRef,
-  RefObject,
-  forwardRef,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { ForwardedRef, forwardRef, useContext, useState } from "react";
 import { StreamContext } from "../../utils/appUtils";
 import { Link } from "../../utils/types/linkTypes";
 import {
@@ -20,8 +12,8 @@ import {
   StreamItem,
   StreamSnippet,
 } from "../../utils/types/streamTypes";
-import EditNotePopover from "./EditNote";
 import SummonImage from "../common/SummonImage";
+import EditNotePopover from "./EditNote";
 
 function StreamCheckBox({ item }: { item: StreamItem }) {
   const { setSelectedItems, isItemSelected } = useContext(StreamContext);
@@ -70,7 +62,7 @@ const NoteItem = forwardRef(
       {note.chunks.map((chunk, i) => (
         <span
           key={i}
-          className="text-[10px] lg:text-xs"
+          className="text-[11px] lg:text-[13px] lg:text-xs"
           style={{ color: note.fgColor }}
         >
           {chunk}
@@ -98,7 +90,7 @@ const ImageItem = forwardRef(
             <img src={image.url} className="rounded-t-md" />
           </a>
           <a
-            className="break-words bg-gray-50 p-2 text-[9px] text-slate-500"
+            className="break-words bg-gray-50 p-2 text-[10px] text-slate-500"
             target="_blank"
             rel="noreferrer"
             href={image.sourceUrl}
@@ -114,7 +106,10 @@ const ImageItem = forwardRef(
             !_.isEmpty(chunks) ? (
               <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
                 {chunks.map((chunk, i) => (
-                  <span key={i} className="text-[11px] text-amber-700">
+                  <span
+                    key={i}
+                    className="text-[11px] text-amber-700 lg:text-[13px]"
+                  >
                     {chunk}
                   </span>
                 ))}
@@ -165,7 +160,7 @@ const SnippetItem = forwardRef(
           {snippet.chunks?.map((chunk, i) => (
             <span
               key={i}
-              className="text-[10px] text-slate-700 lg:text-xs"
+              className="text-[11px] text-slate-700 lg:text-[13px] lg:text-xs"
               // style={{ color: note.fgColor }}
             >
               {chunk}
@@ -187,7 +182,10 @@ const SnippetItem = forwardRef(
             !_.isEmpty(snippet.note?.chunks) ? (
               <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
                 {chunks.map((chunk, i) => (
-                  <span key={i} className="text-[11px] text-amber-700">
+                  <span
+                    key={i}
+                    className="text-[11px] text-amber-700 lg:text-[13px]"
+                  >
                     {chunk}
                   </span>
                 ))}
@@ -253,7 +251,10 @@ const LinkItem = forwardRef(
             !_.isEmpty(chunks) ? (
               <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
                 {chunks.map((chunk, i) => (
-                  <span key={i} className="text-[11px] text-amber-700">
+                  <span
+                    key={i}
+                    className="text-[11px] text-amber-700 lg:text-[13px]"
+                  >
                     {chunk}
                   </span>
                 ))}
@@ -284,80 +285,62 @@ const LinkItem = forwardRef(
   }
 );
 
-export default function StreamsItemsGrid({
-  items,
-  fetchNextPage,
-  lgColumns,
-}: {
-  items: StreamItem[];
-  fetchNextPage?: () => any;
-  lgColumns?: string;
-}) {
-  const [loadNextPage, setLoadNextPage] = useState(false);
-  const lastItem = _.last(items);
-  const lastItemRef = useRef<HTMLDivElement>();
+export const StreamsItemsGrid = forwardRef(
+  (
+    {
+      items,
+      lgColumns,
+    }: {
+      items: StreamItem[];
+      lgColumns?: string;
+    },
+    ref: ForwardedRef<HTMLDivElement>
+  ) => {
+    const lastItem = _.last(items);
 
-  useEffect(() => {
-    if (lastItemRef.current) {
-      const rect = lastItemRef.current.getBoundingClientRect();
-      if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
-        setLoadNextPage(true);
-      }
-    }
-  });
+    return (
+      <>
+        <div
+          className={`mt-4 w-[100%] columns-[8rem] gap-4 lg:mt-12 ${
+            lgColumns ?? "lg:columns-[220px]"
+          } lg:gap-8`}
+        >
+          {_.initial(items)?.map((item, index) => {
+            if (item.type === "NOTE") {
+              const note = item as Note;
+              return <NoteItem note={note} key={index} />;
+            }
 
-  return (
-    <>
-      <div
-        className={`mt-4 w-[100%] columns-[8rem] gap-4 lg:mt-12 ${
-          lgColumns ?? "lg:columns-[220px]"
-        } lg:gap-8`}
-      >
-        {_.initial(items)?.map((item, index) => {
-          if (item.type === "NOTE") {
-            const note = item as Note;
-            return <NoteItem note={note} key={index} />;
-          }
+            if (item.type === "IMAGE") {
+              const image = item as StreamImage;
+              return <ImageItem image={image} key={index} />;
+            }
 
-          if (item.type === "IMAGE") {
-            const image = item as StreamImage;
-            return <ImageItem image={image} key={index} />;
-          }
+            if (item.type === "SNIPPET") {
+              const snippet = item as StreamSnippet;
+              return <SnippetItem snippet={snippet} key={index} />;
+            }
 
-          if (item.type === "SNIPPET") {
-            const snippet = item as StreamSnippet;
-            return <SnippetItem snippet={snippet} key={index} />;
-          }
+            if (item.type === "LINK") {
+              const link = item as Link;
+              return <LinkItem link={link} key={index} />;
+            }
+          })}
 
-          if (item.type === "LINK") {
-            const link = item as Link;
-            return <LinkItem link={link} key={index} />;
-          }
-        })}
-
-        {lastItem?.type === "NOTE" && (
-          <NoteItem note={lastItem as Note} ref={lastItemRef} />
-        )}
-        {lastItem?.type === "IMAGE" && (
-          <ImageItem image={lastItem as Image} ref={lastItemRef} />
-        )}
-        {lastItem?.type === "SNIPPET" && (
-          <SnippetItem snippet={lastItem as Snippet} ref={lastItemRef} />
-        )}
-        {lastItem?.type === "LINK" && (
-          <LinkItem link={lastItem as Link} ref={lastItemRef} />
-        )}
-      </div>
-      {loadNextPage && (
-        <div className="flex justify-center">
-          <button
-            onClick={() => fetchNextPage()}
-            className="mt-4 border-amber-900/50 bg-amber-50 p-2 text-amber-800"
-          >
-            Load more...
-          </button>
+          {lastItem?.type === "NOTE" && (
+            <NoteItem note={lastItem as Note} ref={ref} />
+          )}
+          {lastItem?.type === "IMAGE" && (
+            <ImageItem image={lastItem as Image} ref={ref} />
+          )}
+          {lastItem?.type === "SNIPPET" && (
+            <SnippetItem snippet={lastItem as Snippet} ref={ref} />
+          )}
+          {lastItem?.type === "LINK" && (
+            <LinkItem link={lastItem as Link} ref={ref} />
+          )}
         </div>
-      )}
-    </>
-  );
-}
+      </>
+    );
+  }
+);

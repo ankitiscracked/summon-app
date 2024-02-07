@@ -20,7 +20,7 @@ const NoteItem = forwardRef(
       {note.chunks.map((chunk, i) => (
         <span
           key={i}
-          className="text-[10px] lg:text-xs"
+          className="text-[11px] lg:text-[13px]"
           style={{ color: note.fgColor }}
         >
           {chunk}
@@ -45,7 +45,7 @@ const ImageItem = forwardRef(
             <img src={image.url} className="rounded-t-md" />
           </a>
           <a
-            className="break-words bg-gray-50 p-2 text-[9px] text-slate-500"
+            className="break-words bg-gray-50 p-2 text-[10px] text-slate-500"
             target="_blank"
             rel="noreferrer"
             href={image.sourceUrl}
@@ -57,7 +57,10 @@ const ImageItem = forwardRef(
         {!_.isEmpty(chunks) && (
           <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
             {chunks?.map((chunk, i) => (
-              <span key={i} className="text-[11px] text-amber-700">
+              <span
+                key={i}
+                className="text-[11px] text-amber-700 lg:text-[13px]"
+              >
                 {chunk}
               </span>
             ))}
@@ -84,7 +87,7 @@ const SnippetItem = forwardRef(
           {snippet.chunks?.map((chunk, i) => (
             <span
               key={i}
-              className="text-[10px] text-slate-700 lg:text-xs"
+              className="text-[11px] text-slate-700 lg:text-[13px] lg:text-xs"
               // style={{ color: note.fgColor }}
             >
               {chunk}
@@ -104,7 +107,10 @@ const SnippetItem = forwardRef(
         {!_.isEmpty(chunks) && (
           <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
             {chunks?.map((chunk, i) => (
-              <span key={i} className="text-[11px] text-amber-700">
+              <span
+                key={i}
+                className="text-[11px] text-amber-700 lg:text-[13px]"
+              >
                 {chunk}
               </span>
             ))}
@@ -144,7 +150,10 @@ const LinkItem = forwardRef(
         {!_.isEmpty(chunks) && (
           <div className="mt-1 flex flex-col space-y-2 rounded-tr-md rounded-bl-md border bg-amber-50 p-2 hover:cursor-pointer">
             {chunks?.map((chunk, i) => (
-              <span key={i} className="text-[11px] text-amber-700">
+              <span
+                key={i}
+                className="text-[11px] text-amber-700 lg:text-[13px]"
+              >
                 {chunk}
               </span>
             ))}
@@ -159,11 +168,9 @@ export const PublicStreamItemsGrid = forwardRef(
   (
     {
       items,
-      fetchNextPage,
       lgColumns,
     }: {
       items: StreamItem[];
-      fetchNextPage?: () => any;
       lgColumns?: string;
     },
     ref: ForwardedRef<HTMLDivElement>

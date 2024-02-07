@@ -15,10 +15,12 @@ import { Stream, StreamItem } from "../../../utils/types/streamTypes";
 
 function PublicStreamHeader({ title }: { title: string }) {
   return (
-    <div className="flex justify-between">
-      <span className="text-2xl font-bold text-amber-800">{title}</span>
+    <div className="flex items-center justify-between">
+      <span className="w-[40%] text-lg font-bold text-amber-800 lg:text-2xl">
+        {title}
+      </span>
       <Link
-        className="rounded-full border border-amber-800 bg-amber-50 px-2 py-1 text-sm font-semibold text-amber-900"
+        className="flex h-min items-center rounded-md border border-amber-800 bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-900 lg:text-sm"
         href={"/"}
         target="_blank"
       >
@@ -75,11 +77,8 @@ export default function SinglePublicStream() {
 
   useEffect(() => {
     if (lastItemRef.current) {
-      console.log("running here");
       const rect = lastItemRef.current.getBoundingClientRect();
-      console.log(rect);
       if (rect.top >= 0 && rect.bottom <= window.innerHeight && hasNextPage) {
-        console.log("running in if");
         fetchNextPage();
       }
     }
@@ -96,7 +95,7 @@ export default function SinglePublicStream() {
   return (
     <>
       <PublicHeader />
-      <div className="mt-8 px-16">
+      <div className="m-4 lg:m-8">
         <PublicStreamHeader title={title}></PublicStreamHeader>
         <StreamContextProvider streamId="">
           {perDayItems && (
@@ -127,7 +126,6 @@ export default function SinglePublicStream() {
                       </span>
                       <PublicStreamItemsGrid
                         items={group.items}
-                        fetchNextPage={fetchNextPage}
                         lgColumns="lg:columns-5"
                         ref={lastItemRef}
                       />
