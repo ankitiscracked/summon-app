@@ -25,7 +25,7 @@ function MixCard({ mix }: { mix: LinkMix }) {
         className=""
         key={mix.id}
         href={{
-          pathname: "/linkMixes/[mix]",
+          pathname: "/linkmixes/[mix]",
           query: { mix: mix.id },
         }}
       >
