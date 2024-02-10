@@ -38,8 +38,6 @@ function GridCheckbox({ link }: { link: Link }) {
         }`}
       >
         <Checkbox.Root
-          onClick={(e) => e.stopPropagation()}
-          onChange={(e) => e.stopPropagation()}
           checked={isItemSelected(link.id)}
           onCheckedChange={(checked) => {
             checked

@@ -4,7 +4,7 @@ import HomePageLayout from "../components/homepage/HomePageLayout";
 import StreamsTab from "../components/homepage/StreamsTab";
 import { useRedirectToHome } from "../utils/hooks";
 
-export default function HomePageLinks() {
+export default function HomePageStreams() {
   useRedirectToHome(<SummonSplashScreen />);
 
   return (

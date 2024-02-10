@@ -51,15 +51,6 @@ export default function Sidebar({ setUserPreferences }) {
           <ErrorBoundary FallbackComponent={Fallback}>
             <TopTopics />
           </ErrorBoundary>
-
-          <Link
-            href="/linkMixes"
-            className="flex items-center space-x-4 rounded-sm px-2 py-1 hover:bg-slate-200"
-          >
-            <MusicalNoteIcon className="h-4 w-4" />
-
-            <p>Link Mixes</p>
-          </Link>
         </div>
       </div>
       <div></div>

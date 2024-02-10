@@ -1,6 +1,6 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import * as HoverCard from "@radix-ui/react-hover-card";
-import { CheckIcon, ResumeIcon } from "@radix-ui/react-icons";
+import { CheckIcon, ResumeIcon, TrashIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
@@ -133,15 +133,6 @@ export default function SessionItem({
               {session.title}
             </p>
           </div>
-
-          <div className="hidden items-center space-x-4 lg:flex">
-            <button className="group/resume rounded-lg border border-blue-200 p-1 hover:bg-blue-500 ">
-              <ResumeIcon
-                onClick={() => resumeSession()}
-                className="text-blue-500 group-hover/resume:text-white"
-              />
-            </button>
-          </div>
         </div>
 
         {viewType === CARD_VIEW && (
@@ -236,19 +227,36 @@ export default function SessionItem({
         )}
       </div>
 
-      <div className="relative flex flex-col items-center justify-between space-y-2">
+      <div className="relative flex items-center justify-between space-x-4">
+        <DeleteItemAlert
+          itemId={session.id}
+          itemType={SESSION}
+          queryKey={queryKeys.HOMEPAGE_SESSIONS}
+          offsets={{ right: "right-0", bottom: "bottom-0" }}
+          trigger={
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
+              className="hidden group-hover:block"
+            >
+              <TrashIcon className="h-4 w-4" />
+            </button>
+          }
+        />
         <ItemDropdownMenu
           renderDirection="left"
           itemId={parentId ?? session.id}
           itemType="SESSION"
           viewContext={viewContext}
         ></ItemDropdownMenu>
-        <DeleteItemAlert
-          itemId={session.id}
-          itemType={SESSION}
-          queryKey={queryKeys.HOMEPAGE_SESSIONS}
-          offsets={{ right: "right-4", bottom: "bottom-4" }}
-        />
+
+        <button className="group/resume rounded-lg border border-blue-200 p-1 hover:bg-blue-500 ">
+          <ResumeIcon
+            onClick={() => resumeSession()}
+            className="text-blue-500 group-hover/resume:text-white"
+          />
+        </button>
       </div>
 
       {/* remove this and show a message when the extension is not installed */}

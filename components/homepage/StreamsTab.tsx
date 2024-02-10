@@ -18,7 +18,7 @@ function StreamCard({ stream }: { stream: Stream }) {
         }}
       >
         <div
-          className="lgp-4 flex h-full flex-col p-2"
+          className="flex h-full flex-col p-2 lg:p-4"
           style={{ backgroundColor: stream.bgColor }}
         >
           <span
@@ -82,7 +82,7 @@ export default function StreamsTab() {
             <span className="text-md font-semibold text-gray-800">
               Top Streams
             </span>
-            <div className="mt-4 grid  grid-cols-3 gap-4 text-gray-800 lg:grid-cols-5">
+            <div className="mt-4 grid grid-cols-3 gap-4 text-gray-800 lg:grid-cols-5">
               {data.top.map((stream) => (
                 <StreamCard stream={stream} key={stream.id} />
               ))}

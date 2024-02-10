@@ -3,17 +3,20 @@ import { TrashIcon } from "@radix-ui/react-icons";
 import { useDeleteCollection } from "../../utils/hooks";
 import { ItemType } from "../../utils/types/commonTypes";
 import LoadingSpinner from "../messages/LoadingSpinner";
+import { ReactElement } from "react";
 
 export default function DeleteItemAlert({
   itemId,
   itemType,
   queryKey,
   offsets,
+  trigger,
 }: {
   itemId: string;
   itemType: ItemType;
   queryKey: string | string[];
   offsets?: { bottom: string; right: string };
+  trigger?: ReactElement;
 }) {
   const { open, setOpen, isSubmitting, deleteCollection } = useDeleteCollection(
     itemId,
@@ -24,16 +27,22 @@ export default function DeleteItemAlert({
   return (
     <AlertDialog.Root open={open} onOpenChange={setOpen}>
       <AlertDialog.Trigger asChild>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-          className={`absolute ${
-            offsets ? `${offsets.right} ${offsets.bottom}` : "right-2 bottom-2"
-          } hidden group-hover:block`}
-        >
-          <TrashIcon className="h-4 w-4" />
-        </button>
+        {trigger ? (
+          trigger
+        ) : (
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+            }}
+            className={`absolute ${
+              offsets
+                ? `${offsets.right} ${offsets.bottom}`
+                : "right-2 bottom-2"
+            } hidden group-hover:block`}
+          >
+            <TrashIcon className="h-4 w-4" />
+          </button>
+        )}
       </AlertDialog.Trigger>
       <AlertDialog.Portal>
         <AlertDialog.Overlay className="fixed inset-0 bg-gray-900 opacity-60" />

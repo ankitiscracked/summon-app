@@ -1,5 +1,5 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
-import { CheckIcon } from "@radix-ui/react-icons";
+import { CheckIcon, TrashIcon } from "@radix-ui/react-icons";
 import axios from "axios";
 import Link from "next/link";
 import { useContext } from "react";
@@ -55,7 +55,18 @@ export default function LinkItem({
     <div
       className={`group flex space-x-4 lg:py-${padding} hover:bg-gray-50 lg:px-4`}
     >
-      <div className="flex flex-1 items-center space-x-4 p-2">
+      <a
+        href={link.url}
+        target="_blank"
+        rel="noreferrer"
+        className="flex flex-1 items-center space-x-4 p-2 lg:py-4"
+        onClick={(e) => {
+          const target = e.target as HTMLElement;
+          if (target.getAttribute("role") === "checkbox") {
+            e.preventDefault();
+          }
+        }}
+      >
         {/* checkbox and link icon */}
         <div>
           <div
@@ -92,44 +103,29 @@ export default function LinkItem({
         </div>
 
         {/* link title and url */}
-        {viewType !== CARD_VIEW ? (
+
+        <div className="flex flex-col space-y-1">
           <a
             href={link.url}
             target="_blank"
             rel="noreferrer"
-            onClick={logLinkOpenAction}
-            className="flex items-center"
+            className="flex flex-col justify-center space-y-1"
           >
-            <span className="break-words py-1 text-xs text-gray-800">
+            <span className="block break-words text-xs text-gray-800">
               {link.title ?? link.metadata?.title}
             </span>
-          </a>
-        ) : (
-          <div className="flex flex-col space-y-1">
-            <a
-              href={link.url}
-              target="_blank"
-              rel="noreferrer"
-              className="flex flex-col justify-center space-y-1"
-            >
-              <span className="block break-words text-xs text-gray-800">
-                {link.title ?? link.metadata?.title}
-              </span>
+            {viewType === CARD_VIEW && (
               <span className="block break-all text-[11px] text-gray-500">
                 {link.url}
               </span>
-            </a>
+            )}
+          </a>
 
-            <div
-              className={`flex ${
-                viewContext === "LINKS_TAB"
-                  ? "flex-row items-center space-x-2"
-                  : "flex-col space-y-2"
-              }`}
-            >
+          {viewType === CARD_VIEW && (
+            <div className="flex items-center space-x-8">
               {link.topic && (
                 <p className="text-xs">
-                  In:{" "}
+                  Topic:{" "}
                   <Link
                     className="ml-2 rounded-sm px-1 text-xs"
                     style={{
@@ -147,9 +143,10 @@ export default function LinkItem({
                   </Link>
                 </p>
               )}
+
               {link.tags && (
                 <div className="flex space-x-2 text-xs">
-                  <p className="text-xs">Under:</p>
+                  <p className="text-xs">Tags:</p>
                   <div className="flex space-x-1">
                     {link.tags.map((tag, i) => (
                       <Link
@@ -173,30 +170,34 @@ export default function LinkItem({
                 </div>
               )}
             </div>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </a>
 
       {/* user actions */}
-      <div className="relative flex flex-col items-center justify-between space-y-2">
-        <ItemDropdownMenu
-          itemId={parentId ?? link.id}
-          itemType="LINK"
-          viewContext={viewContext}
-        ></ItemDropdownMenu>
-        {/* <button
-          onClick={() => setEditedLink(link)}
-          className="invisible group-hover:visible"
-        >
-          <PencilSquareIcon className="h-3.5 w-3.5" />
-        </button> */}
-
+      <div className="relative flex items-center justify-between space-x-4 lg:space-x-8">
         <DeleteItemAlert
           itemId={link.id}
           itemType={LINK}
           queryKey={queryKeys.HOMEPAGE_LINKS}
           offsets={{ right: "right-0", bottom: "bottom-0" }}
+          trigger={
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+              }}
+              className="hidden group-hover:block"
+            >
+              <TrashIcon className="h-4 w-4" />
+            </button>
+          }
         />
+
+        <ItemDropdownMenu
+          itemId={parentId ?? link.id}
+          itemType="LINK"
+          viewContext={viewContext}
+        ></ItemDropdownMenu>
       </div>
     </div>
   );

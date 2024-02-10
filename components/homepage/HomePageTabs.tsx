@@ -16,7 +16,7 @@ import { useRouter } from "next/router";
 import EntitySelector from "./EntitySelector";
 
 export default function HomePageTabs() {
-  const tabHeaders = ["Links", "Streams", "Sessions", "Inbox"];
+  const tabHeaders = ["Links", "Streams", "Sessions", "Linkmixes"];
   const queryClient = useQueryClient();
   const { updateUserPreference } = useUserPreferenceMutation(queryClient);
   const userPreferences = useContext(UserPreferenceContext);
