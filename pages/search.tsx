@@ -1,10 +1,10 @@
 import { useRouter } from "next/router";
 import { useContext } from "react";
 import Layout from "../components/Layout";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import ResultHeader from "../components/search/ResultHeader";
 import Results from "../components/search/Results";
-import { useRedirectToHome } from "../utils/hooks";
 import {
   UserPreferenceContext,
   useApiQuery,
@@ -12,7 +12,7 @@ import {
 } from "../utils/renderUtils";
 import { Link } from "../utils/types/linkTypes";
 import { Session } from "../utils/types/sessionTypes";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import { useAuth } from "../utils/useAuth";
 
 function SearchResults() {
   const router = useRouter();
@@ -48,7 +48,8 @@ function SearchResults() {
 }
 
 export default function Search() {
-  useRedirectToHome(<SummonSplashScreen />);
+  const { isLoading } = useAuth();
+  if (isLoading) return <SummonSplashScreen />;
 
   return (
     <Layout>

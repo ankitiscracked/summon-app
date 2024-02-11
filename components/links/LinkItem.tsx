@@ -13,7 +13,7 @@ import { CommonActionsContext } from "../../utils/renderUtils";
 import { LinkItemData } from "../../utils/types/linkTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
 import { useAuth } from "../../utils/useAuth";
-import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import LinkActionsMenu from "../common/ItemDropdownMenu";
 import DeleteItemAlert from "../streams/DeleteItemAlert";
 import Favicon from "./Favicon";
 
@@ -105,12 +105,7 @@ export default function LinkItem({
         {/* link title and url */}
 
         <div className="flex flex-col space-y-1">
-          <a
-            href={link.url}
-            target="_blank"
-            rel="noreferrer"
-            className="flex flex-col justify-center space-y-1"
-          >
+          <div className="flex flex-col justify-center space-y-1">
             <span className="block break-words text-xs text-gray-800">
               {link.title ?? link.metadata?.title}
             </span>
@@ -119,7 +114,7 @@ export default function LinkItem({
                 {link.url}
               </span>
             )}
-          </a>
+          </div>
 
           {viewType === CARD_VIEW && (
             <div className="flex items-center space-x-8">
@@ -193,11 +188,11 @@ export default function LinkItem({
           }
         />
 
-        <ItemDropdownMenu
+        <LinkActionsMenu
           itemId={parentId ?? link.id}
           itemType="LINK"
           viewContext={viewContext}
-        ></ItemDropdownMenu>
+        ></LinkActionsMenu>
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import "../styles/globals.css";
 import "@fontsource-variable/figtree";
-import { ProvideAuth } from "../utils/useAuth";
+import { AuthProvider } from "../utils/useAuth";
 import { QueryClient, QueryClientProvider } from "react-query";
 
 const queryClient = new QueryClient({
@@ -13,12 +13,24 @@ const queryClient = new QueryClient({
   },
 });
 function MyApp({ Component, pageProps }) {
+  const getLayout = Component.getLayout;
+
   return (
-    <QueryClientProvider client={queryClient}>
-      <ProvideAuth>
-        <Component {...pageProps} />
-      </ProvideAuth>
-    </QueryClientProvider>
+    <>
+      {getLayout ? (
+        getLayout(
+          <QueryClientProvider client={queryClient}>
+            <Component {...pageProps} />
+          </QueryClientProvider>
+        )
+      ) : (
+        <QueryClientProvider client={queryClient}>
+          <AuthProvider>
+            <Component {...pageProps} />
+          </AuthProvider>
+        </QueryClientProvider>
+      )}
+    </>
   );
 }
 

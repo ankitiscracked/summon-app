@@ -16,6 +16,8 @@ export default function StreamContextProvider({
   const isItemSelected = (itemId: string) =>
     Boolean(selectedItems.find((item) => item.id === itemId));
 
+  console.log(selectedItems);
+
   return (
     <StreamContext.Provider
       value={{

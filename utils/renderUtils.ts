@@ -150,6 +150,30 @@ export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
   return { data, error, fetchNextPage, hasNextPage, isFetching };
 };
 
+export const useInfinitePublicApiQuery = <Type extends { nextPage: number }>(
+  cacheKey: QueryKey,
+  apiPath: string,
+  enabled = true
+) => {
+  const { data, error, fetchNextPage, hasNextPage, isFetching } =
+    useInfiniteQuery(
+      cacheKey,
+      async ({ pageParam = 1 }) => {
+        const response = await axios.get(
+          `${SUMMON_API_BASE}/${apiPath}/?pageNumber=${pageParam}`
+        );
+        return response.data as Type;
+      },
+      {
+        getNextPageParam: (lastPage, pages) => lastPage.nextPage,
+        enabled: enabled,
+        retry: false,
+      }
+    );
+
+  return { data, error, fetchNextPage, hasNextPage, isFetching };
+};
+
 export const useApiQuery = <Type>(
   cacheKey: QueryKey,
   urlPath: string,

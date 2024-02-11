@@ -12,7 +12,7 @@ import StreamDialog from "../streams/StreamDialog";
 import LinkMixDialog from "./LinkMixDialog";
 import { LINK } from "../../utils/constants";
 
-export default function ItemDropdownMenu({
+export default function LinkActionsMenu({
   renderDirection = "left",
   itemId,
   itemType,
@@ -110,7 +110,7 @@ export default function ItemDropdownMenu({
 
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className="invisible rounded-md bg-white group-hover:visible">
+      <DropdownMenu.Trigger className="invisible rounded-md group-hover:visible">
         <DotsHorizontalIcon aria-label="Link actions"></DotsHorizontalIcon>
       </DropdownMenu.Trigger>
 
@@ -119,12 +119,9 @@ export default function ItemDropdownMenu({
           side={renderDirection}
           className="flex flex-col rounded-md bg-white p-1 opacity-100 shadow-lg shadow-gray-300"
         >
-          <InboxActionItem />
-          <ActionItem title="Add a reminder" action={addReminder} />
           <PinActionItem />
           <AddToStreamAction />
           <AddToLinkMixAction />
-          <ActionItem title="Delete" action={() => deleteLink.mutate(itemId)} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

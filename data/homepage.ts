@@ -23,7 +23,7 @@ export const featureShowcase = [
     image: `${process.cwd()}/public/Summon_Homepage.jpeg`,
   },
   {
-    header: "Your browsing sessions are much more than opened tabs",
+    header: "Your browsing sessions are much more than just tabs",
     synopsis:
       "A browsing session is an important snapshot of your cognitive and emotional activity. It should be a reusable artifact. It shouldn't be lost. It should be resumed any time. And most importantly, you should be able to share it with anyone.",
     details: [
@@ -39,14 +39,25 @@ export const featureShowcase = [
     header: "Inside you, there exist multitudes",
     synopsis:
       "Social media timelines have become an archaic idea. You have multiple personalities that need different spaces of expression. Stream are those spaces. An stream provide you the ability to capture links, image links, web snippets or your ongoing thoughts around a single theme. And you can have any number of them.",
-    details: [""],
+    details: [
+      "Streams are designed to materialize your stream of consciousness",
+      "Quickest way is to drop anyhting in the telegram bot. If on browser, use the extension",
+      "Add a short note to anything. Annotate the world.",
+      "Use telegram bot /commands to fetch recently summoned items",
+      "Publish the stream to the world when you are ready",
+    ],
     image: `${process.cwd()}/public/Summon_Homepage.jpeg`,
   },
   {
-    header: "Remixes aren't limited to only music",
+    header: "It's time to remix everything",
     synopsis:
       "Just like you can make a spotify playlist and share with anyone, why can't you do the same with anything with the same ease. Remix links for art, fashion, gadgets, places, food or just about anything. Annoate them with your thoughts and share with the world.",
-    details: [""],
+    details: [
+      "Mix seemingly unrelated web resources under a common theme",
+      "Annotate the links with your thoughts",
+      "Move links between mixes",
+      "Publish the mix to the world",
+    ],
     image: `${process.cwd()}/public/Summon_Homepage.jpeg`,
   },
 ];

@@ -15,7 +15,7 @@ import { CommonActionsContext } from "../../utils/renderUtils";
 import { SessionItemData } from "../../utils/types/sessionTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
 import { useAuth } from "../../utils/useAuth";
-import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import LinkActionsMenu from "../common/ItemDropdownMenu";
 import DeleteItemAlert from "../streams/DeleteItemAlert";
 import LinkBundleDialog from "./LinkBundleDialog";
 import SessionResumingMessage from "./SessionResumingMessage";
@@ -244,12 +244,6 @@ export default function SessionItem({
             </button>
           }
         />
-        <ItemDropdownMenu
-          renderDirection="left"
-          itemId={parentId ?? session.id}
-          itemType="SESSION"
-          viewContext={viewContext}
-        ></ItemDropdownMenu>
 
         <button className="group/resume rounded-lg border border-blue-200 p-1 hover:bg-blue-500 ">
           <ResumeIcon

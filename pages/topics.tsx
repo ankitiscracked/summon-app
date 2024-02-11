@@ -3,12 +3,11 @@ import Link from "next/link";
 import { useContext } from "react";
 import { useQuery } from "react-query";
 import Layout from "../components/Layout";
+import SummonSplashScreen from "../components/common/SummonSplashScreen";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
-import { useRedirectToHome } from "../utils/hooks";
 import { UserPreferenceContext } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
 
 function TopicsResult() {
   const { user } = useAuth();
@@ -75,7 +74,8 @@ function TopicsResult() {
 }
 
 export default function Topics() {
-  useRedirectToHome(<SummonSplashScreen />);
+  const { isLoading } = useAuth();
+  if (isLoading) return <SummonSplashScreen />;
 
   return (
     <Layout>

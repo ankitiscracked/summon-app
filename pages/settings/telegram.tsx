@@ -3,12 +3,11 @@ import { useState } from "react";
 import { useQueryClient } from "react-query";
 import TelegramLoginButton, { TelegramUser } from "telegram-login-button";
 import Layout from "../../components/Layout";
+import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import SettingsNavLayout from "../../components/settings/SettingsNavLayout";
 import { SUMMON_API_BASE } from "../../utils/constants";
-import { useRedirectToHome } from "../../utils/hooks";
 import { useApiQuery } from "../../utils/renderUtils";
 import { useAuth } from "../../utils/useAuth";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 
 function SettingsLoadingMessage({ message }: { message: string }) {
   return (
@@ -25,19 +24,19 @@ function SettingsLoadingMessage({ message }: { message: string }) {
 }
 
 export default function TelegramConnection() {
-  const { user } = useAuth();
-  useRedirectToHome(<SummonSplashScreen />);
+  const { isLoading, user } = useAuth();
+  if (isLoading) return <SummonSplashScreen />;
 
   const qc = useQueryClient();
   const [isSaving, setIsSaving] = useState(false);
 
-  const { isLoading, error, data } = useApiQuery<[]>(
-    "telegram_users",
-    "/telegram_users",
-    {
-      options: { retry: false },
-    }
-  );
+  const {
+    isLoading: isFetching,
+    error,
+    data,
+  } = useApiQuery<[]>("telegram_users", "/telegram_users", {
+    options: { retry: false },
+  });
 
   async function saveTelegramUser(telgramUser: TelegramUser) {
     const paylaod = {
@@ -68,12 +67,11 @@ export default function TelegramConnection() {
     }
   }
 
-  if (isLoading) {
+  if (isFetching) {
     return <SettingsLoadingMessage message="Checking telegram connection" />;
   }
 
   if (error) {
-    console.log(error);
     return (
       <>
         {error.response.status === 404 ? (

@@ -10,7 +10,7 @@ import {
 import { createPortal } from "react-dom";
 import { CARD_VIEW, HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
-import ItemDropdownMenu from "../common/ItemDropdownMenu";
+import LinkActionsMenu from "../common/ItemDropdownMenu";
 import SessionResumeProgress from "./SessionResumeProgress";
 import { InboxItem } from "../../utils/types/commonTypes";
 import { Session } from "../../utils/types/sessionTypes";
@@ -106,12 +106,12 @@ export default function InboxSessionItem({
               className="text-blue-500 group-hover:text-white"
             />
           </button>
-          <ItemDropdownMenu
+          <LinkActionsMenu
             renderDirection="bottom"
             itemId={inboxItem.id}
             itemType="SESSION"
             viewContext="INBOX_TAB"
-          ></ItemDropdownMenu>
+          ></LinkActionsMenu>
         </div>
       </div>
 

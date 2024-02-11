@@ -41,18 +41,3 @@ export const useDeleteCollection = (
 
   return { isSubmitting, open, setOpen, deleteCollection };
 };
-
-export const useRedirectToHome = (splashScreen: ReactElement) => {
-  const router = useRouter();
-  const { isLoading, user } = useAuth();
-
-  if (isLoading) {
-    return splashScreen;
-  }
-
-  if (!user) {
-    router.push("/");
-  }
-
-  return { user };
-};

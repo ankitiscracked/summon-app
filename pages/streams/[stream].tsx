@@ -4,18 +4,16 @@ import LoadingMessage from "../../components/messages/LoadingMessage";
 import QuickNotePopover from "../../components/streams/QuickNotePopover";
 import { useInfiniteApiQuery } from "../../utils/renderUtils";
 
+import { Link2Icon } from "@radix-ui/react-icons";
 import axios from "axios";
-import _ from "lodash";
 import { useEffect, useRef, useState } from "react";
+import InfiniteScroll from "react-infinite-scroll-component";
 import SummonSplashScreen from "../../components/common/SummonSplashScreen";
 import StreamContextProvider from "../../components/streams/StreamContextProvider";
+import { StreamsItemsGrid } from "../../components/streams/StreamItemsGrid";
 import { SUMMON_API_BASE } from "../../utils/constants";
-import { useRedirectToHome } from "../../utils/hooks";
 import { Stream } from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
-import InfiniteScroll from "react-infinite-scroll-component";
-import { StreamsItemsGrid } from "../../components/streams/StreamItemsGrid";
-import { Link2Icon } from "@radix-ui/react-icons";
 
 function PublishContainer({ stream }: { stream: Stream }) {
   const { user } = useAuth();
@@ -53,7 +51,7 @@ function PublishContainer({ stream }: { stream: Stream }) {
             }`}
             target="_blank"
             rel="noreferrer"
-            className="hidden text-sm text-blue-700 lg:visible"
+            className="text-sm text-blue-700 max-sm:hidden lg:visible"
           >
             Visit public link
           </a>
@@ -159,7 +157,8 @@ function SingleStreamResult({ streamId }: { streamId: string }) {
 }
 
 export default function SingleStream() {
-  useRedirectToHome(<SummonSplashScreen />);
+  const { isLoading } = useAuth();
+  if (isLoading) return <SummonSplashScreen />;
 
   const router = useRouter();
   const streamId = router.query.stream as string;

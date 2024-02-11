@@ -10,7 +10,6 @@ import LinkMixContextProvider from "../../components/linkmixes/LinkMixContextPro
 import LoadingMessage from "../../components/messages/LoadingMessage";
 import GridItem from "../../components/search/GridItem";
 import { SUMMON_API_BASE } from "../../utils/constants";
-import { useRedirectToHome } from "../../utils/hooks";
 import { useInfiniteApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
@@ -180,7 +179,8 @@ function SingleMixResult() {
 }
 
 export default function SingleLinkMix() {
-  useRedirectToHome(<SummonSplashScreen />);
+  const { isLoading } = useAuth();
+  if (isLoading) return <SummonSplashScreen />;
 
   return (
     <Layout>

@@ -8,9 +8,8 @@ import PublicHeader from "../../../components/common/PublicHeader";
 import ErrorMessage from "../../../components/messages/ErrorMessage";
 import LoadingMessage from "../../../components/messages/LoadingMessage";
 import { PublicStreamItemsGrid } from "../../../components/streams/PublicStreamItemsGrid";
-import StreamContextProvider from "../../../components/streams/StreamContextProvider";
 import { queryKeys } from "../../../utils/constants";
-import { useInfiniteApiQuery } from "../../../utils/renderUtils";
+import { useInfinitePublicApiQuery } from "../../../utils/renderUtils";
 import { Stream, StreamItem } from "../../../utils/types/streamTypes";
 
 function PublicStreamHeader({ title }: { title: string }) {
@@ -59,7 +58,7 @@ export default function SinglePublicStream() {
   };
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
-    useInfiniteApiQuery<Stream & { nextPage: number }>(
+    useInfinitePublicApiQuery<Stream & { nextPage: number }>(
       queryKeys.PUBLIC_STREAM,
       `public/streams/${streamId}`,
       !!router.query.stream
@@ -93,50 +92,54 @@ export default function SinglePublicStream() {
   }
 
   return (
-    <>
-      <PublicHeader />
-      <div className="m-4 lg:m-8">
-        <PublicStreamHeader title={title}></PublicStreamHeader>
-        <StreamContextProvider streamId="">
-          {perDayItems && (
-            <>
-              <InfiniteScroll
-                dataLength={data.pages.length || 0}
-                next={fetchNextPage}
-                hasMore={hasNextPage}
-                loader={
-                  <div className="mt-4 flex justify-center text-gray-500">
-                    <span>Loading more ...</span>
-                  </div>
-                }
-                scrollThreshold={0.8}
-                endMessage={
-                  <div className="flex justify-center">
-                    <span className="mt-8 text-lg font-semibold text-amber-900/50">
-                      {`You've seen all the items`}
-                    </span>
-                  </div>
-                }
-              >
-                <div className="mt-4 flex flex-col space-y-12">
-                  {perDayItems.map((group, index) => (
-                    <div key={index} className="flex flex-col space-y-4">
-                      <span className="font-semibold text-gray-700">
-                        {group.date}
-                      </span>
-                      <PublicStreamItemsGrid
-                        items={group.items}
-                        lgColumns="lg:columns-5"
-                        ref={lastItemRef}
-                      />
-                    </div>
-                  ))}
+    <div className="m-4 lg:m-8">
+      <PublicStreamHeader title={title}></PublicStreamHeader>
+      {perDayItems && (
+        <>
+          <InfiniteScroll
+            dataLength={data.pages.length || 0}
+            next={fetchNextPage}
+            hasMore={hasNextPage}
+            loader={
+              <div className="mt-4 flex justify-center text-gray-500">
+                <span>Loading more ...</span>
+              </div>
+            }
+            scrollThreshold={0.8}
+            endMessage={
+              <div className="flex justify-center">
+                <span className="mt-8 text-lg font-semibold text-amber-900/50">
+                  {`You've seen all the items`}
+                </span>
+              </div>
+            }
+          >
+            <div className="mt-4 flex flex-col space-y-12">
+              {perDayItems.map((group, index) => (
+                <div key={index} className="flex flex-col space-y-4">
+                  <span className="font-semibold text-gray-700">
+                    {group.date}
+                  </span>
+                  <PublicStreamItemsGrid
+                    items={group.items}
+                    lgColumns="lg:columns-5"
+                    ref={lastItemRef}
+                  />
                 </div>
-              </InfiniteScroll>
-            </>
-          )}
-        </StreamContextProvider>
-      </div>
-    </>
+              ))}
+            </div>
+          </InfiniteScroll>
+        </>
+      )}
+    </div>
   );
 }
+
+SinglePublicStream.getLayout = function getLayout(page) {
+  return (
+    <>
+      <PublicHeader />
+      {page}
+    </>
+  );
+};
