@@ -6,39 +6,57 @@ import PublicHeader from "../common/PublicHeader";
 
 import summonDashboardImage from "../../public/summon_dashboard.jpg";
 import Head from "next/head";
+import { DoubleArrowRightIcon } from "@radix-ui/react-icons";
 
 function WhySummon() {
   return (
-    <div className="mt-8 flex flex-col space-y-2 rounded-md border border-amber-800 bg-amber-50 p-4 text-sm font-semibold text-amber-900 lg:mt-20 lg:rounded-xl lg:py-8 lg:px-32 lg:text-base">
-      <p>
+    <div className="mt-8 flex flex-col space-y-2 rounded-md border border-amber-800 bg-amber-50 p-4 text-sm text-amber-900 lg:mt-20 lg:rounded-xl lg:py-8 lg:px-32 lg:text-xl">
+      <span>
         Most curation tools only foucs on the curation part but not enough on
         the searching part.
-      </p>
-      <p>
+      </span>
+      <span>
         We end up collecting a lot of things only to be overwhelmed by it but
         resorting back to uncurated browsing.
-      </p>
-      <p>Summon is painstakingly desing to solve the search problem.</p>
+      </span>
+      <span>Summon is painstakingly desing to solve the search problem.</span>
     </div>
   );
 }
 
 function FeatureCard({ direction, feature }) {
   return (
-    <div className="mt-8 flex w-full rounded-md border border-orange-200 max-sm:flex-col lg:mt-32 lg:space-x-8 lg:rounded-lg">
+    <div className="mt-8 flex w-full items-center max-sm:flex-col lg:mt-32 lg:space-x-4">
       <Image
-        className="lg:w-1/2"
+        className="h-[90%] rounded-md lg:w-1/2
+        lg:rounded-lg"
         src={summonDashboardImage}
         alt="Feature image"
       />
 
-      <div className="flex flex-col space-y-2 p-4 lg:flex-1 lg:pt-8">
-        <span className="text-xl font-semibold text-amber-800 lg:text-4xl">
-          {feature.header}
-        </span>
-        <span className="text-sm text-gray-500 lg:text-base">
-          {feature.description}
-        </span>
+      <div className="flex flex-col p-4 lg:w-1/2 lg:flex-1 lg:p-8">
+        <div className="flex flex-col gap-4">
+          <span className="block text-xl font-semibold text-amber-800 lg:text-4xl">
+            {feature.header}
+          </span>
+          <span className="block text-sm text-gray-500 lg:text-base">
+            {feature.synopsis}
+          </span>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-4 lg:mt-12">
+          {feature.details?.map((detail, index) => (
+            <div
+              className="flex w-fit items-center space-x-4 rounded-md bg-orange-50 px-4 py-2"
+              key={index}
+            >
+              <DoubleArrowRightIcon />
+              <span className="block text-sm text-orange-800 lg:text-lg">
+                {detail}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -59,9 +77,12 @@ export default function LandingPage() {
 
       <div className="mx-8 flex flex-col items-center lg:mx-24">
         <div className="mt-8 flex flex-col items-center lg:mt-24 lg:flex-row lg:space-x-8">
-          <div className="flex flex-col items-center justify-center lg:w-1/2">
+          <div className="flex flex-col max-sm:items-center lg:w-1/2">
             <span className="inline-block font-serif text-3xl font-bold text-amber-900 lg:text-5xl">
-              Curating stuff has never been more fun
+              Curating stuff and expressing yourself
+            </span>
+            <span className="mt-4 block w-max rounded-md bg-amber-50 px-4 py-2 text-xl font-bold italic text-amber-900 lg:text-4xl">
+              has never been more fun
             </span>
 
             <span className="mt-2 inline-block text-sm text-gray-500 lg:text-base">
@@ -71,7 +92,7 @@ export default function LandingPage() {
 
             <button
               onClick={() => auth.logIn()}
-              className="mt-8 mb-4 rounded-md bg-orange-100 px-4 py-1 font-semibold text-amber-800 outline-none hover:bg-amber-800 hover:text-white lg:mt-8"
+              className="mt-8 mb-4 w-max place-self-center rounded-md bg-orange-100 px-4 py-1 font-semibold text-amber-800 outline-none hover:bg-amber-800 hover:text-white lg:mt-8"
             >
               Login with Google
             </button>
@@ -80,7 +101,7 @@ export default function LandingPage() {
           <Image
             src={summonDashboardImage}
             alt="Summon Homepage Banner"
-            className="rounded-2xl lg:w-1/2"
+            className="rounded-md lg:w-1/2 lg:rounded-2xl"
           />
         </div>
 
@@ -94,14 +115,16 @@ export default function LandingPage() {
           />
         ))}
 
-        <div className="mx-auto mt-12 flex flex-wrap justify-center gap-4 lg:mt-24">
+        <div className="mt-12 flex w-full flex-wrap justify-around gap-4 lg:mt-24">
           {moreFeatures.map((feature, i) => (
             <div
-              className="w-64 rounded-md border border-orange-200 bg-amber-50 p-2 text-center"
+              className="flex h-fit w-64 flex-col space-y-2 rounded-md border border-orange-200 bg-amber-50 p-4"
               key={i}
             >
-              <p className="font-semibold text-amber-800">another feature</p>
-              <p className="text-sm text-gray-600">smol feature description</p>
+              <span className="font-semibold text-amber-800">
+                {feature.title}
+              </span>
+              <span className="text-sm text-gray-600">{feature.caption}</span>
             </div>
           ))}
         </div>
