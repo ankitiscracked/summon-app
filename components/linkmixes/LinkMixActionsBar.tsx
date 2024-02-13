@@ -22,7 +22,7 @@ export default function LinkMixActionBar() {
 
   async function deleteLinks() {
     try {
-      await axios.delete(`${SUMMON_API_BASE}/linkmixes/${linkMixId}`, {
+      await axios.delete(`${SUMMON_API_BASE}/linkmixes/${linkMixId}/links`, {
         headers: { idToken: await user.getIdToken() },
         data: { linkIds: selectedLinkIds },
       });

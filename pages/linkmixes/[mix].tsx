@@ -85,7 +85,7 @@ function Header({ mix }: { mix: LinkMix }) {
 
   useEffect(() => {
     if (mix) {
-      const randomLinkImageUrl = _.sample(mix.links).metadata?.image;
+      const randomLinkImageUrl = _.sample(mix.links)?.metadata?.image;
       setHeaderImageUrl(randomLinkImageUrl);
     }
   }, [mix]);

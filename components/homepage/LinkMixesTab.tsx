@@ -42,8 +42,8 @@ function MixCard({ mix }: { mix: LinkMix }) {
             <span className="text-xs text-gray-500">{mix.description}</span>
           )}
           {mix.totalLinks > 0 ? (
-            <span className="text-[10px] text-gray-500">
-              ${mix.totalLinks} links
+            <span className="text-[10px] text-gray-600 lg:text-sm">
+              {mix.totalLinks} links
             </span>
           ) : (
             <span className="text-xs italic text-gray-500">

@@ -25,7 +25,7 @@ function GridCheckbox({ link }: { link: Link }) {
 
   const router = useRouter();
 
-  if (router.route.includes("linkMixes")) {
+  if (router.route.includes("linkmixes")) {
     isItemSelected = isLinkSelected;
     setSelectedItems = setSelectedLinkIds;
   }
@@ -35,7 +35,7 @@ function GridCheckbox({ link }: { link: Link }) {
       <div
         className={`${
           isItemSelected(link.id) ? "block" : "hidden group-hover:block"
-        }`}
+        } absolute bottom-2 right-2`}
       >
         <Checkbox.Root
           checked={isItemSelected(link.id)}
@@ -70,7 +70,7 @@ export default function GridItem({
       return <TwitterItem link={link} />;
     } else
       return (
-        <div className="group">
+        <div className="group relative">
           <a
             href={link.url}
             target="_blank"
