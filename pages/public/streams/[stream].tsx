@@ -29,7 +29,7 @@ function PublicStreamHeader({ title }: { title: string }) {
   );
 }
 
-export default function SinglePublicStream() {
+export default function PublicSingleStream() {
   const router = useRouter();
   const streamId = router.query.stream as string;
   const [title, setTitle] = useState<string>();
@@ -135,7 +135,7 @@ export default function SinglePublicStream() {
   );
 }
 
-SinglePublicStream.getLayout = function getLayout(page) {
+PublicSingleStream.getLayout = function getLayout(page) {
   return (
     <>
       <PublicHeader />

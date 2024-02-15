@@ -13,6 +13,7 @@ import { SUMMON_API_BASE } from "../../utils/constants";
 import { useInfiniteApiQuery } from "../../utils/renderUtils";
 import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
+import LinkmixLinkItem from "../../components/linkmixes/LinkmixLinkItem";
 
 function PublishContainer({ mix }: { mix: LinkMix }) {
   const { user } = useAuth();
@@ -85,8 +86,11 @@ function Header({ mix }: { mix: LinkMix }) {
 
   useEffect(() => {
     if (mix) {
-      const randomLinkImageUrl = _.sample(mix.links)?.metadata?.image;
-      setHeaderImageUrl(randomLinkImageUrl);
+      const linksWithImage = mix.links.filter(
+        (link) => !_.isEmpty(link?.metadata?.image)
+      );
+      const coverImageUrl = _.sample(linksWithImage)?.metadata?.image;
+      setHeaderImageUrl(coverImageUrl);
     }
   }, [mix]);
 
@@ -112,16 +116,14 @@ function Header({ mix }: { mix: LinkMix }) {
   );
 }
 
-function SingleMixResult() {
+function SingleMixResult({ mixId }: { mixId: string }) {
   const { user } = useAuth();
-  const router = useRouter();
-  const mixId = router.query.mix as string;
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteApiQuery<LinkMix & { nextPage: number }>(
-      ["linkMix", mixId],
+      ["linkmix", mixId],
       `linkMixes/${mixId}`,
-      !!router.query.mix && !!user
+      !!mixId && !!user
     );
 
   if (isFetching && !data) {
@@ -166,7 +168,7 @@ function SingleMixResult() {
                   .flatMap((page) => page.links)
                   ?.map((link) => (
                     <div key={link.id} className="break-inside-avoid-column">
-                      <GridItem item={link} showDescription={true} />
+                      <LinkmixLinkItem link={link} showDescription={true} />
                     </div>
                   ))}
               </div>
@@ -180,12 +182,14 @@ function SingleMixResult() {
 
 export default function SingleLinkMix() {
   const { isLoading } = useAuth();
+  const router = useRouter();
+  const mixId = router.query.mix as string;
   if (isLoading) return <SummonSplashScreen />;
 
   return (
     <Layout>
-      <LinkMixContextProvider>
-        <SingleMixResult />
+      <LinkMixContextProvider mixId={mixId}>
+        <SingleMixResult mixId={mixId} />
       </LinkMixContextProvider>
     </Layout>
   );

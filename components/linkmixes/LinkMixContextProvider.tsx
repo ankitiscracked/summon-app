@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { LinkMixContext } from "../../utils/appUtils";
 import LinkMixActionBar from "./LinkMixActionsBar";
 
-export default function LinkMixContextProvider({ children }) {
+export default function LinkMixContextProvider({ mixId, children }) {
   const [selectedLinkIds, setSelectedLinkIds] = useState<string[]>([]);
 
   const isLinkSelected = (linkId: string) =>
@@ -13,6 +13,7 @@ export default function LinkMixContextProvider({ children }) {
   return (
     <LinkMixContext.Provider
       value={{
+        mixId: mixId,
         selectedLinkIds: selectedLinkIds,
         setSelectedLinkIds: setSelectedLinkIds,
         isLinkSelected: isLinkSelected,

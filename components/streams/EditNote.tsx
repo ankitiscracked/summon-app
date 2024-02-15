@@ -15,15 +15,15 @@ import { useAuth } from "../../utils/useAuth";
 export default function EditNotePopover({
   trigger,
   chunks,
-  streamId,
+  collectionId,
   itemType,
   itemId,
   setEditing,
 }: {
   trigger: ReactElement;
   chunks: string[];
-  streamId: string;
-  itemType: "LINK" | "IMAGE" | "SNIPPET";
+  collectionId: string;
+  itemType: "LINK" | "IMAGE" | "SNIPPET" | "LINKMIX_LINK";
   itemId: string;
   setEditing: Dispatch<SetStateAction<boolean>>;
 }) {
@@ -35,15 +35,27 @@ export default function EditNotePopover({
 
   async function updateNote() {
     try {
-      await axios.patch(
-        `${SUMMON_API_BASE}/streams/${streamId}/note/${itemId}`,
-        { itemType: itemType, note: { chunks: updatedNote.split("\n") } },
-        { headers: { idToken: await user.getIdToken() } }
-      );
+      if (itemType === "LINKMIX_LINK") {
+        await axios.patch(
+          `${SUMMON_API_BASE}/linkmixes/${collectionId}/note/${itemId}`,
+          { note: { chunks: updatedNote.split("\n") } },
+          { headers: { idToken: await user.getIdToken() } }
+        );
+      } else {
+        await axios.patch(
+          `${SUMMON_API_BASE}/streams/${collectionId}/note/${itemId}`,
+          { itemType: itemType, note: { chunks: updatedNote.split("\n") } },
+          { headers: { idToken: await user.getIdToken() } }
+        );
+      }
+
       setOpen(false);
       setEditing(false);
       setSuccessToastMessage("Note has been updated");
-      qc.invalidateQueries(["stream", streamId]);
+      qc.invalidateQueries([
+        itemType === "LINKMIX_LINK" ? "linkmix" : "stream",
+        collectionId,
+      ]);
     } catch (error) {
       console.log(error);
     }

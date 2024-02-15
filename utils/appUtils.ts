@@ -14,6 +14,7 @@ export const checkHttpUrl = (text: string) => {
 };
 
 export const LinkMixContext = createContext<{
+  mixId: string;
   selectedLinkIds: string[];
   setSelectedLinkIds: Dispatch<SetStateAction<string[]>>;
   isLinkSelected: (linkId: string) => boolean;

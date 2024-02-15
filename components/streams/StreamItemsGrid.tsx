@@ -132,7 +132,7 @@ const ImageItem = forwardRef(
             )
           }
           chunks={chunks}
-          streamId={streamId}
+          collectionId={streamId}
           itemType="IMAGE"
           itemId={image.id}
           setEditing={setEditing}
@@ -206,7 +206,7 @@ const SnippetItem = forwardRef(
             )
           }
           chunks={chunks}
-          streamId={streamId}
+          collectionId={streamId}
           itemType="SNIPPET"
           itemId={snippet.id}
           setEditing={setEditing}
@@ -275,7 +275,7 @@ const LinkItem = forwardRef(
             )
           }
           chunks={chunks}
-          streamId={streamId}
+          collectionId={streamId}
           itemType="LINK"
           itemId={link.id}
           setEditing={setEditing}

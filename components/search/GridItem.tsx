@@ -1,49 +1,31 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
-import { useRouter } from "next/router";
-import { Dispatch, SetStateAction, useContext } from "react";
-import { TwitterTweetEmbed } from "react-twitter-embed";
-import { LinkMixContext } from "../../utils/appUtils";
+import { useContext } from "react";
 import { LinkMixLink } from "../../utils/linkmixTypes";
+import { CommonActionsContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
 import SummonImage from "../common/SummonImage";
-
-function TwitterItem({ link }: { link: Link }) {
-  const split = link.url.split("/");
-  const tweetId = split[split.length - 1];
-  return (
-    <TwitterTweetEmbed tweetId={tweetId} options={{ hideConversation: true }} />
-  );
-}
+import TwitterItem from "../common/TwitterItem";
 
 function GridCheckbox({ link }: { link: Link }) {
-  const { isLinkSelected, setSelectedLinkIds } = useContext(LinkMixContext);
-
-  let isItemSelected: (itemId: string) => boolean;
-  let setSelectedItems: Dispatch<SetStateAction<string[]>>;
-
-  const router = useRouter();
-
-  if (router.route.includes("linkmixes")) {
-    isItemSelected = isLinkSelected;
-    setSelectedItems = setSelectedLinkIds;
-  }
+  const { isItemSelected, setSelectedItemsAction } =
+    useContext(CommonActionsContext);
 
   return (
     <>
       <div
         className={`${
-          isItemSelected(link.id) ? "block" : "hidden group-hover:block"
+          isItemSelected(link) ? "block" : "hidden group-hover:block"
         } absolute bottom-2 right-2`}
       >
         <Checkbox.Root
-          checked={isItemSelected(link.id)}
+          checked={isItemSelected(link)}
           onCheckedChange={(checked) => {
             checked
-              ? setSelectedItems((items) => [...items, link.id])
-              : setSelectedItems((items) =>
-                  items.filter((item) => item !== link.id)
+              ? setSelectedItemsAction((items) => [...items, link])
+              : setSelectedItemsAction((items) =>
+                  items.filter((item) => item !== link)
                 );
           }}
           className="flex h-4 w-4 items-center justify-center rounded-sm border-2 border-gray-600"
