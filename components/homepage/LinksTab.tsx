@@ -4,7 +4,7 @@ import {
   getItemsGroupedAndSortedByMonths,
   useInfiniteApiQuery,
 } from "../../utils/renderUtils";
-import { HomepageLinksResult, Link } from "../../utils/types/linkTypes";
+import { PagedLinks, Link } from "../../utils/types/linkTypes";
 import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
 import { queryKeys } from "../../utils/constants";
@@ -22,15 +22,15 @@ export default function LinksTab() {
   >();
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
-    useInfiniteApiQuery<HomepageLinksResult>(
+    useInfiniteApiQuery<PagedLinks>(
       queryKeys.HOMEPAGE_LINKS,
-      "links/homepage",
+      "links/paged",
       !!user
     );
 
   useEffect(() => {
     if (data) {
-      const links = data.pages.flatMap((page) => page.timed);
+      const links = data.pages.flatMap((page) => page.links);
       const monthBasedLinks = getItemsGroupedAndSortedByMonths(links);
       setMonthBasedLinks(monthBasedLinks);
     }

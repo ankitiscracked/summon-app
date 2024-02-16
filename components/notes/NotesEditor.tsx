@@ -97,7 +97,7 @@ export default function NotesEditor({ linkId }: { linkId?: string }) {
       setIsNoteSaving(true);
       const note = { note: value, linkId: linkId };
       await axios.post(`${SUMMON_API_BASE}/notes`, note, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
       setIsNoteSaving(false);
       alert("Note saved");

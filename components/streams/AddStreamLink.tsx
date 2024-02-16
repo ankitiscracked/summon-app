@@ -43,7 +43,7 @@ export default function AddStreamLink({ streamId }: { streamId: string }) {
       };
       if (!isEmpty(title)) paylaod.link.title = title;
       await axios.put(`${SUMMON_API_BASE}/streams/${streamId}`, paylaod, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
       queryClient.invalidateQueries(["stream", streamId]);
     } catch (error) {

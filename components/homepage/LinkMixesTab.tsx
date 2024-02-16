@@ -1,4 +1,3 @@
-import { EyeClosedIcon } from "@radix-ui/react-icons";
 import _ from "lodash";
 import Link from "next/link";
 import { useContext } from "react";
@@ -115,26 +114,37 @@ export default function LinkMixesTab() {
               </section>
             </div>
           ) : (
-            <div className="flex h-[100vh] flex-col items-center justify-center">
+            <div className="mt-32` flex flex-col items-start px-32 ">
               <span className="block text-xl font-semibold text-amber-700">
-                You haven&apos;t created any link mixes yet
+                {`You don't have any link mix yet`}
               </span>
-              <EyeClosedIcon className="h-32 w-32 text-amber-900/60" />
-              <span className="mt-4 text-sm font-normal text-amber-900/60">
-                You can create a link mix by selecting existing{" "}
-                <Link href={"links"} className="font-semibold text-blue-500">
-                  links
-                </Link>{" "}
-                or by creating one while saving a new link from the{" "}
-                <a
-                  href="https://chrome.google.com/webstore/detail/summon-web-extension/hipmnjjhemkdolbgomcokmliedadkocn"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-4 font-semibold text-blue-500"
-                >
-                  extension
-                </a>
-              </span>
+
+              <span className="text-gray-700">{`Here's how to get started`}</span>
+
+              <div className="mt-8 flex flex-col gap-8">
+                <div>
+                  <span className="block w-max rounded-sm bg-orange-50 p-1 font-semibold text-amber-800">
+                    1. Use the extension
+                  </span>
+                  <span className="mt-4 text-sm text-gray-700">
+                    While saving any link, search for any existing link mix from
+                    the select box or create a new one with the enter search
+                    query
+                  </span>
+                </div>
+
+                <div>
+                  <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+                    2. Use the telegram bot
+                  </span>
+                </div>
+
+                <div>
+                  <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+                    3. Use the menu option for a link
+                  </span>
+                </div>
+              </div>
             </div>
           )}
         </>

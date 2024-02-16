@@ -18,7 +18,7 @@ function TagsResult() {
     "tags",
     async () => {
       const response = await axios.get(`${url}/tags/grouped`, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
       return response.data;
     },

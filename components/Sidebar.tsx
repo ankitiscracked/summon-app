@@ -1,8 +1,5 @@
-import { MusicalNoteIcon } from "@heroicons/react/24/outline";
 import { DoubleArrowLeftIcon } from "@radix-ui/react-icons";
-import Link from "next/link";
 import { useContext } from "react";
-import { ErrorBoundary } from "react-error-boundary";
 import { useQueryClient } from "react-query";
 import { SIDEBAR_VISIBLE } from "../utils/constants";
 import {
@@ -10,7 +7,6 @@ import {
   useUserPreferenceMutation,
 } from "../utils/renderUtils";
 import { useAuth } from "../utils/useAuth";
-import Fallback from "./common/Fallback";
 import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
 
@@ -31,7 +27,7 @@ export default function Sidebar({ setUserPreferences }) {
             {user && user.displayName}
           </p>
           <button
-            className="rounded-md p-2 hover:bg-slate-200"
+            className="group rounded-md p-2 hover:bg-amber-800"
             onClick={() => {
               setUserPreferences({ ...userPreferences, sidebarVisible: false });
               updateUserPreference.mutate({
@@ -40,17 +36,12 @@ export default function Sidebar({ setUserPreferences }) {
               });
             }}
           >
-            <DoubleArrowLeftIcon />
+            <DoubleArrowLeftIcon className="group-hover:text-white" />
           </button>
         </div>
         <div className="mt-4 flex flex-col space-y-2">
-          <ErrorBoundary FallbackComponent={Fallback}>
-            <TopTags />
-          </ErrorBoundary>
-
-          <ErrorBoundary FallbackComponent={Fallback}>
-            <TopTopics />
-          </ErrorBoundary>
+          <TopTags />
+          <TopTopics />
         </div>
       </div>
       <div></div>

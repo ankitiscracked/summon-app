@@ -43,7 +43,7 @@ export default function LinkItem({
         `${SUMMON_API_BASE}/analytics/actions`,
         itemActionPayload,
         {
-          headers: { idToken: await user.getIdToken(true) },
+          headers: { idToken: await user.getIdToken() },
         }
       );
     } catch (error) {

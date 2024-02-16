@@ -128,8 +128,7 @@ export type LinkMixesResult = {
   recent: LinkMix[];
 };
 
-export interface HomepageLinksResult {
-  pinned: Link[];
-  timed: Link[];
+export interface PagedLinks {
+  links: Link[];
   nextPage: number;
 }

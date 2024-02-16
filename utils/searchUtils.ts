@@ -27,7 +27,7 @@ const loadLinksIndex = async (user: User) => {
     id: "summon-links-index",
   });
   const links = await axios.get(`${SUMMON_API_BASE}/links`, {
-    headers: { idToken: await user.getIdToken(true) },
+    headers: { idToken: await user.getIdToken() },
   });
   await insertMultiple(linksIndex, links.data);
 };
@@ -42,7 +42,7 @@ const loadSessionsIndex = async (user: User) => {
     id: "summon-sessions-index",
   });
   const sessions = await axios.get(`${SUMMON_API_BASE}/sess`, {
-    headers: { idToken: await user.getIdToken(true) },
+    headers: { idToken: await user.getIdToken() },
   });
   await insertMultiple(sessionsIndex, sessions.data);
 };
@@ -57,7 +57,7 @@ const loadTopicsIndex = async (user: User) => {
     id: "summon-topics-index",
   });
   const topics = await axios.get(`${SUMMON_API_BASE}/topics`, {
-    headers: { idToken: await user.getIdToken(true) },
+    headers: { idToken: await user.getIdToken() },
   });
   await insertMultiple(topicsIndex, topics.data);
 };
@@ -72,7 +72,7 @@ const loadTagsIndex = async (user: User) => {
     id: "summon-tags-index",
   });
   const tags = await axios.get(`${SUMMON_API_BASE}/tags`, {
-    headers: { idToken: await user.getIdToken(true) },
+    headers: { idToken: await user.getIdToken() },
   });
   await insertMultiple(tagsIndex, tags.data);
 };
@@ -87,7 +87,7 @@ const loadLinkMixesIndex = async (user: User) => {
     id: "summon-linkmixes-index",
   });
   const linkMixes = await axios.get(`${SUMMON_API_BASE}/linkmixes`, {
-    headers: { idToken: await user.getIdToken(true) },
+    headers: { idToken: await user.getIdToken() },
   });
 
   await insertMultiple(linkMixesIndex, linkMixes.data);
@@ -104,7 +104,7 @@ const loadStreamsIndex = async (user: User) => {
   });
 
   const streams = await axios.get(`${SUMMON_API_BASE}/streams`, {
-    headers: { idToken: await user.getIdToken(true) },
+    headers: { idToken: await user.getIdToken() },
   });
 
   await insertMultiple(streamsIndex, streams.data);

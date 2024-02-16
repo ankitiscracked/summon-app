@@ -21,7 +21,7 @@ export default function SelectedItemsMenu({
       `${SUMMON_API_BASE}/links/copied`,
       { linkIds: links.map((link) => link.id) },
       {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       }
     );
     alert("Links copied to the clipboard");

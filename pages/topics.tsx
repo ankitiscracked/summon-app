@@ -19,7 +19,7 @@ function TopicsResult() {
     async () => {
       const response = await axios.get(`${url}/topics/grouped`, {
         headers: {
-          idToken: await user.getIdToken(true),
+          idToken: await user.getIdToken(),
         },
       });
       return response.data;

@@ -64,7 +64,7 @@ export default function SessionItem({
         `${SUMMON_API_BASE}/analytics/actions`,
         itemActionPayload,
         {
-          headers: { idToken: await user.getIdToken(true) },
+          headers: { idToken: await user.getIdToken() },
         }
       );
     } catch (error) {

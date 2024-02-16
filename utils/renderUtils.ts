@@ -196,20 +196,20 @@ export const useApiQuery = <Type>(
         if (method === "GET") {
           response = await axios.get(`${SUMMON_API_BASE}${urlPath}`, {
             params: misc.payload,
-            headers: { idToken: await user.getIdToken(true) },
+            headers: { idToken: await user.getIdToken() },
           });
         } else {
           response = await axios.post(
             `${SUMMON_API_BASE}${urlPath}`,
             misc.payload,
             {
-              headers: { idToken: await user.getIdToken(true) },
+              headers: { idToken: await user.getIdToken() },
             }
           );
         }
       } else {
         response = await axios.get(`${SUMMON_API_BASE}${urlPath}`, {
-          headers: { idToken: await user.getIdToken(true) },
+          headers: { idToken: await user.getIdToken() },
         });
       }
       return response.data;
@@ -253,7 +253,7 @@ export const useInboxMutation = (
           itemType: itemType,
           unread: true,
         },
-        { headers: { idToken: await user.getIdToken(true) } }
+        { headers: { idToken: await user.getIdToken() } }
       );
     },
     onSuccess: () => {
@@ -265,7 +265,7 @@ export const useInboxMutation = (
   const removeFromInbox = useMutation({
     mutationFn: async () => {
       axios.delete(`${SUMMON_API_BASE}/inbox?itemId=${itemId}`, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
     onSuccess: () => {
@@ -292,7 +292,7 @@ export const useBulkAddToInboxMutation = () => {
         {
           items: inboxItems,
         },
-        { headers: { idToken: await user.getIdToken(true) } }
+        { headers: { idToken: await user.getIdToken() } }
       );
     },
     onSuccess: () => {
@@ -304,7 +304,7 @@ export const useBulkAddToInboxMutation = () => {
     mutationFn: async (items: InboxItem[]) => {
       axios.delete(`${SUMMON_API_BASE}/inbox/bulk`, {
         data: { itemIds: items.map((item) => item.id) },
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
     onSuccess: () => {
@@ -326,7 +326,7 @@ export const usePinMutation = (queryClient, itemId, itemType) => {
           itemId: itemId,
           itemType: itemType,
         },
-        { headers: { idToken: await user.getIdToken(true) } }
+        { headers: { idToken: await user.getIdToken() } }
       );
     },
     onSuccess: () => {
@@ -342,7 +342,7 @@ export const usePinMutation = (queryClient, itemId, itemType) => {
       axios.delete(
         `${SUMMON_API_BASE}/pins?itemId=${itemId}&itemType=${itemType}`,
         {
-          headers: { idToken: await user.getIdToken(true) },
+          headers: { idToken: await user.getIdToken() },
         }
       );
     },
@@ -364,7 +364,7 @@ export const useUserPreferenceMutation = (queryClient: QueryClient) => {
       await axios.post(
         `${SUMMON_API_BASE}/user/preferences`,
         { name: preference.name, value: preference.value },
-        { headers: { idToken: await user.getIdToken(true) } }
+        { headers: { idToken: await user.getIdToken() } }
       );
     },
     onError: (error) => {
@@ -382,7 +382,7 @@ export const useLinkMutation = (queryClient: QueryClient) => {
   const saveLink = useMutation({
     mutationFn: async (link: LinkPayload) => {
       axios.post(`${SUMMON_API_BASE}/links`, link, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
     onSuccess: () => {
@@ -393,7 +393,7 @@ export const useLinkMutation = (queryClient: QueryClient) => {
   const updateLink = useMutation({
     mutationFn: async (link: UpdateLinkPayload) => {
       axios.put(`${SUMMON_API_BASE}/links`, link, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
     onSuccess: () => {
@@ -417,7 +417,7 @@ export const useLinkMutation = (queryClient: QueryClient) => {
 };
 
 const getHeaders = async (user: User) => ({
-  headers: { idToken: await user.getIdToken(true) },
+  headers: { idToken: await user.getIdToken() },
 });
 
 export const useLinkMixMutation = () => {
@@ -426,7 +426,7 @@ export const useLinkMixMutation = () => {
   const saveLinkMix = useMutation({
     mutationFn: async (linkMix: any) => {
       axios.post(`${SUMMON_API_BASE}/linkMixes`, linkMix, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
     onSuccess: () => {
@@ -437,7 +437,7 @@ export const useLinkMixMutation = () => {
   const updateLinkMix = useMutation({
     mutationFn: async (linkMix: any) => {
       axios.put(`${SUMMON_API_BASE}/linkMixes`, linkMix, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
     onSuccess: () => {
@@ -453,7 +453,7 @@ export const useSessionMutation = (queryClient: QueryClient) => {
   const updateSession = useMutation({
     mutationFn: async (session: UpdateSessionPayload) => {
       axios.put(`${SUMMON_API_BASE}/sess`, session, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
     onSuccess: () => {
@@ -469,7 +469,7 @@ export const useNoteMutation = () => {
   const addNote = useMutation({
     mutationFn: async (note: any) => {
       axios.put(`${SUMMON_API_BASE}/notes`, note, {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       });
     },
   });

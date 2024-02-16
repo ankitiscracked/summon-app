@@ -156,7 +156,7 @@ export default function QuickNoteForm({
       note: formData.note as Note,
     };
     await axios.post(`${SUMMON_API_BASE}/streams`, paylaod, {
-      headers: { idToken: await user.getIdToken(true) },
+      headers: { idToken: await user.getIdToken() },
     });
   }
 
@@ -175,7 +175,7 @@ export default function QuickNoteForm({
       `${SUMMON_API_BASE}/streams/${formData.stream.id}`,
       paylaod,
       {
-        headers: { idToken: await user.getIdToken(true) },
+        headers: { idToken: await user.getIdToken() },
       }
     );
 

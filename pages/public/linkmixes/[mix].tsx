@@ -1,48 +1,12 @@
-import _ from "lodash";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import PublicHeader from "../../../components/common/PublicHeader";
-import SummonImage from "../../../components/common/SummonImage";
+import LinkMixHeader from "../../../components/linkmixes/LinkMixHeader";
 import PublicLinkmixLinkItem from "../../../components/linkmixes/PublicLinkmixLinkItem";
 import ErrorMessage from "../../../components/messages/ErrorMessage";
 import LoadingMessage from "../../../components/messages/LoadingMessage";
 import { useInfinitePublicApiQuery } from "../../../utils/renderUtils";
 import { LinkMix } from "../../../utils/types/linkTypes";
-
-function Header({ mix }: { mix: LinkMix }) {
-  const [headerImageUrl, setHeaderImageUrl] = useState<string>();
-
-  useEffect(() => {
-    if (mix) {
-      const linksWithImage = mix.links.filter(
-        (link) => !_.isEmpty(link?.metadata?.image)
-      );
-      const coverImageUrl = _.sample(linksWithImage)?.metadata?.image;
-      setHeaderImageUrl(coverImageUrl);
-    }
-  }, [mix]);
-
-  return (
-    <div className="flex w-3/4 justify-between rounded-lg border border-amber-600 bg-amber-50 shadow-sm">
-      <div className="flex w-[40%] flex-col px-4 pt-2 lg:p-4">
-        <div className="flex-1">
-          <p className="text-lg font-bold text-amber-800 lg:text-3xl">
-            {mix.title}
-          </p>
-          <p className="mt-4 text-gray-500">{mix.description}</p>
-        </div>
-      </div>
-      <div className="w-[60%]">
-        <SummonImage
-          imageUrl={headerImageUrl}
-          aspectRatio={16 / 9}
-          rounded="rounded-r-md"
-        />
-      </div>
-    </div>
-  );
-}
 
 function SingleMixResult({ mixId }: { mixId: string }) {
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
@@ -64,7 +28,7 @@ function SingleMixResult({ mixId }: { mixId: string }) {
     <>
       {data && (
         <div className="flex flex-col items-center p-4 lg:py-16">
-          <Header mix={data.pages[0]} />
+          <LinkMixHeader mix={data.pages[0]} isPublic={true} />
 
           <div className="mt-8 w-[90%] lg:mt-12">
             <h3 className="tex-lg font-bold text-amber-800 lg:text-xl">

@@ -122,7 +122,7 @@ export default function LinkDialog({
         const result = await axios.get(
           `${SUMMON_API_BASE}/links/metadata?url=${urlFromClipboard}`,
           {
-            headers: { idToken: await user.getIdToken(true) },
+            headers: { idToken: await user.getIdToken() },
           }
         );
 

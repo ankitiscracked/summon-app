@@ -27,22 +27,20 @@ export default function Header({
 
   return (
     <div className="flex items-center justify-between bg-amber-800 p-2">
-      {userPreferences && !userPreferences.sidebarVisible && (
-        <div className="flex items-center justify-end lg:ml-8 ">
-          <button
-            onClick={() => {
-              setUserPreferences({ ...userPreferences, sidebarVisible: true });
-              updateUserPreference.mutate({
-                name: SIDEBAR_VISIBLE,
-                value: true,
-              });
-            }}
-            className="flex items-center justify-center rounded-md p-2 text-center hover:bg-slate-200"
-          >
-            <DoubleArrowRightIcon className="h-4 w-4 text-white" />
-          </button>
-        </div>
-      )}
+      <div className="flex items-center justify-end lg:ml-8 ">
+        <button
+          onClick={() => {
+            setUserPreferences({ ...userPreferences, sidebarVisible: true });
+            updateUserPreference.mutate({
+              name: SIDEBAR_VISIBLE,
+              value: true,
+            });
+          }}
+          className="group flex items-center justify-center rounded-md p-2 text-center hover:bg-amber-50"
+        >
+          <DoubleArrowRightIcon className="h-4 w-4 text-white group-hover:text-amber-800" />
+        </button>
+      </div>
 
       <div className="mr-16  hidden flex-1 items-center justify-center font-sans lg:flex">
         <Link href="/">
@@ -77,16 +75,6 @@ export default function Header({
             </span>
           </div>
         </button>
-
-        <LinkDialog
-          trigger={
-            <Dialog.Trigger asChild>
-              <button className="ml-4 flex h-6 items-center rounded-2xl bg-orange-100 px-4 py-1 text-sm text-amber-700 focus:outline-none">
-                Add Link
-              </button>
-            </Dialog.Trigger>
-          }
-        />
       </div>
       <Link href="/" className="text-xl font-bold text-white sm:hidden">
         Summon

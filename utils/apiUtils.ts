@@ -11,7 +11,7 @@ export const getAllTopics = async (inputValue: string, user: User) => {
   try {
     const response = await axios.get(
       `${SUMMON_API_BASE}/topics?query=${inputValue}`,
-      { headers: { idToken: await user.getIdToken(true) } }
+      { headers: { idToken: await user.getIdToken() } }
     );
     if (response.status >= 200 && response.status <= 209) {
       const topics = response.data as string[];
@@ -30,7 +30,7 @@ export const getAllTags = async (inputValue: string, user: User) => {
   try {
     const response = await axios.get(
       `${SUMMON_API_BASE}/tags?query=${inputValue}`,
-      { headers: { idToken: await user.getIdToken(true) } }
+      { headers: { idToken: await user.getIdToken() } }
     );
     if (response.status >= 200 && response.status <= 209) {
       const tags = response.data as string[];
@@ -49,7 +49,7 @@ export const getAllStreams = async (inputValue: string, user: User) => {
   try {
     const response = await axios.get(
       `${SUMMON_API_BASE}/streams?query=${inputValue}`,
-      { headers: { idToken: await user.getIdToken(true) } }
+      { headers: { idToken: await user.getIdToken() } }
     );
     if (response.status >= 200 && response.status <= 209) {
       options = response.data as SelectStream[];
@@ -72,7 +72,7 @@ export const getAllItemOptions = async (
   try {
     const response = await axios.get(
       `${SUMMON_API_BASE}/${apiPath}?query=${query}`,
-      { headers: { idToken: await user.getIdToken(true) } }
+      { headers: { idToken: await user.getIdToken() } }
     );
     options = response.data;
   } catch (error) {
