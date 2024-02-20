@@ -1,5 +1,6 @@
 import { User } from "firebase/auth";
 import { Dispatch, SetStateAction } from "react";
+import { ItemViewType } from "./commonTypes";
 
 export interface AuthState {
   isLoading: boolean;
@@ -9,7 +10,7 @@ export interface AuthState {
 }
 
 export interface UserPreference {
-  searchResultItemView?: "LIST" | "CARD" | "GRID";
+  searchResultItemView?: ItemViewType;
   sidebarVisible?: boolean;
-  homepageItemView?: "LIST" | "CARD";
+  homepageItemView?: ItemViewType;
 }

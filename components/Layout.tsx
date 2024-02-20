@@ -9,18 +9,15 @@ import HelpDropdown from "./common/HelpDropdown";
 import Header from "./Header";
 import Sidebar from "./Sidebar";
 
+import Head from "next/head";
 import { useLoadSearchIndexes } from "../utils/searchUtils";
 import { UserPreference } from "../utils/types/authTypes";
 import { LinkOrSessionArray } from "../utils/types/commonTypes";
 import { Link } from "../utils/types/linkTypes";
 import { Session } from "../utils/types/sessionTypes";
-import ItemsActionBar from "./common/ItemsActionBar";
 import LinkDialog from "./common/LinkDialog";
-import NotesDialog from "./common/NotesDialog";
 import SessionDialog from "./common/SessionDialog";
 import Toast from "./common/Toast";
-import _ from "lodash";
-import Head from "next/head";
 
 export default function Layout({ children }) {
   const [openCommandPallette, setOpenCommandPallette] = useState(false);
@@ -93,17 +90,6 @@ export default function Layout({ children }) {
               session={editedSession}
               setEditedSession={setEditedSession}
             />
-
-            {linkForNotes && (
-              <NotesDialog
-                link={linkForNotes}
-                setEditedLink={setLinkForNotes}
-              />
-            )}
-
-            {!_.isEmpty(selectedItems) && (
-              <ItemsActionBar items={selectedItems} />
-            )}
 
             <Toast
               open={!!successToastMessage || !!failedToastMessage}

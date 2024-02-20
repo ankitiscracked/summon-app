@@ -1,55 +1,15 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon, TrashIcon } from "@radix-ui/react-icons";
-import axios from "axios";
 import Link from "next/link";
 import { useContext } from "react";
-import {
-  CARD_VIEW,
-  LINK,
-  SUMMON_API_BASE,
-  queryKeys,
-} from "../../utils/constants";
-import { CommonActionsContext } from "../../utils/renderUtils";
+import { LinkActionsContext } from "../../utils/appUtils";
+import { CARD_VIEW, LINK, queryKeys } from "../../utils/constants";
 import { LinkItemData } from "../../utils/types/linkTypes";
-import { ItemAction } from "../../utils/types/userActionTypes";
-import { useAuth } from "../../utils/useAuth";
-import LinkActionsMenu from "../common/ItemDropdownMenu";
 import DeleteItemAlert from "../streams/DeleteItemAlert";
 import Favicon from "./Favicon";
 
-export default function LinkItem({
-  link,
-  padding,
-  parentId,
-  viewContext,
-  setEditedLink,
-  viewType,
-  setLinkForNotes,
-}: LinkItemData) {
-  const { user } = useAuth();
-  const { setSelectedItemsAction, isItemSelected } =
-    useContext(CommonActionsContext);
-
-  async function logLinkOpenAction() {
-    const itemActionPayload: ItemAction = {
-      itemId: link.id,
-      itemType: LINK,
-      actionType: "OPENED",
-      appComponent: "RECENTS_TAB",
-    };
-
-    try {
-      await axios.post(
-        `${SUMMON_API_BASE}/analytics/actions`,
-        itemActionPayload,
-        {
-          headers: { idToken: await user.getIdToken() },
-        }
-      );
-    } catch (error) {
-      console.log("Error occured while logging the item action", error);
-    }
-  }
+export default function LinkItem({ link, padding, viewType }: LinkItemData) {
+  const { setSelectedLinkIds, isLinkSelected } = useContext(LinkActionsContext);
 
   return (
     <div
@@ -71,17 +31,17 @@ export default function LinkItem({
         <div>
           <div
             className={`${
-              isItemSelected(link) ? "block" : "hidden group-hover:block"
+              isLinkSelected(link.id) ? "block" : "hidden group-hover:block"
             }`}
           >
             <Checkbox.Root
-              checked={isItemSelected(link)}
+              checked={isLinkSelected(link.id)}
               onCheckedChange={(checked) => {
                 if (checked) {
-                  setSelectedItemsAction((items) => [...items, link]);
+                  setSelectedLinkIds((ids) => [...ids, link.id]);
                 } else {
-                  setSelectedItemsAction((items) =>
-                    items.filter((item) => item.id !== link.id)
+                  setSelectedLinkIds((ids) =>
+                    ids.filter((id) => id !== link.id)
                   );
                 }
               }}
@@ -95,7 +55,7 @@ export default function LinkItem({
 
           <div
             className={`${
-              isItemSelected(link) ? "hidden" : "h-4 w-4 group-hover:hidden"
+              isLinkSelected(link.id) ? "hidden" : "h-4 w-4 group-hover:hidden"
             }`}
           >
             <Favicon link={link} />
@@ -106,11 +66,11 @@ export default function LinkItem({
 
         <div className="flex flex-col space-y-1">
           <div className="flex flex-col justify-center space-y-1">
-            <span className="block break-words text-xs text-gray-800">
+            <span className="block break-words text-xs text-gray-800 lg:text-sm">
               {link.title ?? link.metadata?.title}
             </span>
             {viewType === CARD_VIEW && (
-              <span className="block break-all text-[11px] text-gray-500">
+              <span className="block break-all text-[11px] text-gray-500 lg:text-xs">
                 {link.url}
               </span>
             )}
@@ -187,12 +147,6 @@ export default function LinkItem({
             </button>
           }
         />
-
-        <LinkActionsMenu
-          itemId={parentId ?? link.id}
-          itemType="LINK"
-          viewContext={viewContext}
-        ></LinkActionsMenu>
       </div>
     </div>
   );

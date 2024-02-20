@@ -13,6 +13,18 @@ export const checkHttpUrl = (text: string) => {
   return givenURL.protocol === "http:" || givenURL.protocol === "https:";
 };
 
+export const LinkActionsContext = createContext<{
+  selectedLinkIds: string[];
+  setSelectedLinkIds: Dispatch<SetStateAction<string[]>>;
+  isLinkSelected: (linkId: string) => boolean;
+}>(null);
+
+export const SessionActionsContext = createContext<{
+  selectedSessionIds: string[];
+  setSelectedSessionIds: Dispatch<SetStateAction<string[]>>;
+  isSessionSelected: (sessionId: string) => boolean;
+}>(null);
+
 export const LinkMixContext = createContext<{
   mixId: string;
   selectedLinkIds: string[];

@@ -27,6 +27,8 @@ export type ViewContext =
   | "STREAM_PAGE"
   | "LINKMIX_PAGE";
 
+export type ItemViewType = "LIST" | "CARD" | "GRID";
+
 type RenderDirection = "top" | "right" | "bottom" | "left";
 export type MediaType = "IMAGE" | "VIDEO" | "AUDIO";
 

@@ -58,11 +58,7 @@ export default function Results({
                   key={item.id}
                   setSelectedItems={setSelectedItemsActioin}
                   isSelected={isItemSelected}
-                  setEditedLink={setEditedLinkAction}
-                  viewType={
-                    userPreferences && userPreferences[SEARCH_RESULT_ITEM_VIEW]
-                  }
-                  setLinkForNotes={setLinkForNotesAction}
+                  viewType={userPreferences?.searchResultItemView}
                 />
               ) : (
                 <SessionItem
@@ -71,10 +67,7 @@ export default function Results({
                   key={item.id}
                   setSelectedItems={setSelectedItemsActioin}
                   isSelected={isItemSelected}
-                  setEditedSession={setEditedSessionAction}
-                  viewType={
-                    userPreferences && userPreferences[SEARCH_RESULT_ITEM_VIEW]
-                  }
+                  viewType={userPreferences?.searchResultItemView}
                 />
               )
             )}

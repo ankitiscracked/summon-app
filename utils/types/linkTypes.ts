@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   ColoredTag,
   ItemType,
+  ItemViewType,
   MediaType,
   Note,
   NoteType,
@@ -51,13 +52,10 @@ export interface Links {
 export type LinkItemData = {
   link: Link;
   padding: number;
-  parentId?: string;
   viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
   isSelected?: (link: Link) => boolean;
-  setEditedLink?: EditedLinkAction;
-  viewType: string;
-  setLinkForNotes?: Dispatch<SetStateAction<Link>>;
+  viewType: ItemViewType;
 };
 
 export const LinkFormSchema = z.object({

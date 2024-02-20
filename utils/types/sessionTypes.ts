@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   ColoredTag,
   ItemType,
+  ItemViewType,
   PinItem,
   SelectSchema,
   TimeGroup,
@@ -58,12 +59,9 @@ export interface Sessions {
 export type SessionItemData = {
   session: Session;
   padding: number;
-  parentId?: string;
-  viewContext?: ViewContext;
   setSelectedItems?: SelectItemsAction;
   isSelected?: (session: Session) => boolean;
-  setEditedSession?: EditedSessionAction;
-  viewType: string;
+  viewType: ItemViewType;
 };
 
 export const UpdateSessionFormSchema = z.object({

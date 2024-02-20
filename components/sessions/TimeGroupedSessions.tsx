@@ -1,5 +1,4 @@
 import { useContext } from "react";
-import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
 import { Session } from "../../utils/types/sessionTypes";
 import {
@@ -33,7 +32,7 @@ export default function TimeGroupedSessions({
               key={session.id}
               setSelectedItems={setSelectedItems}
               isSelected={isSelected}
-              viewType={userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW]}
+              viewType={userPreferences?.homepageItemView}
             />
           ))}
         </div>

@@ -15,7 +15,6 @@ import { CommonActionsContext } from "../../utils/renderUtils";
 import { SessionItemData } from "../../utils/types/sessionTypes";
 import { ItemAction } from "../../utils/types/userActionTypes";
 import { useAuth } from "../../utils/useAuth";
-import LinkActionsMenu from "../common/ItemDropdownMenu";
 import DeleteItemAlert from "../streams/DeleteItemAlert";
 import LinkBundleDialog from "./LinkBundleDialog";
 import SessionResumingMessage from "./SessionResumingMessage";
@@ -25,9 +24,6 @@ import SessionItemHover from "./common/SessionItemHover";
 export default function SessionItem({
   session,
   padding,
-  parentId,
-  viewContext,
-  setEditedSession,
   viewType,
 }: SessionItemData) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
@@ -137,11 +133,8 @@ export default function SessionItem({
 
         {viewType === CARD_VIEW && (
           <div
-            className={`flex ${
-              viewContext === "SESSIONS_TAB"
-                ? "flex-row items-center space-x-2"
-                : "flex-col space-y-1 lg:space-y-4"
-            } pt-2`}
+            className="flex flex-col space-y-1 pt-2
+            lg:space-y-4"
           >
             {session.tabGroups && (
               <div className="flex items-center space-x-2">

@@ -12,7 +12,7 @@ import { useQueryClient } from "react-query";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllStreams } from "../../utils/apiUtils";
 import { SelectedStreamItem } from "../../utils/appUtils";
-import { SUMMON_API_BASE } from "../../utils/constants";
+import { SUMMON_API_BASE, queryKeys } from "../../utils/constants";
 import { CommonActionsContext } from "../../utils/renderUtils";
 import { ViewContext } from "../../utils/types/commonTypes";
 import { useAuth } from "../../utils/useAuth";
@@ -103,7 +103,7 @@ export default function StreamDialog({
         }
 
         setSuccessToastMessage("Link added to the stream");
-        queryClient.invalidateQueries(["homepage_links"]);
+        queryClient.invalidateQueries(queryKeys.HOMEPAGE_LINKS);
       }
       cleanup();
     } catch (error) {

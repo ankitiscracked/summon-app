@@ -1,5 +1,4 @@
 import { useContext, useState } from "react";
-import { HOMEPAGE_ITEM_VIEW } from "../../utils/constants";
 import { UserPreferenceContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
 import LinkItem from "./LinkItem";
@@ -11,7 +10,6 @@ export default function TimeGroupedLinks({
   links: Link[];
   heading: string;
 }) {
-  const [editedLink, setEditedLink] = useState<Link>();
   const userPreferences = useContext(UserPreferenceContext);
 
   return (
@@ -26,10 +24,7 @@ export default function TimeGroupedLinks({
                 padding={3}
                 key={link.id}
                 viewContext="LINKS_TAB"
-                setEditedLink={setEditedLink}
-                viewType={
-                  userPreferences && userPreferences[HOMEPAGE_ITEM_VIEW]
-                }
+                viewType={userPreferences?.homepageItemView}
               />
             ))}
           </div>

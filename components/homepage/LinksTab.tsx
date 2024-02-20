@@ -1,16 +1,17 @@
+import _ from "lodash";
 import { useEffect, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
+import { queryKeys } from "../../utils/constants";
 import {
   getItemsGroupedAndSortedByMonths,
   useInfiniteApiQuery,
 } from "../../utils/renderUtils";
-import { PagedLinks, Link } from "../../utils/types/linkTypes";
+import { Link, PagedLinks } from "../../utils/types/linkTypes";
+import { useAuth } from "../../utils/useAuth";
+import LinkActionsContextProvider from "../links/LinkActionsContextProvier";
 import TimeGroupedLinks from "../links/TimeGroupedLinks";
 import ErrorMessage from "../messages/ErrorMessage";
-import { queryKeys } from "../../utils/constants";
 import LoadingMessage from "../messages/LoadingMessage";
-import _ from "lodash";
-import { useAuth } from "../../utils/useAuth";
 
 export default function LinksTab() {
   const { user } = useAuth();
@@ -45,27 +46,25 @@ export default function LinksTab() {
   }
 
   return (
-    <>
+    <LinkActionsContextProvider>
       {monthBasedLinks && (
-        <>
-          <InfiniteScroll
-            dataLength={data.pages.length || 0}
-            next={fetchNextPage}
-            hasMore={hasNextPage}
-            loader={<h4>Loading...</h4>}
-          >
-            <div className="mt-4 flex flex-col space-y-8">
-              {monthBasedLinks.map((group, index) => (
-                <TimeGroupedLinks
-                  heading={group.month}
-                  links={group.items}
-                  key={index}
-                />
-              ))}
-            </div>
-          </InfiniteScroll>
-        </>
+        <InfiniteScroll
+          dataLength={data.pages.length || 0}
+          next={fetchNextPage}
+          hasMore={hasNextPage}
+          loader={<h4>Loading...</h4>}
+        >
+          <div className="mt-4 flex flex-col space-y-8">
+            {monthBasedLinks.map((group, index) => (
+              <TimeGroupedLinks
+                heading={group.month}
+                links={group.items}
+                key={index}
+              />
+            ))}
+          </div>
+        </InfiniteScroll>
       )}
-    </>
+    </LinkActionsContextProvider>
   );
 }

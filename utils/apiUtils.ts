@@ -48,7 +48,7 @@ export const getAllStreams = async (inputValue: string, user: User) => {
 
   try {
     const response = await axios.get(
-      `${SUMMON_API_BASE}/streams?query=${inputValue}`,
+      `${SUMMON_API_BASE}/streams/options?query=${inputValue}`,
       { headers: { idToken: await user.getIdToken() } }
     );
     if (response.status >= 200 && response.status <= 209) {
