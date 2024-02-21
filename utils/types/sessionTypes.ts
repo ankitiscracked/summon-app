@@ -32,6 +32,7 @@ export interface LinkBundle {
 export interface Session {
   id: string;
   title: string;
+  description: { chunks: string[] };
   tags?: ColoredTag[];
   note?: string;
   miscLinks?: SessionLink[];
@@ -81,9 +82,7 @@ export interface UpdateSessionPayload {
   title: string;
   tags?: string[];
 }
-
-export interface HomepageSessionsResult {
-  pinned: Session[];
-  timed: Session[];
-  nextPage: number;
+export interface PagedSessions {
+  sessions: Session[];
+  nextPage: number | null;
 }

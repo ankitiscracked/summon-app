@@ -7,14 +7,11 @@ import {
 } from "../../utils/renderUtils";
 import { LinkOrSessionArray } from "../../utils/types/commonTypes";
 import { Link } from "../../utils/types/linkTypes";
-import {
-  HomepageSessionsResult,
-  Session,
-} from "../../utils/types/sessionTypes";
+import { PagedSessions, Session } from "../../utils/types/sessionTypes";
+import { useAuth } from "../../utils/useAuth";
 import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import TimeGroupedSessions from "../sessions/TimeGroupedSessions";
-import { useAuth } from "../../utils/useAuth";
 
 export default function SessionsTab() {
   const { user } = useAuth();
@@ -33,15 +30,15 @@ export default function SessionsTab() {
   };
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
-    useInfiniteApiQuery<HomepageSessionsResult>(
+    useInfiniteApiQuery<PagedSessions>(
       queryKeys.HOMEPAGE_SESSIONS,
-      "sess/homepage",
+      "sess/paged",
       !!user
     );
 
   useEffect(() => {
     if (data) {
-      const sessions = data.pages.flatMap((page) => page.timed);
+      const sessions = data.pages.flatMap((page) => page.sessions);
       const monthBasedLinks =
         getItemsGroupedAndSortedByMonths<Session>(sessions);
       setMonthBasedSessions(monthBasedLinks);

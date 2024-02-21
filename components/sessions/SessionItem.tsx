@@ -134,7 +134,7 @@ export default function SessionItem({
         {viewType === CARD_VIEW && (
           <div
             className="flex flex-col space-y-1 pt-2
-            lg:space-y-4"
+            lg:space-y-2"
           >
             {session.tabGroups && (
               <div className="flex items-center space-x-2">
