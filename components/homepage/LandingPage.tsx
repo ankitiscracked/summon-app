@@ -4,7 +4,7 @@ import { useAuth } from "../../utils/useAuth";
 import PublicFooter from "../common/PublicFooter";
 import PublicHeader from "../common/PublicHeader";
 
-import summonDashboardImage from "../../public/summon_dashboard.jpg";
+import summonDashboardImage from "../../public/summon-dashboard.jpg";
 import Head from "next/head";
 import { DoubleArrowRightIcon } from "@radix-ui/react-icons";
 
@@ -12,14 +12,17 @@ function WhySummon() {
   return (
     <div className="mt-8 flex flex-col space-y-2 rounded-md border border-amber-800 bg-amber-50 p-4 text-sm text-amber-900 lg:mt-20 lg:rounded-xl lg:py-8 lg:px-32 lg:text-xl">
       <span>
-        Most curation tools only foucs on the curation part but not enough on
-        the searching part.
+        Most curation tools only solve for the curation part and leave the
+        expression part. Your only option is social media.
       </span>
       <span>
-        We end up collecting a lot of things only to be overwhelmed by it but
-        resorting back to uncurated browsing.
+        We end up accumulating so much only to be overwhelmed by it. Your
+        thoughts never see the light of the day.
       </span>
-      <span>Summon is painstakingly desing to solve the search problem.</span>
+      <span>
+        Summon is painstakingly designed to build your personal corner on the
+        internet.
+      </span>
     </div>
   );
 }
@@ -76,8 +79,8 @@ export default function LandingPage() {
       <PublicHeader />
 
       <div className="mx-8 flex flex-col items-center lg:mx-24">
-        <div className="mt-8 flex flex-col items-center lg:mt-24 lg:flex-row lg:space-x-8">
-          <div className="flex flex-col max-sm:items-center lg:w-1/2">
+        <div className="mt-8 flex flex-col items-center lg:mt-12 lg:flex-row lg:space-x-8">
+          <div className="flex flex-col max-sm:items-center lg:w-[45%]">
             <span className="inline-block font-serif text-3xl font-bold text-amber-900 lg:text-5xl">
               Curating stuff and expressing yourself
             </span>
@@ -101,7 +104,7 @@ export default function LandingPage() {
           <Image
             src={summonDashboardImage}
             alt="Summon Homepage Banner"
-            className="rounded-md lg:w-1/2 lg:rounded-2xl"
+            className="rounded-md lg:w-[55%] lg:rounded-2xl"
           />
         </div>
 

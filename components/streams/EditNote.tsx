@@ -38,7 +38,7 @@ export default function EditNotePopover({
       if (itemType === "LINKMIX_LINK") {
         await axios.patch(
           `${SUMMON_API_BASE}/linkmixes/${collectionId}/note/${itemId}`,
-          { note: { chunks: updatedNote.split("\n") } },
+          { chunks: updatedNote.split("\n") },
           { headers: { idToken: await user.getIdToken() } }
         );
       } else {

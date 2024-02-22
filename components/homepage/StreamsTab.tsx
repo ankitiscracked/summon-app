@@ -5,6 +5,57 @@ import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import DeleteItemAlert from "../streams/DeleteItemAlert";
 import { STREAM, queryKeys } from "../../utils/constants";
+import _ from "lodash";
+
+function EmptyState() {
+  return (
+    <div className="mt-32 flex flex-col items-start px-32 ">
+      <span className="text-lg font-semibold text-amber-900">
+        Here&#39;s how to get started with{" "}
+        <a
+          className="underline"
+          href="https://www.notion.so/What-are-streams-51922bce558742e0a459a1e160217e80?pvs=4"
+          target="_blank"
+          rel="noreferrer"
+        >
+          streams
+        </a>
+      </span>
+
+      <div className="mt-8 flex flex-col gap-8">
+        <div>
+          <span className="block w-max rounded-sm bg-orange-50 p-1 font-semibold text-amber-800">
+            1. Use the{" "}
+            <a
+              href="https://chrome.google.com/webstore/detail/summon-web-extension/hipmnjjhemkdolbgomcokmliedadkocn"
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+            >
+              extension
+            </a>
+          </span>
+          <span className="mt-4 text-sm text-gray-700">
+            While saving any link, search for any existing link mix from the
+            select box or create a new one with the enter search query
+          </span>
+        </div>
+
+        <div>
+          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+            2. Use the telegram bot
+          </span>
+        </div>
+
+        <div>
+          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+            3. While selecting links, use the option to add them to a link mix
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function StreamCard({ stream }: { stream: Stream }) {
   return (
@@ -76,7 +127,7 @@ export default function StreamsTab() {
 
   return (
     <>
-      {data && (
+      {data && !_.isEmpty(data.top) && !_.isEmpty(data.recent) ? (
         <div>
           <section className="mt-8">
             <span className="text-md font-semibold text-gray-800">
@@ -98,6 +149,8 @@ export default function StreamsTab() {
             </div>
           </section>
         </div>
+      ) : (
+        <EmptyState />
       )}
     </>
   );

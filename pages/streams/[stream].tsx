@@ -14,17 +14,18 @@ import { StreamsItemsGrid } from "../../components/streams/StreamItemsGrid";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { Stream } from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
+import { useQueryClient } from "react-query";
 
 function PublishContainer({ stream }: { stream: Stream }) {
   const { user } = useAuth();
+  const qc = useQueryClient();
 
   const [isPublishing, setIsPublishing] = useState(false);
-  const [publishedUuid, setpublishedUuid] = useState();
 
   async function publishStream(publish: boolean) {
     setIsPublishing(true);
     try {
-      const response = await axios.put(
+      await axios.put(
         `${SUMMON_API_BASE}/streams/${stream.id}/${
           publish ? "publish" : "unpublish"
         }`,
@@ -32,9 +33,7 @@ function PublishContainer({ stream }: { stream: Stream }) {
         { headers: { idToken: await user.getIdToken() } }
       );
 
-      publish
-        ? setpublishedUuid(response.data.publishedUuid)
-        : setpublishedUuid(null);
+      qc.invalidateQueries(["stream", stream.id]);
     } catch (error) {
       console.log(error);
     } finally {
@@ -42,13 +41,11 @@ function PublishContainer({ stream }: { stream: Stream }) {
     }
   }
   return (
-    <>
-      {publishedUuid || stream.published ? (
-        <div className="flex items-center gap-8">
+    <div className="flex items-center gap-8">
+      {stream.published && (
+        <>
           <a
-            href={`${window.location.origin}/public/streams/${
-              publishedUuid ?? stream.publishedUuid
-            }`}
+            href={`${window.location.origin}/public/streams/${stream.publishedUuid}`}
             target="_blank"
             rel="noreferrer"
             className="text-sm text-blue-700 max-sm:hidden lg:visible"
@@ -56,34 +53,32 @@ function PublishContainer({ stream }: { stream: Stream }) {
             Visit public link
           </a>
           <a
-            href={`${window.location.origin}/public/streams/${
-              publishedUuid ?? stream.publishedUuid
-            }`}
+            href={`${window.location.origin}/public/streams/${stream.publishedUuid}`}
             target="_blank"
             rel="noreferrer"
             className="hover:cursor-pointer lg:hidden"
           >
             <Link2Icon className="h-6 w-6 text-gray-600" />
           </a>
-
-          <button
-            disabled={isPublishing}
-            onClick={() => publishStream(false)}
-            className="flex h-min items-center rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
-          >
-            {isPublishing ? "Unpublishing..." : "Unpublish"}
-          </button>
-        </div>
-      ) : (
-        <button
-          disabled={isPublishing}
-          onClick={() => publishStream(true)}
-          className="flex h-min items-center rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
-        >
-          {isPublishing ? "Publishing..." : "Publish"}
-        </button>
+        </>
       )}
-    </>
+
+      <button
+        disabled={isPublishing}
+        onClick={() =>
+          stream.published ? publishStream(false) : publishStream(true)
+        }
+        className="flex h-min items-center rounded-md border bg-orange-50 px-2 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
+      >
+        {isPublishing
+          ? stream.published
+            ? "Unpublishing..."
+            : "Publishing..."
+          : stream.published
+          ? "Unpublish"
+          : "Publish"}
+      </button>
+    </div>
   );
 }
 

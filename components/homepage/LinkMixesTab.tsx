@@ -9,6 +9,56 @@ import ErrorMessage from "../messages/ErrorMessage";
 import LoadingMessage from "../messages/LoadingMessage";
 import DeleteItemAlert from "../streams/DeleteItemAlert";
 
+function EmptyState() {
+  return (
+    <div className="mt-32 flex flex-col items-start px-32 ">
+      <span className="text-lg font-semibold text-amber-900">
+        Here&#39;s how to get started with{" "}
+        <a
+          className="underline"
+          href="https://www.notion.so/What-are-link-mixes-4758b37bfb6447bf99f985f004ae8bf5?pvs=4"
+          target="_blank"
+          rel="noreferrer"
+        >
+          link mixes
+        </a>
+      </span>
+
+      <div className="mt-8 flex flex-col gap-8">
+        <div>
+          <span className="block w-max rounded-sm bg-orange-50 p-1 font-semibold text-amber-800">
+            1. Use the{" "}
+            <a
+              href="https://chrome.google.com/webstore/detail/summon-web-extension/hipmnjjhemkdolbgomcokmliedadkocn"
+              target="_blank"
+              rel="noreferrer"
+              className="underline"
+            >
+              extension
+            </a>
+          </span>
+          <span className="mt-4 text-sm text-gray-700">
+            While saving any link, search for any existing link mix from the
+            select box or create a new one with the enter search query
+          </span>
+        </div>
+
+        <div>
+          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+            2. Use the telegram bot
+          </span>
+        </div>
+
+        <div>
+          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+            3. While selecting links, use the option to add them to a link mix
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function MixCard({ mix }: { mix: LinkMix }) {
   const { data, error, isLoading } = useApiQuery<{ coverImageUrl: string }>(
     [`${mix.id}`, "cover_image"],
@@ -88,7 +138,7 @@ export default function LinkMixesTab() {
 
   const { data, error, isLoading } = useApiQuery<LinkMixesResult>(
     ["linkMixes"],
-    "/linkmixes/sections"
+    "/linkmixes/homepage"
   );
 
   if (isLoading) {
@@ -101,53 +151,18 @@ export default function LinkMixesTab() {
 
   return (
     <>
-      {data && (
-        <>
-          {!_.isEmpty(data?.top) && !_.isEmpty(data?.recent) ? (
-            <div>
-              <section className="mt-4 lg:mt-8">
-                <TopMixes mixes={data.top} />
-              </section>
+      {data && !_.isEmpty(data?.top) && !_.isEmpty(data?.recent) ? (
+        <div>
+          <section className="mt-4 lg:mt-8">
+            <TopMixes mixes={data.top} />
+          </section>
 
-              <section className="mt-8 lg:mt-16">
-                <RecentMixes mixes={data.recent} />
-              </section>
-            </div>
-          ) : (
-            <div className="mt-32` flex flex-col items-start px-32 ">
-              <span className="block text-xl font-semibold text-amber-700">
-                {`You don't have any link mix yet`}
-              </span>
-
-              <span className="text-gray-700">{`Here's how to get started`}</span>
-
-              <div className="mt-8 flex flex-col gap-8">
-                <div>
-                  <span className="block w-max rounded-sm bg-orange-50 p-1 font-semibold text-amber-800">
-                    1. Use the extension
-                  </span>
-                  <span className="mt-4 text-sm text-gray-700">
-                    While saving any link, search for any existing link mix from
-                    the select box or create a new one with the enter search
-                    query
-                  </span>
-                </div>
-
-                <div>
-                  <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
-                    2. Use the telegram bot
-                  </span>
-                </div>
-
-                <div>
-                  <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
-                    3. Use the menu option for a link
-                  </span>
-                </div>
-              </div>
-            </div>
-          )}
-        </>
+          <section className="mt-8 lg:mt-16">
+            <RecentMixes mixes={data.recent} />
+          </section>
+        </div>
+      ) : (
+        <EmptyState />
       )}
     </>
   );

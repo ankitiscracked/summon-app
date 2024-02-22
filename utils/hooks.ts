@@ -1,13 +1,12 @@
 import axios from "axios";
 import _ from "lodash";
-import { ReactElement, useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import { useQueryClient } from "react-query";
 import { itemTypeToApiBaseMap } from "./appUtils";
 import { SUMMON_API_BASE } from "./constants";
 import { CommonActionsContext } from "./renderUtils";
 import { ItemType } from "./types/commonTypes";
 import { useAuth } from "./useAuth";
-import { useRouter } from "next/router";
 
 export const useDeleteCollection = (
   id: string,

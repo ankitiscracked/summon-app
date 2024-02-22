@@ -48,10 +48,10 @@ export default function DeleteItemAlert({
         <AlertDialog.Overlay className="fixed inset-0 bg-gray-900 opacity-60" />
         <AlertDialog.Content className="fixed top-[50%] left-[50%] max-h-[85vh] w-[90vw] max-w-[500px] translate-x-[-50%] translate-y-[-50%] rounded-md bg-orange-50 p-[30px] shadow-md focus:outline-none">
           <AlertDialog.Title className="font-semi m-0 text-[17px] text-amber-900">
-            Just making sure someone dint put a gun to do this
+            Just making sure you are not held against a gun
           </AlertDialog.Title>
           <AlertDialog.Description className="mt-4 mb-5 text-[15px] leading-normal text-gray-500">
-            This will permanently delete all items in this stream
+            This will permanently delete this item
           </AlertDialog.Description>
           <div className="flex justify-end gap-[25px]">
             <AlertDialog.Cancel asChild>
