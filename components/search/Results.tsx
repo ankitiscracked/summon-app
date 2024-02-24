@@ -15,13 +15,8 @@ export default function Results({
 }: {
   results: Array<Link | Session>;
 }) {
-  const {
-    setLinkForNotesAction,
-    setEditedSessionAction,
-    setSelectedItemsAction: setSelectedItemsActioin,
-    setEditedLinkAction,
-    isItemSelected,
-  } = useContext(CommonActionsContext);
+  const { setSelectedItemsAction: setSelectedItemsActioin, isItemSelected } =
+    useContext(CommonActionsContext);
 
   const userPreferences = useContext(UserPreferenceContext);
 

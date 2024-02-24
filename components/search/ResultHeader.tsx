@@ -1,4 +1,3 @@
-import { HashtagIcon } from "@heroicons/react/24/outline";
 import {
   DashboardIcon,
   RowsIcon,
@@ -18,9 +17,21 @@ import {
   UserPreferenceContext,
   useUserPreferenceMutation,
 } from "../../utils/renderUtils";
-import { Filter } from "../../utils/types/queryTypes";
+import { useRouter } from "next/router";
+import _ from "lodash";
 
-export default function ResultHeader({ filters }: { filters: Filter[] }) {
+export default function ResultHeader() {
+  const router = useRouter();
+
+  let headerTitle: string;
+  if (router.query?.type === "TOPIC") headerTitle = "Links under";
+  else {
+    if (router.query?.itemType) {
+      const itemType = router.query.itemType as string;
+      headerTitle = `${_.capitalize(itemType.toLowerCase())}s under`;
+    } else headerTitle = "Links and Sessions under";
+  }
+
   const queryClient = useQueryClient();
   const { updateUserPreference } = useUserPreferenceMutation(queryClient);
   const { setUserPreferencesAction } = useContext(CommonActionsContext);
@@ -29,30 +40,15 @@ export default function ResultHeader({ filters }: { filters: Filter[] }) {
 
   return (
     <div className="flex justify-between">
-      {filters[0].type === "Topic" && (
-        <div className="flex items-center space-x-2">
-          <span className="text-2xl font-semibold text-gray-700">
-            Links under
-          </span>
-          <div className="flex items-center space-x-2 rounded-md bg-orange-100 px-3 py-0.5 text-amber-800">
-            <TargetIcon />
-            <p className="text-xl font-semibold">{filters[0].value.title}</p>
-          </div>
-        </div>
-      )}
+      <div className="flex items-center space-x-2">
+        <span className="text-2xl font-semibold text-gray-700">
+          {headerTitle}
+        </span>
+        <span className="rounded-md bg-orange-100 px-2 py-1 text-xl font-bold text-amber-800">
+          {router.query.value}
+        </span>
+      </div>
 
-      {filters[0].type === "Tag" && (
-        <div className="flex items-center space-x-2">
-          <span className="text-2xl font-semibold text-gray-700">
-            Links and Sessions under
-          </span>
-          <div className="flex items-center space-x-2 rounded-md bg-orange-100 px-3 py-0.5 text-amber-800">
-            <HashtagIcon />
-            <p className="text-xl font-semibold">{filters[0].value.title}</p>
-          </div>
-        </div>
-      )}
-      {/* {data && <Filters filterMetadata={data.filterMetadata} />} */}
       <div className="items-center space-x-4 rounded-md bg-[#F3F3F3] py-1 px-2">
         <button
           tabIndex={0}

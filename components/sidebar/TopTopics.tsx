@@ -39,12 +39,7 @@ export default function TopTopics() {
                           key={topic.id}
                         >
                           <Link
-                            href={`/search?filter=${encodeURIComponent(
-                              JSON.stringify({
-                                type: "Topic",
-                                value: { title: `${topic.title}` },
-                              })
-                            )}`}
+                            href={`/search?type=TOPIC&itemType=LINK&value=${topic.title}`}
                             className="rounded-md bg-blue-200 px-2 py-0.5 text-xs font-semibold"
                             style={{
                               backgroundColor: topic.bgColor,

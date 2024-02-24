@@ -11,7 +11,6 @@ import { useAuth } from "../utils/useAuth";
 
 function TopicsResult() {
   const { user } = useAuth();
-  const userPreferences = useContext(UserPreferenceContext);
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data } = useQuery(
@@ -49,12 +48,7 @@ function TopicsResult() {
                   {topicGroup.topics.map((topic) => (
                     <Link
                       key={topic.title}
-                      href={`/search?filter=${encodeURIComponent(
-                        JSON.stringify({
-                          type: "Topic",
-                          value: { title: `${topic.title}` },
-                        })
-                      )}`}
+                      href={`/search?type=TOPIC&itemType=LINK&value=${topic.title}`}
                       className="inline-block rounded-md bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-800"
                       style={{
                         backgroundColor: topic.bgColor,

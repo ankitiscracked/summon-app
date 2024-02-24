@@ -178,3 +178,8 @@ export interface Note {
   createdOn: number;
   updatedOn: number;
 }
+
+export interface PagedSearchResults {
+  items: Array<Link | Session>;
+  nextPage: number;
+}

@@ -36,12 +36,7 @@ export default function TopTags() {
                         className="rounded-sm px-2 py-0.5 hover:bg-slate-200"
                       >
                         <Link
-                          href={`/search?filter=${encodeURIComponent(
-                            JSON.stringify({
-                              type: "Tag",
-                              value: { title: `${tag.title}` },
-                            })
-                          )}`}
+                          href={`/search?type=TAG&value=${tag.title}`}
                           className={`rounded-md px-2 py-0.5 text-xs font-semibold`}
                           style={{
                             backgroundColor: tag.bgColor,

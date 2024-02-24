@@ -33,7 +33,7 @@ export interface Session {
   id: string;
   title: string;
   description: { chunks: string[] };
-  tags?: ColoredTag[];
+  tags?: string[];
   note?: string;
   miscLinks?: SessionLink[];
   tabGroups: TabGroup[];

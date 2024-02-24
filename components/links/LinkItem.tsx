@@ -83,18 +83,9 @@ export default function LinkItem({ link, padding, viewType }: LinkItemData) {
                   Topic:{" "}
                   <Link
                     className="ml-2 rounded-sm px-1 text-xs"
-                    style={{
-                      backgroundColor: link.topic.bgColor,
-                      color: link.topic.fgColor,
-                    }}
-                    href={`/search?filter=${encodeURIComponent(
-                      JSON.stringify({
-                        type: "Topic",
-                        value: { title: `${link.topic.name}` },
-                      })
-                    )}`}
+                    href={`/search?type=TOPIC&itemType=LINK&value=${link.topic}`}
                   >
-                    {link.topic.name}
+                    {link.topic}
                   </Link>
                 </p>
               )}
@@ -106,19 +97,10 @@ export default function LinkItem({ link, padding, viewType }: LinkItemData) {
                     {link.tags.map((tag, i) => (
                       <Link
                         className="rounded-sm px-1 text-xs"
-                        style={{
-                          backgroundColor: tag.bgColor,
-                          color: tag.fgColor,
-                        }}
                         key={i}
-                        href={`/search?filter=${encodeURIComponent(
-                          JSON.stringify({
-                            type: "Tag",
-                            value: { title: `${tag.name}` },
-                          })
-                        )}`}
+                        href={`/search?type=TAG&itemType=LINK&value=${tag}`}
                       >
-                        {tag.name}
+                        {tag}
                       </Link>
                     ))}
                   </div>

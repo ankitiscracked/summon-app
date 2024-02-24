@@ -198,19 +198,10 @@ export default function SessionItem({
                   {session.tags.map((tag, i) => (
                     <Link
                       className="rounded-sm px-1 text-xs"
-                      style={{
-                        backgroundColor: tag.bgColor,
-                        color: tag.fgColor,
-                      }}
                       key={i}
-                      href={`/search?filter=${encodeURIComponent(
-                        JSON.stringify({
-                          type: "Tag",
-                          value: { title: `${tag.name}` },
-                        })
-                      )}`}
+                      href={`/search?type=TAG&itemType=SESSION&value=${tag}`}
                     >
-                      {tag.name}
+                      {tag}
                     </Link>
                   ))}
                 </div>

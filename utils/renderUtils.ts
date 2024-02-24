@@ -126,7 +126,8 @@ export const useFilter = (filter) => {
 export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
   cacheKey: QueryKey,
   apiPath: string,
-  enabled = true
+  enabled = true,
+  queryParams?: string
 ) => {
   const { user } = useAuth();
 
@@ -135,7 +136,9 @@ export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
       cacheKey,
       async ({ pageParam = 1 }) => {
         const response = await axios.get(
-          `${SUMMON_API_BASE}/${apiPath}/?pageNumber=${pageParam}`,
+          `${SUMMON_API_BASE}/${apiPath}?${
+            queryParams ? queryParams + "&" : ""
+          }pageNumber=${pageParam}`,
           { headers: { idToken: await user?.getIdToken(true) } }
         );
         return response.data as Type;

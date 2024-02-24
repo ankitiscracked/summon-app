@@ -82,10 +82,7 @@ export default function LandingPage() {
         <div className="mt-8 flex flex-col items-center lg:mt-12 lg:flex-row lg:space-x-8">
           <div className="flex flex-col max-sm:items-center lg:w-[45%]">
             <span className="inline-block font-serif text-3xl font-bold text-amber-900 lg:text-5xl">
-              Curating stuff and expressing yourself
-            </span>
-            <span className="mt-4 block w-max rounded-md bg-amber-50 px-4 py-2 text-xl font-bold italic text-amber-900 lg:text-4xl">
-              has never been more fun
+              Remix the internet
             </span>
 
             <span className="mt-2 inline-block text-sm text-gray-500 lg:text-base">

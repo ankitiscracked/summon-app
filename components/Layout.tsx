@@ -15,8 +15,6 @@ import { UserPreference } from "../utils/types/authTypes";
 import { LinkOrSessionArray } from "../utils/types/commonTypes";
 import { Link } from "../utils/types/linkTypes";
 import { Session } from "../utils/types/sessionTypes";
-import LinkDialog from "./common/LinkDialog";
-import SessionDialog from "./common/SessionDialog";
 import Toast from "./common/Toast";
 
 export default function Layout({ children }) {
@@ -80,16 +78,6 @@ export default function Layout({ children }) {
             <div className="fixed bottom-0 right-0 mr-4 mb-4 flex">
               <HelpDropdown />
             </div>
-
-            <LinkDialog
-              link={editedLink}
-              setEditedLink={setEditedLink}
-            ></LinkDialog>
-
-            <SessionDialog
-              session={editedSession}
-              setEditedSession={setEditedSession}
-            />
 
             <Toast
               open={!!successToastMessage || !!failedToastMessage}

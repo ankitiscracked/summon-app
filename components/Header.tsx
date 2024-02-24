@@ -1,4 +1,3 @@
-import * as Dialog from "@radix-ui/react-dialog";
 import {
   DoubleArrowRightIcon,
   MagnifyingGlassIcon,
@@ -12,7 +11,6 @@ import {
   useUserPreferenceMutation,
 } from "../utils/renderUtils";
 import { UserPreference } from "../utils/types/authTypes";
-import LinkDialog from "./common/LinkDialog";
 import SettingsMenu from "./common/SettingsMenu";
 
 export default function Header({

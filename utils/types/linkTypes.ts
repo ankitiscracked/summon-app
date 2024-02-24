@@ -30,8 +30,8 @@ export interface Link extends StreamItem {
   id: string;
   title: string;
   url: string;
-  topic?: ColoredTag;
-  tags?: ColoredTag[];
+  topic?: string;
+  tags?: string[];
   note?: Note;
   createdOn: number;
   updatedOn: number;
