@@ -27,7 +27,7 @@ export default function SessionItem({
   viewType,
 }: SessionItemData) {
   const [isSessionResuming, setIsSessionResuming] = useState(false);
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const { setSelectedItemsAction, isItemSelected } =
     useContext(CommonActionsContext);
 

@@ -64,7 +64,7 @@ function EmptyState() {
 }
 
 export default function LinksTab() {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const [monthBasedLinks, setMonthBasedLinks] = useState<
     {
       month: string;

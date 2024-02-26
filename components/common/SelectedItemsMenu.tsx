@@ -11,7 +11,7 @@ export default function SelectedItemsMenu({
 }: {
   items: Array<Link | Session>;
 }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   const links = items.filter((item) => item.itemType === "LINK") as Link[];
 

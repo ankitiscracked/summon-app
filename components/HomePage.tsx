@@ -7,7 +7,7 @@ import TimeSaved from "./homepage/TimeSaved";
 
 export default function HomePage() {
   const userPreferences = useContext(UserPreferenceContext);
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   return (
     <div

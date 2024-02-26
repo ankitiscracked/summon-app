@@ -11,7 +11,7 @@ import TopTags from "./sidebar/TopTags";
 import TopTopics from "./sidebar/TopTopics";
 
 export default function Sidebar({ setUserPreferences }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const userPreferences = useContext(UserPreferenceContext);
   const { updateUserPreference } = useUserPreferenceMutation(useQueryClient());
 

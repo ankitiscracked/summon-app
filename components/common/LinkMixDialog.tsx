@@ -31,7 +31,7 @@ export default function LinkMixDialog({
   sourceLinkmixId?: string;
   context: ViewContext;
 }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const queryClient = useQueryClient();
 
   const [selectedLinkMix, setSelectedLinkMix] = useState<{
@@ -81,7 +81,7 @@ export default function LinkMixDialog({
           );
         }
 
-        queryClient.invalidateQueries(["linkMix", sourceLinkmixId]);
+        queryClient.invalidateQueries(["linkmix", sourceLinkmixId]);
         setSuccessToastMessage("Links added to the link mix");
       } else if (context === "LINKS_TAB") {
         if (selectedLinkMix.id) {

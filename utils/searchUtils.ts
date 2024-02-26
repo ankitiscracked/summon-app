@@ -144,7 +144,7 @@ export const searchIndex = async (query: string) => {
 };
 
 export const useLoadSearchIndexes = async () => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   useEffect(() => {
     const load = async () => {

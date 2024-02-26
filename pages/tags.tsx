@@ -2,13 +2,13 @@ import axios from "axios";
 import Link from "next/link";
 import { useQuery } from "react-query";
 import Layout from "../components/Layout";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import ProtectedPage from "../components/common/ProtectedPage";
 import ErrorMessage from "../components/messages/ErrorMessage";
 import LoadingMessage from "../components/messages/LoadingMessage";
 import { useAuth } from "../utils/useAuth";
 
 function TagsResult() {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   const url = process.env.NEXT_PUBLIC_SUMMON_API_BASE;
   const { isLoading, error, data } = useQuery(
@@ -62,12 +62,11 @@ function TagsResult() {
 }
 
 export default function Tags() {
-  const { isLoading } = useAuth();
-  if (isLoading) return <SummonSplashScreen />;
-
   return (
-    <Layout>
-      <TagsResult />
-    </Layout>
+    <ProtectedPage>
+      <Layout>
+        <TagsResult />
+      </Layout>
+    </ProtectedPage>
   );
 }

@@ -25,6 +25,7 @@ export interface LinkMetadata {
   audio?: string;
   lang?: string;
   title?: string;
+  iframe?: string;
 }
 export interface Link extends StreamItem {
   id: string;

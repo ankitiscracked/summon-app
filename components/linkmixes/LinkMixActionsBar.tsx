@@ -11,7 +11,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 
 export default function LinkMixActionBar() {
   const { selectedLinkIds, setSelectedLinkIds } = useContext(LinkMixContext);
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const queryClient = useQueryClient();
 
   const { setSuccessToastMessage, setFailedToastMessage } =
@@ -27,7 +27,7 @@ export default function LinkMixActionBar() {
         data: { linkIds: selectedLinkIds },
       });
 
-      queryClient.invalidateQueries({ queryKey: ["linkMix", linkMixId] });
+      queryClient.invalidateQueries({ queryKey: ["linkmix", linkMixId] });
       setSelectedLinkIds([]);
       setSuccessToastMessage("Deleted the links from link mix");
     } catch (error) {

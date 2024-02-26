@@ -2,6 +2,12 @@ import "../styles/globals.css";
 import "@fontsource-variable/figtree";
 import { AuthProvider } from "../utils/useAuth";
 import { QueryClient, QueryClientProvider } from "react-query";
+import localfont from "@next/font/local";
+
+const gambarino = localfont({
+  src: "../public/Gambarino-Regular.woff2",
+  variable: "--font-gambarino",
+});
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,13 +26,17 @@ function MyApp({ Component, pageProps }) {
       {getLayout ? (
         getLayout(
           <QueryClientProvider client={queryClient}>
-            <Component {...pageProps} />
+            <main className={`${gambarino.variable}`}>
+              <Component {...pageProps} />
+            </main>
           </QueryClientProvider>
         )
       ) : (
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
-            <Component {...pageProps} />
+            <main className={`${gambarino.variable}`}>
+              <Component {...pageProps} />
+            </main>
           </AuthProvider>
         </QueryClientProvider>
       )}

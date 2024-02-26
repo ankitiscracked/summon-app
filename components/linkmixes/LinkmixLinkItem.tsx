@@ -1,12 +1,13 @@
 import * as Checkbox from "@radix-ui/react-checkbox";
 import { CheckIcon } from "@radix-ui/react-icons";
+import _ from "lodash";
 import { useContext, useState } from "react";
 import { LinkMixContext } from "../../utils/appUtils";
 import { LinkMixLink } from "../../utils/linkmixTypes";
+import RedditWidget from "../common/RedditWidget";
 import SummonImage from "../common/SummonImage";
-import TwitterItem from "../common/TwitterItem";
+import TwitterWidget from "../common/TwitterWidget";
 import EditNotePopover from "../streams/EditNote";
-import _ from "lodash";
 
 function GridCheckbox({ link }: { link: LinkMixLink }) {
   const { isLinkSelected, setSelectedLinkIds } = useContext(LinkMixContext);
@@ -49,8 +50,10 @@ export default function LinkmixLinkItem({
   const { mixId } = useContext(LinkMixContext);
   const [editing, setEditing] = useState(false);
 
-  if (link.url.includes("twitter")) {
-    return <TwitterItem link={link} />;
+  if (_.includes(link.url, "twitter")) {
+    return <TwitterWidget link={link} />;
+  } else if (_.includes(link.url, "reddit")) {
+    return <RedditWidget link={link} />;
   } else
     return (
       <div className="mb-4 break-inside-avoid-column">

@@ -26,7 +26,7 @@ function SubmitButton({ isSaving }: { isSaving: boolean }) {
 }
 
 export default function AddStreamLink({ streamId }: { streamId: string }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
   const [isSaving, setIsSaving] = useState(false);

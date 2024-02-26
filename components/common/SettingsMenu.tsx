@@ -5,7 +5,8 @@ import { useAuth } from "../../utils/useAuth";
 import Link from "next/link";
 
 export default function SettingsMenu() {
-  const { user, logOut } = useAuth();
+  const { currentUser: user, logOut } = useAuth();
+
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger className="rounded-full border border-orange-50">
@@ -52,7 +53,7 @@ export default function SettingsMenu() {
             <button>
               <DropdownMenu.Item
                 className="flex items-center space-x-2 py-1 px-2 text-sm outline-none hover:bg-gray-200"
-                onClick={logOut}
+                onClick={() => logOut()}
               >
                 <ExitIcon className="text-gray-700" />
                 <span className="text-sm font-semibold text-gray-700">

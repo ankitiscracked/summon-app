@@ -81,7 +81,9 @@ export default function LandingPage() {
       <div className="mx-8 flex flex-col items-center lg:mx-24">
         <div className="mt-8 flex flex-col items-center lg:mt-12 lg:flex-row lg:space-x-8">
           <div className="flex flex-col max-sm:items-center lg:w-[45%]">
-            <span className="inline-block font-serif text-3xl font-bold text-amber-900 lg:text-5xl">
+            <span
+              className={`inline-block font-serif text-3xl font-bold text-amber-900 lg:text-6xl`}
+            >
               Remix the internet
             </span>
 
@@ -92,7 +94,7 @@ export default function LandingPage() {
 
             <button
               onClick={() => auth.logIn()}
-              className="mt-8 mb-4 w-max place-self-center rounded-md bg-orange-100 px-4 py-1 font-semibold text-amber-800 outline-none hover:bg-amber-800 hover:text-white lg:mt-8"
+              className="mt-8 mb-4 w-max rounded-md bg-orange-100 px-4 py-1 font-semibold text-amber-800 outline-none hover:bg-amber-800 hover:text-white lg:mt-8"
             >
               Login with Google
             </button>

@@ -1,9 +1,10 @@
 import { useRouter } from "next/router";
 import { useContext } from "react";
 import Layout from "../components/Layout";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import ProtectedPage from "../components/common/ProtectedPage";
 import LinkActionsContextProvider from "../components/links/LinkActionsContextProvier";
 import LoadingMessage from "../components/messages/LoadingMessage";
+import ResultHeader from "../components/search/ResultHeader";
 import Results from "../components/search/Results";
 import {
   UserPreferenceContext,
@@ -11,10 +12,9 @@ import {
 } from "../utils/renderUtils";
 import { PagedSearchResults } from "../utils/types/commonTypes";
 import { useAuth } from "../utils/useAuth";
-import ResultHeader from "../components/search/ResultHeader";
 
 function SearchResults() {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const router = useRouter();
 
   const userPreferences = useContext(UserPreferenceContext);
@@ -56,12 +56,11 @@ function SearchResults() {
 }
 
 export default function Search() {
-  const { isLoading } = useAuth();
-  if (isLoading) return <SummonSplashScreen />;
-
   return (
-    <Layout>
-      <SearchResults />
-    </Layout>
+    <ProtectedPage>
+      <Layout>
+        <SearchResults />
+      </Layout>
+    </ProtectedPage>
   );
 }

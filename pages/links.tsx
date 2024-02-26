@@ -1,19 +1,16 @@
-import { useRouter } from "next/router";
 import Layout from "../components/Layout";
-import SummonSplashScreen from "../components/common/SummonSplashScreen";
+import ProtectedPage from "../components/common/ProtectedPage";
 import HomePageLayout from "../components/homepage/HomePageLayout";
 import LinksTab from "../components/homepage/LinksTab";
-import { useAuth } from "../utils/useAuth";
 
 export default function HomePageLinks() {
-  const { isLoading } = useAuth();
-  if (isLoading) return <SummonSplashScreen />;
-
   return (
-    <Layout>
-      <HomePageLayout>
-        <LinksTab />
-      </HomePageLayout>
-    </Layout>
+    <ProtectedPage>
+      <Layout>
+        <HomePageLayout>
+          <LinksTab />
+        </HomePageLayout>
+      </Layout>
+    </ProtectedPage>
   );
 }

@@ -52,7 +52,7 @@ export default function QuickNoteForm({
   streamId?: string;
   showStreamSelect: boolean;
 }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const [isSaving, setIsSaving] = useState(false);
   const [note, setNote] = useState("");
   const queryClient = useQueryClient();

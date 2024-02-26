@@ -27,7 +27,7 @@ export default function EditNotePopover({
   itemId: string;
   setEditing: Dispatch<SetStateAction<boolean>>;
 }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const { setSuccessToastMessage } = useContext(CommonActionsContext);
   const [updatedNote, setUpdatedNote] = useState<string>();
   const [open, setOpen] = useState(false);

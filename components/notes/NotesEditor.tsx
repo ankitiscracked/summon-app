@@ -62,7 +62,7 @@ function toggleCodeBlock(editor: BaseEditor & ReactEditor) {
 
 export default function NotesEditor({ linkId }: { linkId?: string }) {
   const [editor] = useState(() => withReact(createEditor()));
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const [isNoteSaving, setIsNoteSaving] = useState(false);
 
   const { data } = useApiQuery<{ note: Array<Descendant> }>(

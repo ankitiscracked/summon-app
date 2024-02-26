@@ -11,7 +11,7 @@ import LinkMixDialog from "./LinkMixDialog";
 import { useQueryClient } from "react-query";
 
 function Actions() {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const qc = useQueryClient();
   const [linkMixDialogOpened, setLinkMixDialogOpened] = useState(false);
 
@@ -35,6 +35,7 @@ function Actions() {
     }
   }
 
+  console.log(selectedLinkIds);
   return (
     <div
       className="fixed inset-x-0 bottom-0 mx-auto mb-4 flex w-[50%] items-center rounded-md 
@@ -44,13 +45,6 @@ function Actions() {
         {selectedLinkIds.length} links selected
       </p>
       <div className="ml-auto flex items-center space-x-4">
-        <button
-          onClick={() => setLinkMixDialogOpened(true)}
-          className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white"
-        >
-          Create Link Mix
-        </button>
-
         <StreamDialog
           trigger={
             <Dialog.Trigger className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white">
@@ -61,6 +55,18 @@ function Actions() {
             id: linkId,
             type: LINK,
           }))}
+          context="LINKS_TAB"
+          clearState={() => setSelectedLinkIds([])}
+        />
+
+        <LinkMixDialog
+          trigger={
+            <Dialog.Trigger className="rounded-full border border-amber-800 px-4 py-1 text-sm font-semibold text-amber-800 hover:bg-amber-800 hover:text-white">
+              Add to linkmix
+            </Dialog.Trigger>
+          }
+          selectedLinkIds={selectedLinkIds}
+          setSelectedLinkIds={setSelectedLinkIds}
           context="LINKS_TAB"
         />
 
@@ -77,8 +83,6 @@ function Actions() {
         >
           Deselect all
         </button>
-
-        <LinkMixDialog selectedLinkIds={selectedLinkIds} context="LINKS_TAB" />
       </div>
     </div>
   );

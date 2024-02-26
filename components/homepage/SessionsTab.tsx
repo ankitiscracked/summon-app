@@ -65,7 +65,7 @@ function EmptyState() {
 }
 
 export default function SessionsTab() {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const [selectedItems, setSelectedItems] = useState<LinkOrSessionArray>([]);
   const [monthBasedSessions, setMonthBasedSessions] = useState<
     {

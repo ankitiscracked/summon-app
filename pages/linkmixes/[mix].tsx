@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import InfiniteScroll from "react-infinite-scroll-component";
 import Layout from "../../components/Layout";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
+import ProtectedPage from "../../components/common/ProtectedPage";
 import LinkMixContextProvider from "../../components/linkmixes/LinkMixContextProvider";
 import LinkMixHeader from "../../components/linkmixes/LinkMixHeader";
 import LinkmixLinkItem from "../../components/linkmixes/LinkmixLinkItem";
@@ -11,7 +11,7 @@ import { LinkMix } from "../../utils/types/linkTypes";
 import { useAuth } from "../../utils/useAuth";
 
 function SingleMixResult({ mixId }: { mixId: string }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteApiQuery<LinkMix & { nextPage: number }>(
@@ -75,16 +75,16 @@ function SingleMixResult({ mixId }: { mixId: string }) {
 }
 
 export default function SingleLinkMix() {
-  const { isLoading } = useAuth();
   const router = useRouter();
   const mixId = router.query.mix as string;
-  if (isLoading) return <SummonSplashScreen />;
 
   return (
-    <Layout>
-      <LinkMixContextProvider mixId={mixId}>
-        <SingleMixResult mixId={mixId} />
-      </LinkMixContextProvider>
-    </Layout>
+    <ProtectedPage>
+      <Layout>
+        <LinkMixContextProvider mixId={mixId}>
+          <SingleMixResult mixId={mixId} />
+        </LinkMixContextProvider>
+      </Layout>
+    </ProtectedPage>
   );
 }

@@ -129,7 +129,7 @@ export const useInfiniteApiQuery = <Type extends { nextPage: number }>(
   enabled = true,
   queryParams?: string
 ) => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   const { data, error, fetchNextPage, hasNextPage, isFetching } =
     useInfiniteQuery(
@@ -183,7 +183,7 @@ export const useApiQuery = <Type>(
   misc?: OptionsAndPayload,
   method?: "GET" | "POST"
 ) => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   const defaultOptions = {
     enabled: !!user,
@@ -246,7 +246,7 @@ export const useInboxMutation = (
   itemId: string,
   itemType: string
 ) => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const addToInbox = useMutation({
     mutationFn: async () => {
       axios.post(
@@ -281,7 +281,7 @@ export const useInboxMutation = (
 };
 
 export const useBulkAddToInboxMutation = () => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   const bulkAddToInbox = useMutation({
     mutationFn: async (items: Array<Link | Session>) => {
@@ -319,7 +319,7 @@ export const useBulkAddToInboxMutation = () => {
 };
 
 export const usePinMutation = (queryClient, itemId, itemType) => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   const pinItem = useMutation({
     mutationFn: async () => {
@@ -361,7 +361,7 @@ export const usePinMutation = (queryClient, itemId, itemType) => {
 };
 
 export const useUserPreferenceMutation = (queryClient: QueryClient) => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const updateUserPreference = useMutation({
     mutationFn: async (preference: { name: string; value: any }) => {
       await axios.post(
@@ -379,7 +379,7 @@ export const useUserPreferenceMutation = (queryClient: QueryClient) => {
 };
 
 export const useLinkMutation = (queryClient: QueryClient) => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const { setSuccessToastMessage, setFailedToastMessage } =
     useContext(CommonActionsContext);
   const saveLink = useMutation({
@@ -424,7 +424,7 @@ const getHeaders = async (user: User) => ({
 });
 
 export const useLinkMixMutation = () => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const queryClient = useQueryClient();
   const saveLinkMix = useMutation({
     mutationFn: async (linkMix: any) => {
@@ -452,7 +452,7 @@ export const useLinkMixMutation = () => {
 };
 
 export const useSessionMutation = (queryClient: QueryClient) => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const updateSession = useMutation({
     mutationFn: async (session: UpdateSessionPayload) => {
       axios.put(`${SUMMON_API_BASE}/sess`, session, {
@@ -468,7 +468,7 @@ export const useSessionMutation = (queryClient: QueryClient) => {
 };
 
 export const useNoteMutation = () => {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const addNote = useMutation({
     mutationFn: async (note: any) => {
       axios.put(`${SUMMON_API_BASE}/notes`, note, {

@@ -1,23 +1,22 @@
 import { useRouter } from "next/router";
 import Layout from "../../components/Layout";
 import LoadingMessage from "../../components/messages/LoadingMessage";
-import QuickNotePopover from "../../components/streams/QuickNotePopover";
 import { useInfiniteApiQuery } from "../../utils/renderUtils";
 
 import { Link2Icon } from "@radix-ui/react-icons";
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
+import { useQueryClient } from "react-query";
+import ProtectedPage from "../../components/common/ProtectedPage";
 import StreamContextProvider from "../../components/streams/StreamContextProvider";
 import { StreamsItemsGrid } from "../../components/streams/StreamItemsGrid";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { Stream } from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
-import { useQueryClient } from "react-query";
 
 function PublishContainer({ stream }: { stream: Stream }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const qc = useQueryClient();
 
   const [isPublishing, setIsPublishing] = useState(false);
@@ -83,7 +82,7 @@ function PublishContainer({ stream }: { stream: Stream }) {
 }
 
 function SingleStreamResult({ streamId }: { streamId: string }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const router = useRouter();
   const lastItemRef = useRef<HTMLDivElement>();
 
@@ -144,7 +143,7 @@ function SingleStreamResult({ streamId }: { streamId: string }) {
               ref={lastItemRef}
             />
           </InfiniteScroll>
-          <QuickNotePopover streamId={streamId} />
+          {/* <QuickNotePopover streamId={streamId} /> */}
         </div>
       )}
     </>
@@ -152,18 +151,17 @@ function SingleStreamResult({ streamId }: { streamId: string }) {
 }
 
 export default function SingleStream() {
-  const { isLoading } = useAuth();
-  if (isLoading) return <SummonSplashScreen />;
-
   const router = useRouter();
   const streamId = router.query.stream as string;
 
   return (
-    <Layout>
-      <StreamContextProvider
-        streamId={streamId}
-        children={<SingleStreamResult streamId={streamId} />}
-      />
-    </Layout>
+    <ProtectedPage>
+      <Layout>
+        <StreamContextProvider
+          streamId={streamId}
+          children={<SingleStreamResult streamId={streamId} />}
+        />
+      </Layout>
+    </ProtectedPage>
   );
 }

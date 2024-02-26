@@ -1,10 +1,8 @@
 import { User } from "firebase/auth";
-import { Dispatch, SetStateAction } from "react";
 import { ItemViewType } from "./commonTypes";
 
 export interface AuthState {
-  isLoading: boolean;
-  user: User;
+  currentUser: User;
   logIn: () => void;
   logOut: () => void;
 }

@@ -8,6 +8,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
+        serif: ["var(--font-gambarino)", ...defaultTheme.fontFamily.serif],
         sans: ["Figtree Variable", ...defaultTheme.fontFamily.sans],
       },
     },

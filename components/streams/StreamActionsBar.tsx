@@ -11,7 +11,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 
 export default function StreamActionBar() {
   const { selectedItems, setSelectedItems } = useContext(StreamContext);
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const queryClient = useQueryClient();
 
   const { setSuccessToastMessage, setFailedToastMessage } =
@@ -52,9 +52,9 @@ export default function StreamActionBar() {
             </Dialog.Trigger>
           }
           selectedItems={selectedItems}
-          setSelectedItems={setSelectedItems}
           sourceStreamId={streamId}
           context="STREAM_PAGE"
+          clearState={() => setSelectedItems([])}
         />
 
         <button

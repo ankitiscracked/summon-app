@@ -1,6 +1,6 @@
 import { LinkMixLink } from "../../utils/linkmixTypes";
 import SummonImage from "../common/SummonImage";
-import TwitterItem from "../common/TwitterItem";
+import TwitterWidget from "../common/TwitterWidget";
 
 export default function PublicLinkmixLinkItem({
   link,
@@ -14,7 +14,7 @@ export default function PublicLinkmixLinkItem({
   const chunks = link.note?.chunks;
 
   if (link.url.includes("twitter")) {
-    return <TwitterItem link={link} />;
+    return <TwitterWidget link={link} />;
   } else
     return (
       <div className="mb-4 break-inside-avoid-column">

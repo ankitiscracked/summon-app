@@ -7,7 +7,7 @@ import { useAuth } from "../../utils/useAuth";
 import { useQueryClient } from "react-query";
 
 export default function LinkMixPublishContainer({ mix }: { mix: LinkMix }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const qc = useQueryClient();
   const [isPublishing, setIsPublishing] = useState(false);
 

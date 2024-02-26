@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useQueryClient } from "react-query";
 import TelegramLoginButton, { TelegramUser } from "telegram-login-button";
 import Layout from "../../components/Layout";
-import SummonSplashScreen from "../../components/common/SummonSplashScreen";
+import ProtectedPage from "../../components/common/ProtectedPage";
 import SettingsNavLayout from "../../components/settings/SettingsNavLayout";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { useApiQuery } from "../../utils/renderUtils";
@@ -24,8 +24,7 @@ function SettingsLoadingMessage({ message }: { message: string }) {
 }
 
 export default function TelegramConnection() {
-  const { isLoading, user } = useAuth();
-  if (isLoading) return <SummonSplashScreen />;
+  const { currentUser: user } = useAuth();
 
   const qc = useQueryClient();
   const [isSaving, setIsSaving] = useState(false);
@@ -111,30 +110,32 @@ export default function TelegramConnection() {
   }
 
   return (
-    <Layout>
-      <SettingsNavLayout>
-        <div className="mt-32 flex w-full justify-center">
-          {data && (
-            <div className="flex flex-col items-center">
-              <div className="flex flex-col items-center space-y-4">
-                <span className="text-lg font-bold text-gray-700">
-                  Telegram is connected 😎
-                </span>
-                <span className="text-xs text-gray-500">
-                  Start saving items by chatting with @try_summon_bot in
-                  telegram apps
-                </span>
+    <ProtectedPage>
+      <Layout>
+        <SettingsNavLayout>
+          <div className="mt-32 flex w-full justify-center">
+            {data && (
+              <div className="flex flex-col items-center">
+                <div className="flex flex-col items-center space-y-4">
+                  <span className="text-lg font-bold text-gray-700">
+                    Telegram is connected 😎
+                  </span>
+                  <span className="text-xs text-gray-500">
+                    Start saving items by chatting with @try_summon_bot in
+                    telegram apps
+                  </span>
+                </div>
+                <button
+                  onClick={() => deleteTelegramUser()}
+                  className="mt-8 rounded-full bg-blue-500 px-4 py-1 text-white"
+                >
+                  {isSaving ? "Disconnecting" : "Disconnect"}
+                </button>
               </div>
-              <button
-                onClick={() => deleteTelegramUser()}
-                className="mt-8 rounded-full bg-blue-500 px-4 py-1 text-white"
-              >
-                {isSaving ? "Disconnecting" : "Disconnect"}
-              </button>
-            </div>
-          )}
-        </div>
-      </SettingsNavLayout>
-    </Layout>
+            )}
+          </div>
+        </SettingsNavLayout>
+      </Layout>
+    </ProtectedPage>
   );
 }

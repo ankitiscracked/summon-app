@@ -6,7 +6,8 @@ import { CommonActionsContext } from "../../utils/renderUtils";
 import { Link } from "../../utils/types/linkTypes";
 import { Session } from "../../utils/types/sessionTypes";
 import SummonImage from "../common/SummonImage";
-import TwitterItem from "../common/TwitterItem";
+import TwitterWidget from "../common/TwitterWidget";
+import _ from "lodash";
 
 function GridCheckbox({ link }: { link: Link }) {
   const { isItemSelected, setSelectedItemsAction } =
@@ -48,8 +49,8 @@ export default function GridItem({
 }) {
   if (item.itemType === "LINK" || item.itemType === "LINKMIX_LINK") {
     const link = item as Link;
-    if (link.url.includes("twitter")) {
-      return <TwitterItem link={link} />;
+    if (_.includes(link.url, "twitter")) {
+      return <TwitterWidget link={link} />;
     } else
       return (
         <div className="group relative">

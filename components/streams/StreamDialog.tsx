@@ -1,13 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Cross1Icon, Cross2Icon } from "@radix-ui/react-icons";
 import axios from "axios";
-import {
-  Dispatch,
-  ReactElement,
-  SetStateAction,
-  useContext,
-  useState,
-} from "react";
+import { ReactElement, useContext, useState } from "react";
 import { useQueryClient } from "react-query";
 import AsyncCreatableSelect from "react-select/async-creatable";
 import { getAllStreams } from "../../utils/apiUtils";
@@ -21,17 +15,17 @@ import LoadingSpinner from "../messages/LoadingSpinner";
 export default function StreamDialog({
   trigger,
   selectedItems,
-  setSelectedItems,
   sourceStreamId,
   context,
+  clearState,
 }: {
   selectedItems: SelectedStreamItem[];
-  setSelectedItems?: Dispatch<SetStateAction<SelectedStreamItem[]>>;
   trigger?: ReactElement;
   sourceStreamId?: string;
   context: ViewContext;
+  clearState?: () => void;
 }) {
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const queryClient = useQueryClient();
 
   const [selectedStream, setSelectedStream] = useState<{
@@ -53,8 +47,8 @@ export default function StreamDialog({
     setIsSaving(false);
     setOpen(false);
     setSelectedStream(null);
-    if (setSelectedItems) {
-      setSelectedItems([]);
+    if (clearState) {
+      clearState();
     }
   }
 
@@ -112,7 +106,7 @@ export default function StreamDialog({
       setIsSaving(false);
     }
   }
-
+  console.log(selectedItems);
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       {trigger}

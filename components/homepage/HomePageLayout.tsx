@@ -7,7 +7,7 @@ import TimeSaved from "./TimeSaved";
 
 export default function HomePageLayout({ children }) {
   const userPreferences = useContext(UserPreferenceContext);
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
 
   function getTimeOfDay() {
     const date = new Date();
@@ -32,7 +32,7 @@ export default function HomePageLayout({ children }) {
     >
       <div className="mt-3 flex h-screen grow flex-col px-4 lg:mt-8 lg:w-[72%]">
         <div className="lg:mx-4">
-          <p className="font-serif text-base font-bold text-gray-600 lg:text-xl">
+          <p className="font-serif text-base font-bold text-gray-600 lg:text-2xl">
             Good {getTimeOfDay()}, {user && user.displayName.split(" ")[0]}
           </p>
           <p className="text-xs text-gray-500 lg:text-sm">

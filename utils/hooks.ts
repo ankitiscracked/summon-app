@@ -16,7 +16,7 @@ export const useDeleteCollection = (
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const { user } = useAuth();
+  const { currentUser: user } = useAuth();
   const { setSuccessToastMessage, setFailedToastMessage } =
     useContext(CommonActionsContext);
   const qc = useQueryClient();
