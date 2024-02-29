@@ -5,8 +5,16 @@ import PublicFooter from "../common/PublicFooter";
 import PublicHeader from "../common/PublicHeader";
 
 import summonDashboardImage from "../../public/summon-dashboard.jpg";
+import feautureImage5 from "../../public/feature-image-5.jpg";
 import Head from "next/head";
 import { DoubleArrowRightIcon } from "@radix-ui/react-icons";
+
+function getFeatureImage(index: number) {
+  console.log(index);
+  if (index === 4) {
+    return feautureImage5;
+  } else return summonDashboardImage;
+}
 
 function WhySummon() {
   return (
@@ -27,13 +35,13 @@ function WhySummon() {
   );
 }
 
-function FeatureCard({ direction, feature }) {
+function FeatureCard({ direction, feature, index }) {
   return (
     <div className="mt-8 flex w-full items-center max-sm:flex-col lg:mt-32 lg:space-x-4">
       <Image
         className="h-[90%] rounded-md lg:w-1/2
         lg:rounded-lg"
-        src={summonDashboardImage}
+        src={getFeatureImage(index)}
         alt="Feature image"
       />
 
@@ -113,6 +121,7 @@ export default function LandingPage() {
           <FeatureCard
             direction={i % 2 === 0 ? "left" : "right"}
             feature={feature}
+            index={i}
             key={i}
           />
         ))}

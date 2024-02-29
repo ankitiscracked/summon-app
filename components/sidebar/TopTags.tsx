@@ -8,7 +8,6 @@ import _ from "lodash";
 
 export default function TopTags() {
   const { data } = useApiQuery<Array<Tag>>("topTags", "/tags/top");
-  console.log(data);
 
   return (
     <>

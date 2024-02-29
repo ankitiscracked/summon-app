@@ -30,7 +30,6 @@ export function AuthProvider({ children }) {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (loggedInUser) => {
-      console.log("user on auth state change: ", loggedInUser);
       setCurrentUser(loggedInUser);
       setIsLoading(false);
     });
