@@ -36,20 +36,38 @@ function EmptyState() {
             </a>
           </span>
           <span className="mt-4 text-sm text-gray-700">
-            While saving any link, search for any existing link mix from the
-            select box or create a new one with the enter search query
+            While saving the current webpage link, search for any existing
+            stream from the select box or create a new one with the entered
+            search query. <br /> If you select an existing stream, the link will
+            be saved into it. Otherwise, a new stream will be created with that
+            link as the sole item.
           </span>
         </div>
 
         <div>
-          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+          <span className="block w-max rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
             2. Use the telegram bot
           </span>
+          <span className="mt-4 text-sm text-gray-700">
+            While saving any link, image link, snippet or note, you can choose a
+            stream for that item to save into. <br />
+            You can also create a stream with the{" "}
+            <span className="rounded-md bg-amber-100 px-1 py-0.5 font-mono text-xs text-orange-900">
+              /createstream
+            </span>{" "}
+            bot command by providing a title and an optional description.
+          </span>
         </div>
 
         <div>
-          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
-            3. While selecting links, use the option to add them to a link mix
+          <span className="block w-max rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+            3. Use link and stream item actions
+          </span>
+          <span className="mt-4 text-sm text-gray-700">
+            While selecting links or stream items, use the option to add them to
+            an existing stream or a new one. <br />
+            If you select an existing stream, the items will be saved into it.
+            Otherwise, a new stream will be created with those items.
           </span>
         </div>
       </div>

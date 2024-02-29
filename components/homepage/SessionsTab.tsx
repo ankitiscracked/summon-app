@@ -32,7 +32,7 @@ function EmptyState() {
       <div className="mt-8 flex flex-col gap-8">
         <div>
           <span className="block w-max rounded-sm bg-orange-50 p-1 font-semibold text-amber-800">
-            1. Use the{" "}
+            Use the{" "}
             <a
               href="https://chrome.google.com/webstore/detail/summon-web-extension/hipmnjjhemkdolbgomcokmliedadkocn"
               target="_blank"
@@ -43,20 +43,17 @@ function EmptyState() {
             </a>
           </span>
           <span className="mt-4 text-sm text-gray-700">
-            While saving any link, search for any existing link mix from the
-            select box or create a new one with the enter search query
-          </span>
-        </div>
-
-        <div>
-          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
-            2. Use the telegram bot
-          </span>
-        </div>
-
-        <div>
-          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
-            3. While selecting links, use the option to add them to a link mix
+            You can save a single browser window at any point of time as a
+            session, along with all your tab groups.
+            <br />
+            Additionally, you can also save web pages from the same domain as
+            tab groups.
+            <br />
+            Go to the sessions tab of the extension and choose what you want to
+            save.
+            <br />
+            You can resume a whole session from this page once you have some
+            sessions.
           </span>
         </div>
       </div>

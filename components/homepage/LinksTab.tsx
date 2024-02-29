@@ -15,9 +15,9 @@ import LoadingMessage from "../messages/LoadingMessage";
 
 function EmptyState() {
   return (
-    <div className="mt-32 flex flex-col items-start px-32 ">
+    <div className="mt-24 flex flex-col items-start px-32 ">
       <span className="text-lg font-semibold text-amber-900">
-        Here&#39;s how to get started with summoning{" "}
+        Here&#39;s how to get started with{" "}
         <a
           className="underline"
           href="https://www.notion.so/How-to-summon-links-1b550a6b5c094edf8f8ea2e897762346?pvs=4"
@@ -42,20 +42,38 @@ function EmptyState() {
             </a>
           </span>
           <span className="mt-4 text-sm text-gray-700">
-            While saving any link, search for any existing link mix from the
-            select box or create a new one with the enter search query
+            On any web page, open the extension to save the link of the currect
+            page. <br />
+            You can optionally choose to add topics and tags. You can also
+            choose to save the link in a link mix or a stream.
+            <br />
+            Lastly, you can add a small note.
           </span>
         </div>
 
         <div>
-          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+          <span className="block w-max rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
             2. Use the telegram bot
           </span>
+          <span className="mt-4 text-sm text-gray-700">
+            While chatting with the{" "}
+            <span className="rounded-md bg-amber-100 px-1 py-0.5 text-orange-900">
+              @try_summon bot
+            </span>{" "}
+            telegram bot, paste any link and choose the option to save it as a
+            standard link. <br />
+            Next you can choose to save it as standlone, in a stream or a link
+            mix. <br />
+            Lastly, you can add a note optionally and it will get saved.
+          </span>
         </div>
 
         <div>
-          <span className="rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
-            3. While selecting links, use the option to add them to a link mix
+          <span className="block w-max rounded-sm bg-orange-50 px-2 py-1 font-semibold text-amber-800">
+            3. Coming soon 😎
+          </span>
+          <span className="mt-4 text-sm text-gray-700">
+            A raycast extension to save the link of the current web page
           </span>
         </div>
       </div>
