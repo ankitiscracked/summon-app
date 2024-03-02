@@ -31,7 +31,7 @@ export default function LinkMixPublishContainer({ mix }: { mix: LinkMix }) {
   }
 
   return (
-    <div className="w-full">
+    <div className="w-full px-4">
       <div className="flex flex-col justify-center gap-4">
         <div className="flex items-center justify-between">
           <button

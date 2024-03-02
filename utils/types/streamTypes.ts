@@ -39,6 +39,7 @@ export interface Stream {
   published: boolean;
   publishUrl: string;
   publishedUuid: string;
+  totalItems?: number;
 }
 export interface StreamImage extends StreamItem {
   url: string;

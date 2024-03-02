@@ -14,6 +14,8 @@ import { StreamsItemsGrid } from "../../components/streams/StreamItemsGrid";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { Stream } from "../../utils/types/streamTypes";
 import { useAuth } from "../../utils/useAuth";
+import ItemTitle from "../../components/common/ItemTitle";
+import ItemDescription from "../../components/common/ItemDescription";
 
 function PublishContainer({ stream }: { stream: Stream }) {
   const { currentUser: user } = useAuth();
@@ -115,9 +117,24 @@ function SingleStreamResult({ streamId }: { streamId: string }) {
       {data && (
         <div className="m-4 lg:m-8">
           <div className="flex items-center justify-between">
-            <span className="w-[40%] text-lg font-bold text-amber-900 lg:mt-2 lg:text-2xl">
+            {/* <span className="w-[40%] text-lg font-bold text-amber-900 lg:mt-2 lg:text-2xl">
               {data.pages[0].title}
-            </span>
+            </span> */}
+            <div className="flex w-[50%] flex-col">
+              <ItemTitle
+                value={data.pages[0].title}
+                itemType="STREAM"
+                itemId={streamId}
+                className="px-2 py-1 text-left text-lg font-bold text-amber-900 hover:rounded-md hover:bg-orange-100 lg:mt-2 lg:text-2xl"
+              />
+              <ItemDescription
+                value={data.pages[0].description}
+                itemType="STREAM"
+                itemId={streamId}
+                className="mt-4 p-2 text-left text-gray-500 hover:rounded-md hover:bg-orange-100"
+              />
+            </div>
+
             <PublishContainer stream={data.pages[0]} />
           </div>
           <InfiniteScroll

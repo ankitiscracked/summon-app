@@ -23,6 +23,10 @@ const loadLinksIndex = async (user: User) => {
     schema: {
       title: "string",
       url: "string",
+      metadata: {
+        title: "string",
+        description: "string",
+      },
     },
     id: "summon-links-index",
   });

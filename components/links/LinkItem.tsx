@@ -67,7 +67,9 @@ export default function LinkItem({ link, padding, viewType }: LinkItemData) {
         <div className="flex flex-col space-y-1">
           <div className="flex flex-col justify-center space-y-1">
             <span className="block break-words text-xs text-gray-800 lg:text-sm">
-              {link.title ?? link.metadata?.title}
+              {link.title && link.title !== "Pinterest"
+                ? link.title
+                : link.metadata?.title}
             </span>
             {viewType === CARD_VIEW && (
               <span className="block break-all text-[11px] text-gray-500 lg:text-xs">

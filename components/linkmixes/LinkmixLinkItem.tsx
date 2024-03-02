@@ -8,6 +8,7 @@ import RedditWidget from "../common/RedditWidget";
 import SummonImage from "../common/SummonImage";
 import TwitterWidget from "../common/TwitterWidget";
 import EditNotePopover from "../streams/EditNote";
+import InstagramWidget from "../common/InstagramWidget";
 
 function GridCheckbox({ link }: { link: LinkMixLink }) {
   const { isLinkSelected, setSelectedLinkIds } = useContext(LinkMixContext);
@@ -54,6 +55,8 @@ export default function LinkmixLinkItem({
     return <TwitterWidget link={link} />;
   } else if (_.includes(link.url, "reddit")) {
     return <RedditWidget link={link} />;
+  } else if (_.includes(link.url, "instagram")) {
+    return <InstagramWidget link={link} />;
   } else
     return (
       <div className="mb-4 break-inside-avoid-column">

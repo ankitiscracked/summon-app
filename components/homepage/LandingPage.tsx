@@ -8,6 +8,9 @@ import summonDashboardImage from "../../public/summon-dashboard.jpg";
 import feautureImage5 from "../../public/feature-image-5.jpg";
 import Head from "next/head";
 import { DoubleArrowRightIcon } from "@radix-ui/react-icons";
+import { useReadOnly } from "slate-react";
+import { useEffect, useRef } from "react";
+import { getTagColors } from "../../utils/constants";
 
 function getFeatureImage(index: number) {
   console.log(index);
@@ -76,6 +79,18 @@ function FeatureCard({ direction, feature, index }) {
 export default function LandingPage() {
   const auth = useAuth();
 
+  const captionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      if (captionRef.current) {
+        const { bg, fg } = getTagColors();
+        captionRef.current.style.backgroundColor = bg;
+        captionRef.current.style.color = fg;
+      }
+    }, 1000);
+  });
+
   return (
     <>
       <Head>
@@ -90,7 +105,8 @@ export default function LandingPage() {
         <div className="mt-8 flex flex-col items-center lg:mt-12 lg:flex-row lg:space-x-8">
           <div className="flex flex-col max-sm:items-center lg:w-[45%]">
             <span
-              className={`inline-block font-serif text-3xl font-bold text-amber-900 lg:text-6xl`}
+              ref={captionRef}
+              className="inline-block w-max rounded-md font-serif text-3xl font-bold text-amber-900 lg:p-2 lg:text-6xl"
             >
               Remix the internet
             </span>

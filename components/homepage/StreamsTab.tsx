@@ -97,25 +97,20 @@ function StreamCard({ stream }: { stream: Stream }) {
             {stream.title}
           </span>
 
-          {stream.description ? (
+          {stream.description && (
             <span className="mt-2 text-[12px] text-gray-500">
               {stream.description}
             </span>
+          )}
+
+          {stream.totalItems > 0 ? (
+            <span className="mt-2 text-[10px] text-gray-600 lg:text-sm">
+              {stream.totalItems} items
+            </span>
           ) : (
-            <div className="items-center justify-between lg:flex">
-              <input
-                style={{
-                  backgroundColor: stream.bgColor,
-                  color: stream.fgColor,
-                }}
-                className="mt-2 w-[90%] rounded-md py-1 text-[10px] hover:bg-white focus:outline-none lg:text-xs"
-                placeholder="Add description"
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                }}
-              />
-            </div>
+            <span className="mt-2 text-xs italic text-gray-500">
+              Start adding items
+            </span>
           )}
         </div>
       </Link>

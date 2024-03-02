@@ -14,6 +14,13 @@ export default function SettingsNavLayout({ children }) {
             <span className="text-sm">Telegram Connection</span>
             <ChevronRightIcon className="h-4 w-4" />
           </Link>
+          <Link
+            href={"/settings/gdrive"}
+            className="flex items-center justify-between rounded p-2 hover:bg-orange-100"
+          >
+            <span className="text-sm">Google Drive Connection</span>
+            <ChevronRightIcon className="h-4 w-4" />
+          </Link>
         </section>
         <div className="flex-1">{children}</div>
       </div>
