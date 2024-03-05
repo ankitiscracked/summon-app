@@ -8,7 +8,7 @@ export default function CommandLinkOption({ link }: { link: Link }) {
       {({ active }) => (
         <div
           className={`rounded-md px-4 py-2 ${
-            active ? "bg-gray-200" : "bg-white"
+            active ? "bg-orange-100" : "bg-white"
           }`}
         >
           <div className="flex justify-between">
@@ -16,7 +16,15 @@ export default function CommandLinkOption({ link }: { link: Link }) {
               <div className="h-4 w-4">
                 <Favicon link={link} />
               </div>
-              <p className="font-sm">{link.title}</p>
+              <p
+                className={`font-sm ${
+                  active ? "font-semibold text-amber-900" : ""
+                }`}
+              >
+                {link.title && link.title !== "Pinterest"
+                  ? link.title
+                  : link.metadata?.title}
+              </p>
             </div>
           </div>
         </div>

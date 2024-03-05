@@ -44,7 +44,7 @@ export default function CommandSessionOption({
         {({ active }) => (
           <div
             className={`rounded-md px-4 py-2 ${
-              active ? "bg-gray-200" : "bg-white"
+              active ? "bg-orange-100" : "bg-white"
             }`}
           >
             <div className="flex justify-between">
@@ -58,7 +58,13 @@ export default function CommandSessionOption({
                 >
                   <p>{session.title.split(" ")[0].charAt(0)}</p>
                 </div>
-                <p className="font-sm">{session.title}</p>
+                <p
+                  className={`font-sm ${
+                    active ? "font-semibold text-amber-900" : ""
+                  }`}
+                >
+                  {session.title}
+                </p>
               </div>
               <div className="flex items-center space-x-4">
                 <button className="group rounded-lg border border-blue-200 p-1 hover:bg-blue-500 ">

@@ -16,20 +16,10 @@ export default function CommandPallete({
 }) {
   const router = useRouter();
 
-  const [query, setQuery] = useState("");
-  const debouncedQuery = useDebounce(query, 300);
+  const [query, setQuery] = useState<string>();
+  const debouncedQuery = useDebounce(query, 100);
+  console.log("debounced query", debouncedQuery);
   const [results, setResults] = useState<FuzzyMultiSearchResult>({});
-
-  const { data, refetch, remove } = useApiQuery<FuzzyMultiSearchResult>(
-    "command_search",
-    `/search/commandbar?query=${debouncedQuery}`,
-    {
-      options: {
-        enabled: !!debouncedQuery,
-        refetchOnMount: "always",
-      },
-    }
-  );
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -49,6 +39,7 @@ export default function CommandPallete({
   useEffect(
     () => {
       async function getSearchResults() {
+        console.log("getting search results");
         const searchResults = await searchIndex(debouncedQuery);
         setResults(searchResults);
       }
@@ -65,7 +56,6 @@ export default function CommandPallete({
       open={openCommandPallette}
       onClose={() => {
         setOpenCommandPallette(false);
-        remove();
       }}
       className="fixed inset-0 mt-4 overflow-y-auto font-sans subpixel-antialiased"
     >

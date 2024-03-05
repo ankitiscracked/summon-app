@@ -42,6 +42,9 @@ const loadSessionsIndex = async (user: User) => {
   sessionsIndex = await create({
     schema: {
       title: "string",
+      description: {
+        chunks: "string[]",
+      },
     },
     id: "summon-sessions-index",
   });
@@ -87,6 +90,7 @@ const loadLinkMixesIndex = async (user: User) => {
   linkMixesIndex = await create({
     schema: {
       title: "string",
+      description: "string",
     },
     id: "summon-linkmixes-index",
   });
@@ -103,6 +107,7 @@ const loadStreamsIndex = async (user: User) => {
   streamsIndex = await create({
     schema: {
       title: "string",
+      description: "string",
     },
     id: "summon-streams-index",
   });

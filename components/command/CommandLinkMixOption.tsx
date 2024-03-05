@@ -12,15 +12,21 @@ export default function CommandLinkMixOption({
       {({ active }) => (
         <div
           className={`rounded-md px-4 py-2 ${
-            active ? "bg-gray-200" : "bg-white"
+            active ? "bg-orange-100" : "bg-white"
           }`}
         >
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center space-x-4">
             <MusicalNoteIcon className="h-4 w-4" />
             <div className="flex flex-1 items-center space-x-8">
-              <p className="font-normal">{linkMix.title}</p>
+              <p
+                className={`font-sm ${
+                  active ? "font-semibold text-amber-900" : ""
+                }`}
+              >
+                {linkMix.title}
+              </p>
             </div>
-            <span className="rounded-sm bg-gray-50 py-1 px-2 text-[11px] text-gray-700">
+            <span className="rounded-sm border border-amber-900/25 bg-orange-50 px-2 text-[10px] font-semibold text-amber-900">
               LINK MIX
             </span>
           </div>
