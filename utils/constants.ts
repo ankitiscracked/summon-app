@@ -21,6 +21,8 @@ export const LIST_VIEW = "LIST";
 export const CARD_VIEW = "CARD";
 export const GRID_VIEW = "GRID";
 
+export const GDRIVE = "GDRIVE";
+
 export const queryKeys = {
   HOMEPAGE_LINKS: "homepage_links",
   HOMEPAGE_SESSIONS: "homepage_sessions",
