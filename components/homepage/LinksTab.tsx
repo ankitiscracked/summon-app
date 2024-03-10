@@ -106,11 +106,11 @@ export default function LinksTab() {
   }, [data]);
 
   if (isFetching && _.isEmpty(monthBasedLinks)) {
-    return <LoadingMessage itemTitle="Link" />;
+    return <LoadingMessage itemTitle="links" />;
   }
 
   if (error) {
-    return <ErrorMessage itemTitle="Link" />;
+    return <ErrorMessage itemTitle="links" />;
   }
 
   return (

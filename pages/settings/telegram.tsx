@@ -8,22 +8,9 @@ import SettingsNavLayout from "../../components/settings/SettingsNavLayout";
 import { SUMMON_API_BASE } from "../../utils/constants";
 import { useApiQuery } from "../../utils/renderUtils";
 import { useAuth } from "../../utils/useAuth";
+import SettingsLoadingMessage from "./SettingsLoadingMessage";
 
-function SettingsLoadingMessage({ message }: { message: string }) {
-  return (
-    <Layout>
-      <SettingsNavLayout>
-        <div className="mt-32 flex items-center justify-center">
-          <span className="rounded-md bg-orange-100 p-2 text-amber-800">
-            {message}
-          </span>
-        </div>
-      </SettingsNavLayout>
-    </Layout>
-  );
-}
-
-export default function TelegramConnection() {
+export default function TelegramIntegration() {
   const { currentUser: user } = useAuth();
 
   const qc = useQueryClient();
